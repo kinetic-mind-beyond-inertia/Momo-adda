@@ -4,19 +4,28 @@ service firebase.storage {
     function isSignedIn() {
       return request.auth != null;
     }
-    function isImage() {
-      return request.resource.contentType.matches('image/.*');
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email in [
+        "nadeem786akhter@gmail.com"
+      ];
     }
 
-    match /payment_screenshots/{orderId}/{fileName} {
-      allow read: if isSignedIn();
-      allow write: if isSignedIn() && isImage() && request.resource.size < 2 * 1024 * 1024;
-      allow delete: if isSignedIn();
+    // Payment Screenshots (Auto-deleted after 20 days via lifecycle rule / admin cleanup)
+    match /payment_screenshots/{userId}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow write: if isSignedIn() && request.auth.uid == userId
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin();
     }
 
-    match /product_images/{fileName} {
-      allow read: if true;
-      allow write, delete: if isSignedIn() && isImage() && request.resource.size < 2 * 1024 * 1024;
+    // Address Voice Notes
+    match /voice_notes/{userId}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow write: if isSignedIn() && request.auth.uid == userId
+                   && request.resource.size < 5 * 1024 * 1024;
+      allow delete: if isSignedIn() && (request.auth.uid == userId || isAdmin());
     }
   }
 }

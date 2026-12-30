@@ -3,520 +3,458 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Momo Adda V3 - Admin Control Panel</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <title>Momo Adda - Admin Panel</title>
   <style>
-    :root { --bg: #F1F5F9; --card: #FFFFFF; --primary: #E63946; --dark: #0F172A; --muted: #64748B; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--dark); padding: 14px; max-width: 960px; margin: 0 auto; }
-    header { background: var(--dark); color: #fff; padding: 14px 18px; border-radius: 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
-    label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
-    input, select { width: 100%; padding: 9px 11px; border: 1px solid #CBD5E1; border-radius: 9px; margin-bottom: 10px; font-size: 13.5px; outline: none; }
-    input.input-error { border-color: #DC2626 !important; background: #FEF2F2 !important; }
-    .pass-wrap { position: relative; margin-bottom: 10px; }
-    .pass-wrap input { margin-bottom: 0; padding-right: 40px; }
-    .eye-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--muted); font-size: 15px; cursor: pointer; }
-    .btn { padding: 9px 14px; border: none; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-dark { background: var(--dark); color: #fff; }
-    .btn-green { background: #16A34A; color: #fff; }
-    .btn-danger { background: #FEE2E2; color: #DC2626; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .row > div { flex: 1; min-width: 140px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; }
-    .tab-btn { padding: 9px 14px; border-radius: 10px; border: none; background: #E2E8F0; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-    .order-card { border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #F8FAFC; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; background: #E2E8F0; }
-    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F1F5F9; }
+    :root {
+      --primary: #b91c1c;
+      --bg: #f3f4f6;
+      --card: #fff;
+      --text: #111827;
+      --border: #e5e7eb;
+      --green: #15803d;
+      --amber: #b45309;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+    header {
+      background: #111827;
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-green { background: var(--green); }
+    .btn-gray { background: #4b5563; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin: 4px 0 8px;
+      font-size: 13px;
+    }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
     .hidden { display: none !important; }
+    .order-card { border-left: 4px solid var(--primary); }
+    .screenshot-img { max-width: 180px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; }
   </style>
 </head>
 <body>
+<header>
+  <div>
+    <h2 style="font-size:18px;">MOMO ADDA — Admin Panel</h2>
+    <small style="opacity:0.8;">Orders, Fraud Alerts, Dynamic Roads, Pincodes & Products</small>
+  </div>
+  <button class="btn btn-gray btn-sm hidden" id="btn-logout">Logout</button>
+</header>
 
-  <!-- ADMIN LOGIN SCREEN -->
-  <div id="login-box" class="card" style="max-width:420px; margin:60px auto;">
-    <h2 style="margin-bottom:6px;">🛡️ Momo Adda Admin</h2>
-    <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">सिर्फ़ अधिकृत (Authorized) एडमिन ईमेल से लॉग-इन करें</p>
-    <label>Admin Email ID</label>
-    <input type="email" id="adm-email" placeholder="admin@gmail.com" oninput="clearAdmError()" />
+<div class="container">
+  <!-- Admin Login -->
+  <div id="admin-login" class="card" style="max-width:420px; margin:30px auto;">
+    <h3>Admin Login</h3>
+    <label>Email</label>
+    <input type="email" id="adm-email" placeholder="admin@gmail.com" />
     <label>Password</label>
-    <div class="pass-wrap">
-      <input type="password" id="adm-pass" placeholder="पासवर्ड डालें" oninput="clearAdmError()" />
-      <button type="button" class="eye-btn" onclick="toggleAdmPass()" aria-label="Show/Hide Password">
-        <i id="eye-adm" class="fa-solid fa-eye"></i>
-      </button>
-    </div>
-    <button class="btn btn-primary" id="btn-adm-login" style="width:100%; justify-content:center;" onclick="adminLogin()">लॉग-इन करें</button>
-    <div style="text-align:center; margin-top:10px;">
-      <button type="button" onclick="adminForgotPassword()" style="background:none; border:none; color:var(--primary); font-size:12.5px; font-weight:700; cursor:pointer; text-decoration:underline;">
-        पासवर्ड भूल गए? (Forgot Password)
-      </button>
-    </div>
-    <p id="adm-msg" style="font-size:12.5px; color:#DC2626; margin-top:8px; text-align:center; font-weight:600;"></p>
+    <input type="password" id="adm-pass" placeholder="Password" />
+    <button class="btn" id="btn-adm-login" style="width:100%;">Login</button>
+    <div id="adm-login-msg" style="margin-top:8px; color:#b91c1c; font-size:13px;"></div>
   </div>
 
-  <!-- MAIN ADMIN DASHBOARD -->
-  <div id="dashboard" class="hidden">
-    <header>
-      <div>
-        <h2 style="font-size:19px;">🥟 Momo Adda — Admin Panel</h2>
-        <small id="role-badge" style="opacity:0.85;">Role: Loading...</small>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-green" id="btn-sound" onclick="enableSound()"><i class="fa-solid fa-bell"></i> Test & Enable Sound</button>
-        <button class="btn btn-danger" onclick="adminLogout()">लॉग-आउट</button>
-      </div>
-    </header>
-
+  <!-- Admin Dashboard -->
+  <div id="admin-app" class="hidden">
     <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('tab-orders', this)">🔔 ऑर्डर्स</button>
-      <button class="tab-btn" id="btn-tab-menu" onclick="openTab('tab-menu', this)">📋 मेन्यू मैनेजमेंट</button>
-      <button class="tab-btn" id="btn-tab-settings" onclick="openTab('tab-settings', this)">⚙️ सेटिंग्स (UPI/Shop/Map)</button>
-      <button class="tab-btn" id="btn-tab-team" onclick="openTab('tab-team', this)">👥 टीम / एडमिन (4-5+)</button>
+      <button class="tab-btn active" data-tab="orders">📦 Orders</button>
+      <button class="tab-btn" data-tab="fraud">⚠️ Fraud Alerts</button>
+      <button class="tab-btn" data-tab="tickets">📞 Support Tickets</button>
+      <button class="tab-btn" data-tab="products">🥟 Products & Shops</button>
+      <button class="tab-btn" data-tab="roads">🛣️ Roads</button>
+      <button class="tab-btn" data-tab="pincodes">📍 Pincodes</button>
+      <button class="tab-btn" data-tab="settings">⚙️ Settings & Cleanup</button>
     </div>
 
-    <div id="tab-orders" class="tab-content active">
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <b>लाइव ऑर्डर और पेमेंट रिपोर्ट</b>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-dark" onclick="exportCSV()"><i class="fa-solid fa-file-excel"></i> Download Excel (CSV)</button>
-          <button class="btn btn-danger" id="btn-cleanup" onclick="cleanOldScreenshots()"><i class="fa-solid fa-broom"></i> Clean Old Screenshots (20+ Days)</button>
-        </div>
-      </div>
-      <div id="orders-list"></div>
-    </div>
+    <!-- Orders -->
+    <section id="tab-orders">
+      <div id="orders-container">Loading orders...</div>
+    </section>
 
-    <div id="tab-menu" class="tab-content">
-      <div class="card">
-        <h3 style="margin-bottom:10px;">➕ नया प्रोडक्ट जोड़ें (Bundle of 6 Pieces)</h3>
-        <div class="row">
-          <div><label>प्रोडक्ट नाम</label><input type="text" id="p-name" placeholder="जैसे: Kurkure Paneer Momos" /></div>
-          <div><label>कीमत (₹ / 6 पीस)</label><input type="number" id="p-price" placeholder="80" /></div>
-          <div><label>टाइप</label><select id="p-type"><option value="Veg">Veg</option><option value="Non-Veg">Non-Veg</option></select></div>
-        </div>
-        <label>विवरण (Description)</label>
-        <input type="text" id="p-desc" placeholder="एकदम गरमागरम और क्रिस्पी" />
-        <label>प्रोडक्ट फ़ोटो (Image Upload)</label>
-        <input type="file" id="p-img-file" accept="image/*" />
-        <button class="btn btn-primary" onclick="addProduct()">प्रोडक्ट जोड़ें</button>
-      </div>
-      <div class="card">
-        <h3 style="margin-bottom:10px;">मौजूदा मेन्यू (Stock ON/OFF)</h3>
-        <div id="menu-admin-list"></div>
-      </div>
-    </div>
+    <!-- Fraud Alerts -->
+    <section id="tab-fraud" class="hidden">
+      <div id="fraud-container">Loading fraud alerts...</div>
+    </section>
 
-    <div id="tab-settings" class="tab-content">
-      <div class="card">
-        <h3 style="margin-bottom:10px;">⚙️ दुकान, UPI और डिलीवरी कंट्रोल</h3>
-        <div class="toggle-row">
-          <b>दुकान खुली है? (Shop Open / Closed Master Switch)</b>
-          <input type="checkbox" id="set-open" style="width:20px; height:20px; margin:0;" />
-        </div>
-        <div class="toggle-row">
-          <b>कस्टमाइज़ेशन मोड (Steamed/Fried/Tandoori)</b>
-          <input type="checkbox" id="set-custom" style="width:20px; height:20px; margin:0;" />
-        </div>
-        <div class="toggle-row">
-          <b>फ़्री चटनी और मेयोनेज़ (प्रति बंडल 1-1)</b>
-          <input type="checkbox" id="set-dip" style="width:20px; height:20px; margin:0;" />
-        </div>
-        <div class="row" style="margin-top:12px;">
-          <div><label>UPI ID (कस्टमर QR ऑटो-अपडेट होगा)</label><input type="text" id="set-upi" placeholder="momoadda@upi" /></div>
-          <div><label>UPI नाम</label><input type="text" id="set-upiname" placeholder="Momo Adda Parsathua" /></div>
-          <div><label>किचन फ़ोन / WhatsApp नंबर</label><input type="text" id="set-phone" /></div>
-        </div>
-        <div class="row">
-          <div><label>किचन Latitude (परसथुआ)</label><input type="number" step="any" id="set-lat" /></div>
-          <div><label>किचन Longitude (परसथुआ)</label><input type="number" step="any" id="set-lng" /></div>
-          <div><label>डिलीवरी दायरा (km)</label><input type="number" step="0.5" id="set-radius" /></div>
-        </div>
-        <div class="row">
-          <div><label>न्यूनतम ऑर्डर (₹)</label><input type="number" id="set-min" /></div>
-          <div><label>फ़्री डिलीवरी लिमिट (₹)</label><input type="number" id="set-freedel" /></div>
-          <div><label>डिलीवरी फ़ीस (₹)</label><input type="number" id="set-delfee" /></div>
-        </div>
-        <label>दुकान बंद होने पर दिखने वाला मैसेज</label>
-        <input type="text" id="set-closedmsg" />
-        <button class="btn btn-primary" onclick="saveSettings()">सेटिंग्स सेव करें</button>
-      </div>
-    </div>
+    <!-- Support Tickets -->
+    <section id="tab-tickets" class="hidden">
+      <div id="tickets-container">Loading tickets...</div>
+    </section>
 
-    <div id="tab-team" class="tab-content">
+    <!-- Products & Shops -->
+    <section id="tab-products" class="hidden">
       <div class="card">
-        <h3 style="margin-bottom:10px;">👥 नया एडमिन / स्टाफ़ जोड़ें (4-5+ लोग)</h3>
+        <h3>नया प्रोडक्ट जोड़ें</h3>
         <div class="row">
-          <div><label>स्टाफ़ Email ID</label><input type="email" id="team-email" placeholder="staff@gmail.com" /></div>
-          <div><label>काम (Role) चुनें</label>
-            <select id="team-role">
-              <option value="order_manager">Order Manager (सिर्फ़ ऑर्डर/UTR)</option>
-              <option value="menu_manager">Menu Manager (प्रोडक्ट/Stock)</option>
-              <option value="super_admin">Super Admin (पूरा कंट्रोल)</option>
-            </select>
-          </div>
+          <input type="text" id="prod-name" placeholder="Product Name" />
+          <input type="number" id="prod-price" placeholder="Price (₹)" />
+          <select id="prod-cat">
+            <option value="veg">Pure Veg</option>
+            <option value="nonveg">Pure Non-Veg</option>
+            <option value="egg">Veg + Egg</option>
+          </select>
+          <input type="text" id="prod-shop" value="Momo Adda Shop One" placeholder="Shop Name" />
         </div>
-        <button class="btn btn-primary" onclick="addAdminMember()">एडमिन जोड़ें</button>
+        <button class="btn" id="btn-add-prod">Add Product</button>
+      </div>
+      <div id="products-container"></div>
+    </section>
+
+    <!-- Dynamic Roads -->
+    <section id="tab-roads" class="hidden">
+      <div class="card">
+        <h3>रोड / दिशा जोड़ें (Add Dynamic Road)</h3>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="new-road-name" placeholder="जैसे: कोलकाता रोड, बनारस रोड, सलथुआ रोड" />
+          <button class="btn" id="btn-add-road" style="white-space:nowrap;">Add Road</button>
+        </div>
+      </div>
+      <div id="roads-container"></div>
+    </section>
+
+    <!-- Serviceable Pincodes -->
+    <section id="tab-pincodes" class="hidden">
+      <div class="card">
+        <h3>सर्विसिबल पिन कोड जोड़ें (6 अंक)</h3>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="new-pincode" maxlength="6" placeholder="जैसे: 821108" />
+          <button class="btn" id="btn-add-pin" style="white-space:nowrap;">Add Pincode</button>
+        </div>
+      </div>
+      <div id="pincodes-container"></div>
+    </section>
+
+    <!-- Settings & 20-Day Cleanup -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <h3>Store Payment Settings</h3>
+        <label>Store Name</label>
+        <input type="text" id="set-store-name" />
+        <label>UPI ID (Business / Merchant)</label>
+        <input type="text" id="set-upi-id" />
+        <label>Remote Order Distance Threshold (km)</label>
+        <input type="number" id="set-threshold" value="7" />
+        <button class="btn" id="btn-save-settings">Save Settings</button>
       </div>
       <div class="card">
-        <h3 style="margin-bottom:10px;">मौजूदा एडमिन टीम</h3>
-        <div id="team-list"></div>
+        <h3>20-Day Screenshot Cleanup</h3>
+        <p style="font-size:13px; color:#555; margin-bottom:8px;">
+          20 दिन से पुराने पेमेंट स्क्रीनशॉट को Firebase Storage से डिलीट करें (UTR, Amount, Date, Time डेटाबेस में हमेशा सुरक्षित रहेंगे)।
+        </p>
+        <button class="btn btn-gray" id="btn-cleanup">Run 20-Day Cleanup Now</button>
+        <div id="cleanup-msg" style="margin-top:8px; font-size:13px;"></div>
       </div>
-    </div>
+    </section>
   </div>
+</div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, deleteDoc, updateDoc, addDoc, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-    import { firebaseConfig, DEFAULT_KITCHEN, INITIAL_SUPER_ADMIN_EMAIL } from "./firebase-config.js";
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
+    updateDoc, deleteDoc, serverTimestamp, onSnapshot
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getStorage, ref, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+  import { firebaseConfig, ADMIN_EMAILS, DEFAULT_STORE_SETTINGS } from "./firebase-config.js";
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const storage = getStorage(app);
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const storage = getStorage(app);
 
-    let myRole = null;
-    let allOrders = [];
-    let soundEnabled = false;
-    let lastOrderCount = 0;
+  const ORDER_STAGES = [
+    "Payment Confirmation",
+    "Order Accepted",
+    "Order Preparing",
+    "Order Prepared",
+    "Out for Delivery",
+    "Delivered"
+  ];
 
-    // 1-MINUTE LOCKOUT FOR ADMIN AFTER 3 WRONG ATTEMPTS
-    const ADM_MAX_ATTEMPTS = 3;
-    const ADM_LOCKOUT_MS = 60 * 1000;
-
-    function getAdmLock(email) {
-      try { return JSON.parse(localStorage.getItem('ma_admlock_' + email.toLowerCase())) || { count: 0, lockedUntil: 0 }; }
-      catch { return { count: 0, lockedUntil: 0 }; }
-    }
-    function setAdmLock(email, st) {
-      localStorage.setItem('ma_admlock_' + email.toLowerCase(), JSON.stringify(st));
-    }
-
-    window.clearAdmError = () => {
-      document.getElementById('adm-email').classList.remove('input-error');
-      document.getElementById('adm-pass').classList.remove('input-error');
-    };
-
-    window.toggleAdmPass = () => {
-      const inp = document.getElementById('adm-pass');
-      const icon = document.getElementById('eye-adm');
-      if (inp.type === 'password') { inp.type = 'text'; icon.classList.replace('fa-eye', 'fa-eye-slash'); }
-      else { inp.type = 'password'; icon.classList.replace('fa-eye-slash', 'fa-eye'); }
-    };
-
-    window.adminForgotPassword = async () => {
-      const email = document.getElementById('adm-email').value.trim();
-      const msg = document.getElementById('adm-msg');
-      if (!email.includes('@')) {
-        document.getElementById('adm-email').classList.add('input-error');
-        msg.style.color = '#DC2626';
-        msg.innerText = 'पहले अपनी एडमिन ईमेल आईडी ऊपर लिखें।';
-        return;
-      }
-      try {
-        await sendPasswordResetEmail(auth, email);
-        msg.style.color = '#16A34A';
-        msg.innerText = '✅ पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है!';
-      } catch (e) {
-        msg.style.color = '#DC2626';
-        msg.innerText = 'एरर: ' + e.message;
-      }
-    };
-
-    function playBeep() {
-      if (!soundEnabled) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine'; osc.frequency.value = 880;
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.7);
-        osc.stop(ctx.currentTime + 0.7);
-      } catch (e) {}
-    }
-
-    window.enableSound = () => {
-      soundEnabled = true; playBeep();
-      document.getElementById('btn-sound').innerText = '🔔 Sound ON (Test)';
-    };
-
-    window.adminLogin = async () => {
-      const email = document.getElementById('adm-email').value.trim();
-      const pass = document.getElementById('adm-pass').value;
-      const msg = document.getElementById('adm-msg');
-      const btn = document.getElementById('btn-adm-login');
-      clearAdmError();
-
-      if (!email.includes('@') || pass.length < 6) {
-        msg.style.color = '#DC2626';
-        msg.innerText = 'सही एडमिन ईमेल और कम से कम 6 अक्षरों का पासवर्ड डालें।';
-        return;
-      }
-
-      const st = getAdmLock(email);
-      if (st.lockedUntil > Date.now()) {
-        const secs = Math.ceil((st.lockedUntil - Date.now()) / 1000);
-        msg.style.color = '#DC2626';
-        msg.innerText = `⛔ ${secs} सेकंड के लिए लॉक है। कृपया इंतज़ार करें या Forgot Password चुनें।`;
-        return;
-      }
-
-      btn.disabled = true; btn.innerText = '⏳ प्रोसेस हो रहा है...'; msg.innerText = '';
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        setAdmLock(email, { count: 0, lockedUntil: 0 });
-      } catch (e) {
-        msg.style.color = '#DC2626';
-        if (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found') {
-          document.getElementById('adm-pass').classList.add('input-error');
-          st.count = (st.count || 0) + 1;
-          if (st.count >= ADM_MAX_ATTEMPTS) {
-            st.lockedUntil = Date.now() + ADM_LOCKOUT_MS;
-            setAdmLock(email, st);
-            msg.innerText = '⛔ लगातार 3 बार गलत पासवर्ड! 1 मिनट के लिए लॉक कर दिया गया है।';
-          } else {
-            setAdmLock(email, st);
-            msg.innerText = `❌ गलत ईमेल या पासवर्ड (Wrong Credentials)! बाकी कोशिशें: ${ADM_MAX_ATTEMPTS - st.count}`;
-          }
-        } else {
-          msg.innerText = e.message;
-        }
-      } finally {
-        btn.disabled = false; btn.innerText = 'लॉग-इन करें';
-      }
-    };
-    window.adminLogout = () => signOut(auth);
-
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        document.getElementById('login-box').classList.remove('hidden');
-        document.getElementById('dashboard').classList.add('hidden');
-        return;
-      }
-      const aSnap = await getDoc(doc(db, "admins", user.email));
-      if (aSnap.exists()) {
-        myRole = aSnap.data().role;
-      } else if (user.email.toLowerCase() === INITIAL_SUPER_ADMIN_EMAIL.toLowerCase()) {
-        myRole = 'super_admin';
-        await setDoc(doc(db, "admins", user.email), { email: user.email, role: 'super_admin', addedAt: Date.now() });
-      } else {
-        document.getElementById('adm-msg').innerText = 'इस ईमेल को एडमिन एक्सेस नहीं मिला है।';
-        await signOut(auth); return;
-      }
-
-      document.getElementById('login-box').classList.add('hidden');
-      document.getElementById('dashboard').classList.remove('hidden');
-      document.getElementById('role-badge').innerText = `${user.email} • Role: ${myRole}`;
-
-      document.getElementById('btn-tab-settings').style.display = myRole === 'super_admin' ? 'inline-block' : 'none';
-      document.getElementById('btn-tab-team').style.display = myRole === 'super_admin' ? 'inline-block' : 'none';
-      document.getElementById('btn-cleanup').style.display = myRole === 'super_admin' ? 'inline-flex' : 'none';
-      document.getElementById('btn-tab-menu').style.display = (myRole === 'super_admin' || myRole === 'menu_manager') ? 'inline-block' : 'none';
-
-      listenOrders(); listenProducts();
-      if (myRole === 'super_admin') { loadSettings(); listenTeam(); }
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["orders", "fraud", "tickets", "products", "roads", "pincodes", "settings"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== btn.dataset.tab);
+      });
     });
+  });
 
-    window.openTab = (id, btn) => {
-      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active'); btn.classList.add('active');
-    };
-
-    function listenOrders() {
-      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
-      onSnapshot(q, (snap) => {
-        allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        if (lastOrderCount > 0 && allOrders.length > lastOrderCount) playBeep();
-        lastOrderCount = allOrders.length;
-        renderOrders();
-      });
+  // Auth
+  onAuthStateChanged(auth, (user) => {
+    if (user && ADMIN_EMAILS.includes(user.email)) {
+      document.getElementById("admin-login").classList.add("hidden");
+      document.getElementById("admin-app").classList.remove("hidden");
+      document.getElementById("btn-logout").classList.remove("hidden");
+      initAdmin();
+    } else {
+      document.getElementById("admin-login").classList.remove("hidden");
+      document.getElementById("admin-app").classList.add("hidden");
+      document.getElementById("btn-logout").classList.add("hidden");
     }
+  });
 
-    function renderOrders() {
-      const box = document.getElementById('orders-list');
-      if (allOrders.length === 0) { box.innerHTML = `<div class="card">अभी कोई ऑर्डर नहीं आया है।</div>`; return; }
-      box.innerHTML = allOrders.map(o => `
-        <div class="order-card">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-            <b>${o.orderId} — ₹${o.total}</b>
-            <span class="badge">${o.status}</span>
-          </div>
-          <div style="font-size:13px; margin-bottom:4px;">
-            👤 <b>${o.customerName}</b> | 📞 <b>${o.phone}</b> | ✉️ ${o.email}
-          </div>
-          <div style="font-size:12.5px; color:#475569; margin-bottom:6px;">
-            📍 ${o.address?.tag}: ${o.address?.line1} (${o.address?.landmark}) — <a href="https://maps.google.com/?q=${o.address?.lat},${o.address?.lng}" target="_blank">Map देखें</a>
-          </div>
-          <div style="font-size:12.5px; background:#fff; padding:8px; border-radius:8px; border:1px solid #E2E8F0; margin-bottom:6px;">
-            <b>आइटम्स:</b> ${o.items.map(i => `${i.name} (${i.bundles}×6)`).join(', ')}<br>
-            <b>फ़्री डिप:</b> चटनी: ${o.freeDips?.chutney || 0}, मेयो: ${o.freeDips?.mayo || 0}
-            ${o.note ? `<br><b>नोट:</b> ${o.note}` : ''}
-          </div>
-          <div style="font-size:12.5px; background:#FEF9C3; padding:8px; border-radius:8px; margin-bottom:8px;">
-            💳 <b>UTR:</b> <code>${o.utr}</code> <button class="btn btn-dark" style="padding:2px 7px; font-size:11px;" onclick="navigator.clipboard.writeText('${o.utr}')">Copy</button><br>
-            🏦 बैंक: <b>${o.bankName}</b> | अकाउंट: ${o.accountNo || '-'} | Txn ID: ${o.txnId || '-'}<br>
-            📅 तारीख: ${o.payDate} | समय: ${o.payTime} | डिलीवरी OTP: <b>🔒 ग्राहक से पूछें</b>
-            ${o.screenshotUrl && !o.screenshotDeleted ? ` | <a href="${o.screenshotUrl}" target="_blank"><b>स्क्रीनशॉट देखें</b></a>` : (o.screenshotDeleted ? ` | <span style="color:#64748B;">(स्क्रीनशॉट डिलीट - 20+ दिन पुराना)</span>` : '')}
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            ${['Pending','Accepted','Preparing','Out for Delivery','Delivered','Cancelled'].map(st => `
-              <button class="btn ${o.status === st ? 'btn-primary' : 'btn-dark'}" style="padding:5px 9px; font-size:11.5px;" onclick="setOrderStatus('${o.id}', '${st}', '${o.deliveryOtp}')">${st}</button>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
+  document.getElementById("btn-adm-login").onclick = async () => {
+    const e = document.getElementById("adm-email").value.trim();
+    const p = document.getElementById("adm-pass").value;
+    if (!ADMIN_EMAILS.includes(e)) {
+      document.getElementById("adm-login-msg").textContent = "यह ईमेल एडमिन लिस्ट में नहीं है।";
+      return;
     }
+    try { await signInWithEmailAndPassword(auth, e, p); }
+    catch (err) { document.getElementById("adm-login-msg").textContent = err.message; }
+  };
+  document.getElementById("btn-logout").onclick = () => signOut(auth);
 
-    window.setOrderStatus = async (id, status, realOtp) => {
-      if (status === 'Delivered') {
-        const entered = prompt('ग्राहक से 4 अंकों का डिलीवरी OTP पूछकर यहाँ डालें:');
-        if (entered === null) return;
-        if (String(entered).trim() !== String(realOtp).trim()) {
-          alert('❌ OTP गलत है! बिना सही OTP मैच हुए ऑर्डर Delivered मार्क नहीं होगा।');
-          return;
-        }
-      }
-      await updateDoc(doc(db, "orders", id), { status });
-    };
+  function initAdmin() {
+    listenOrders();
+    listenFraud();
+    listenTickets();
+    loadProducts();
+    loadRoads();
+    loadPincodes();
+    loadSettings();
+  }
 
-    window.exportCSV = () => {
-      const headers = ['Order ID','Date','Time','Customer Name','Full Mobile No','Email ID','Account No','Amount','UTR Number','Transaction ID','Bank Name','Status','Screenshot'];
-      const rows = allOrders.map(o => [
-        o.orderId, o.payDate, o.payTime, o.customerName, o.phone, o.email, o.accountNo || '',
-        o.total, `="${o.utr}"`, o.txnId || '', o.bankName || '', o.status,
-        o.screenshotDeleted ? 'Deleted (20+ Days)' : (o.screenshotUrl ? 'Active' : 'None')
-      ]);
-      const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `MomoAdda_Orders_${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
-    };
+  // Orders
+  function listenOrders() {
+    onSnapshot(collection(db, "orders"), (snap) => {
+      const box = document.getElementById("orders-container");
+      const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.serverCreatedAt?.seconds || 0) - (a.serverCreatedAt?.seconds || 0));
+      if (!orders.length) { box.innerHTML = `<div class="card">No orders yet.</div>`; return; }
 
-    window.cleanOldScreenshots = async () => {
-      if (!confirm('20 दिन से पुराने सभी स्क्रीनशॉट Storage से डिलीट हो जाएंगे (UTR और टेक्स्ट डेटा सुरक्षित रहेगा)। आगे बढ़ें?')) return;
-      const cutoff = Date.now() - (20 * 24 * 60 * 60 * 1000);
-      let count = 0;
-      for (const o of allOrders) {
-        if (o.createdAt < cutoff && o.screenshotPath && !o.screenshotDeleted) {
-          try {
-            await deleteObject(ref(storage, o.screenshotPath));
-            await updateDoc(doc(db, "orders", o.id), { screenshotDeleted: true, screenshotUrl: null });
-            count++;
-          } catch (e) { console.log(e); }
-        }
-      }
-      alert(`✅ ${count} पुराने स्क्रीनशॉट डिलीट किए गए। सारा टेक्स्ट डेटा सुरक्षित है।`);
-    };
+      box.innerHTML = orders.map(o => {
+        const distBadge = o.distanceKm === null || o.distanceKm === undefined
+          ? `<span class="badge badge-amber">Location Not Shared</span>`
+          : (o.isRemoteOrder
+              ? `<span class="badge badge-red">⚠️ Remote Order – ${o.distanceKm} km away</span>`
+              : `<span class="badge badge-green">Same Area (${o.distanceKm} km)</span>`);
 
-    function listenProducts() {
-      onSnapshot(collection(db, "products"), (snap) => {
-        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        document.getElementById('menu-admin-list').innerHTML = list.map(p => `
-          <div class="toggle-row">
-            <div>
-              <b>${p.name}</b> <span class="badge">${p.type}</span><br>
-              <small>₹${p.price} / Bundle of 6 • ${p.inStock === false ? 'Out of Stock' : 'In Stock'}</small>
+        const liveLink = o.liveDeviceLocation
+          ? `<a href="https://maps.google.com/?q=${o.liveDeviceLocation.lat},${o.liveDeviceLocation.lng}" target="_blank">View Live Device Location</a>`
+          : "";
+
+        return `
+          <div class="card order-card">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+              <strong>#${o.id.slice(-6).toUpperCase()} — ${o.customerName} (${o.customerPhone})</strong>
+              <div>${distBadge} <strong>₹${o.total}</strong></div>
             </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-dark" onclick="toggleStock('${p.id}', ${p.inStock !== false})">${p.inStock === false ? 'In Stock करें' : 'Out of Stock'}</button>
-              <button class="btn btn-danger" onclick="deleteProduct('${p.id}')">हटाएं</button>
+            <div style="font-size:13px; margin:6px 0;">
+              <strong>Items:</strong> ${(o.items || []).map(i => `${i.name} × ${i.qty}`).join(", ")}
             </div>
-          </div>
-        `).join('');
-      });
-    }
-
-    window.addProduct = async () => {
-      const name = document.getElementById('p-name').value.trim();
-      const price = Number(document.getElementById('p-price').value);
-      const type = document.getElementById('p-type').value;
-      const desc = document.getElementById('p-desc').value.trim();
-      if (!name || !price) return alert('नाम और कीमत भरें।');
-
-      let imageUrl = '';
-      const file = document.getElementById('p-img-file').files[0];
-      if (file) {
-        const sRef = ref(storage, `product_images/${Date.now()}_${file.name}`);
-        await uploadBytes(sRef, file);
-        imageUrl = await getDownloadURL(sRef);
-      }
-      await addDoc(collection(db, "products"), { name, price, type, desc, imageUrl, inStock: true, createdAt: Date.now() });
-      document.getElementById('p-name').value = ''; document.getElementById('p-price').value = '';
-      document.getElementById('p-desc').value = ''; document.getElementById('p-img-file').value = '';
-      alert('✅ प्रोडक्ट जुड़ गया!');
-    };
-    window.toggleStock = async (id, current) => updateDoc(doc(db, "products", id), { inStock: !current });
-    window.deleteProduct = async (id) => { if (confirm('हटाएं?')) await deleteDoc(doc(db, "products", id)); };
-
-    async function loadSettings() {
-      const snap = await getDoc(doc(db, "settings", "app"));
-      const s = snap.exists() ? { ...DEFAULT_KITCHEN, ...snap.data() } : DEFAULT_KITCHEN;
-      document.getElementById('set-open').checked = s.shopOpen;
-      document.getElementById('set-custom').checked = s.customizationEnabled;
-      document.getElementById('set-dip').checked = s.freeDipEnabled;
-      document.getElementById('set-upi').value = s.upiId;
-      document.getElementById('set-upiname').value = s.upiName;
-      document.getElementById('set-phone').value = s.kitchenPhone;
-      document.getElementById('set-lat').value = s.lat;
-      document.getElementById('set-lng').value = s.lng;
-      document.getElementById('set-radius').value = s.radiusKm;
-      document.getElementById('set-min').value = s.minOrder;
-      document.getElementById('set-freedel').value = s.freeDeliveryAbove;
-      document.getElementById('set-delfee').value = s.deliveryFee;
-      document.getElementById('set-closedmsg').value = s.shopClosedMsg;
-    }
-
-    window.saveSettings = async () => {
-      await setDoc(doc(db, "settings", "app"), {
-        shopOpen: document.getElementById('set-open').checked,
-        customizationEnabled: document.getElementById('set-custom').checked,
-        freeDipEnabled: document.getElementById('set-dip').checked,
-        upiId: document.getElementById('set-upi').value.trim(),
-        upiName: document.getElementById('set-upiname').value.trim(),
-        kitchenPhone: document.getElementById('set-phone').value.trim(),
-        lat: Number(document.getElementById('set-lat').value),
-        lng: Number(document.getElementById('set-lng').value),
-        radiusKm: Number(document.getElementById('set-radius').value),
-        minOrder: Number(document.getElementById('set-min').value),
-        freeDeliveryAbove: Number(document.getElementById('set-freedel').value),
-        deliveryFee: Number(document.getElementById('set-delfee').value),
-        shopClosedMsg: document.getElementById('set-closedmsg').value.trim()
-      }, { merge: true });
-      alert('✅ सेटिंग्स सेव हो गईं! कस्टमर ऐप तुरंत अपडेट हो गया।');
-    };
-
-    function listenTeam() {
-      onSnapshot(collection(db, "admins"), (snap) => {
-        document.getElementById('team-list').innerHTML = snap.docs.map(d => {
-          const a = d.data();
-          return `<div class="toggle-row">
-            <div><b>${a.email}</b> <span class="badge">${a.role}</span></div>
-            <button class="btn btn-danger" onclick="removeAdmin('${a.email}')">Remove</button>
+            <div style="font-size:13px; margin:4px 0;">
+              <strong>Delivery Address:</strong> ${o.address?.road}, ${o.address?.area}, ${o.address?.district} (${o.address?.pincode}) — ${o.address?.detail}
+              ${o.address?.voiceUrl ? `<br/><audio controls src="${o.address.voiceUrl}" style="height:30px; margin-top:4px;"></audio>` : ""}
+            </div>
+            <div style="font-size:12px; color:#374151; margin:4px 0;">
+              <strong>UTR:</strong> ${o.payment?.utr || "-"} | <strong>Txn:</strong> ${o.payment?.txnId || "-"} |
+              <strong>OCR Date/Time:</strong> ${o.payment?.ocrPaymentDate || "-"} ${o.payment?.ocrPaymentTime || ""} |
+              ${liveLink}
+            </div>
+            ${o.payment?.screenshotUrl && !o.payment?.screenshotDeleted
+              ? `<img src="${o.payment.screenshotUrl}" class="screenshot-img" />`
+              : `<div style="font-size:11px; color:#6b7280;">(Screenshot deleted / not uploaded)</div>`}
+            <div style="margin-top:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong>Stage:</strong>
+              <select style="width:auto; margin:0;" onchange="window.updateStage('${o.id}', this.value)">
+                ${ORDER_STAGES.map((s, idx) => `<option value="${idx}" ${idx === (o.stageIndex || 0) ? "selected" : ""}>${idx + 1}. ${s}</option>`).join("")}
+              </select>
+            </div>
           </div>`;
-        }).join('');
-      });
+      }).join("");
+    });
+  }
+
+  window.updateStage = async (orderId, stageIdx) => {
+    const idx = Number(stageIdx);
+    await updateDoc(doc(db, "orders", orderId), { stageIndex: idx, stageName: ORDER_STAGES[idx] });
+  };
+
+  // Fraud Alerts
+  function listenFraud() {
+    onSnapshot(collection(db, "suspicious_attempts"), (snap) => {
+      const box = document.getElementById("fraud-container");
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      if (!list.length) { box.innerHTML = `<div class="card">No fraud alerts.</div>`; return; }
+      box.innerHTML = list.map(f => `
+        <div class="card" style="border-left:4px solid #dc2626;">
+          <span class="badge badge-red">⚠️ Duplicate / Fake Payment Attempt</span>
+          <div style="margin-top:6px; font-size:13px;">
+            <strong>${f.customerName}</strong> (${f.customerPhone})<br/>
+            Attempted UTR: <strong>${f.attemptedUtr}</strong> | Previous Order ID: ${f.previousOrderId || "-"}
+          </div>
+        </div>`).join("");
+    });
+  }
+
+  // Support Tickets
+  function listenTickets() {
+    onSnapshot(collection(db, "support_tickets"), (snap) => {
+      const box = document.getElementById("tickets-container");
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      if (!list.length) { box.innerHTML = `<div class="card">No support tickets.</div>`; return; }
+      box.innerHTML = list.map(t => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between;">
+            <strong>${t.subject}</strong>
+            <span class="badge ${t.status === "open" ? "badge-amber" : "badge-green"}">${t.status}</span>
+          </div>
+          <div style="font-size:13px; margin:4px 0;">${t.message}</div>
+          <div style="font-size:12px; color:#555;">${t.customerName} • <a href="tel:${t.customerPhone}">${t.customerPhone}</a></div>
+          ${t.status === "open" ? `<button class="btn btn-green btn-sm" style="margin-top:6px;" onclick="window.closeTicket('${t.id}')">Mark Resolved</button>` : ""}
+        </div>`).join("");
+    });
+  }
+  window.closeTicket = async (id) => updateDoc(doc(db, "support_tickets", id), { status: "resolved" });
+
+  // Products
+  document.getElementById("btn-add-prod").onclick = async () => {
+    const name = document.getElementById("prod-name").value.trim();
+    const price = Number(document.getElementById("prod-price").value);
+    const category = document.getElementById("prod-cat").value;
+    const shopName = document.getElementById("prod-shop").value.trim() || "Momo Adda Shop One";
+    if (!name || !price) return alert("Enter name and price");
+    await addDoc(collection(db, "products"), { name, price, category, shopName, available: true });
+    document.getElementById("prod-name").value = "";
+    document.getElementById("prod-price").value = "";
+    loadProducts();
+  };
+  async function loadProducts() {
+    const snap = await getDocs(collection(db, "products"));
+    const box = document.getElementById("products-container");
+    box.innerHTML = snap.docs.map(d => {
+      const p = d.data();
+      return `<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div><strong>${p.name}</strong> — ₹${p.price} <span class="badge badge-amber">${p.category}</span> (${p.shopName})</div>
+        <button class="btn btn-sm" onclick="window.delProd('${d.id}')">Delete</button>
+      </div>`;
+    }).join("");
+  }
+  window.delProd = async (id) => { await deleteDoc(doc(db, "products", id)); loadProducts(); };
+
+  // Dynamic Roads
+  document.getElementById("btn-add-road").onclick = async () => {
+    const name = document.getElementById("new-road-name").value.trim();
+    if (!name) return;
+    await addDoc(collection(db, "roads"), { name });
+    document.getElementById("new-road-name").value = "";
+    loadRoads();
+  };
+  async function loadRoads() {
+    const snap = await getDocs(collection(db, "roads"));
+    document.getElementById("roads-container").innerHTML = snap.docs.map(d => `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>${d.data().name}</strong>
+        <button class="btn btn-sm" onclick="window.delRoad('${d.id}')">Delete</button>
+      </div>`).join("");
+  }
+  window.delRoad = async (id) => { await deleteDoc(doc(db, "roads", id)); loadRoads(); };
+
+  // Serviceable Pincodes
+  document.getElementById("btn-add-pin").onclick = async () => {
+    const pin = document.getElementById("new-pincode").value.trim();
+    if (!/^\d{6}$/.test(pin)) return alert("6 अंकों का पिन कोड डालें।");
+    await setDoc(doc(db, "serviceable_pincodes", pin), { active: true });
+    document.getElementById("new-pincode").value = "";
+    loadPincodes();
+  };
+  async function loadPincodes() {
+    const snap = await getDocs(collection(db, "serviceable_pincodes"));
+    document.getElementById("pincodes-container").innerHTML = snap.docs.map(d => `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>${d.id}</strong>
+        <button class="btn btn-sm" onclick="window.delPin('${d.id}')">Remove</button>
+      </div>`).join("");
+  }
+  window.delPin = async (id) => { await deleteDoc(doc(db, "serviceable_pincodes", id)); loadPincodes(); };
+
+  // Settings
+  async function loadSettings() {
+    const sDoc = await getDoc(doc(db, "settings", "store"));
+    const d = sDoc.exists() ? sDoc.data() : DEFAULT_STORE_SETTINGS;
+    document.getElementById("set-store-name").value = d.storeName || "Momo Adda";
+    document.getElementById("set-upi-id").value = d.upiId || "";
+    document.getElementById("set-threshold").value = d.remoteOrderThresholdKm || 7;
+  }
+  document.getElementById("btn-save-settings").onclick = async () => {
+    await setDoc(doc(db, "settings", "store"), {
+      storeName: document.getElementById("set-store-name").value.trim(),
+      upiId: document.getElementById("set-upi-id").value.trim(),
+      remoteOrderThresholdKm: Number(document.getElementById("set-threshold").value) || 7
+    }, { merge: true });
+    alert("Settings saved!");
+  };
+
+  // 20-Day Screenshot Cleanup
+  document.getElementById("btn-cleanup").onclick = async () => {
+    const msg = document.getElementById("cleanup-msg");
+    msg.textContent = "Checking old screenshots...";
+    const cutoff = Date.now() - 20 * 24 * 60 * 60 * 1000;
+    const snap = await getDocs(collection(db, "orders"));
+    let deleted = 0;
+    for (const d of snap.docs) {
+      const o = d.data();
+      const ts = (o.serverCreatedAt?.seconds || 0) * 1000;
+      if (o.payment?.screenshotPath && !o.payment?.screenshotDeleted && ts > 0 && ts < cutoff) {
+        try {
+          await deleteObject(ref(storage, o.payment.screenshotPath));
+        } catch (e) {}
+        await updateDoc(doc(db, "orders", d.id), {
+          "payment.screenshotUrl": "",
+          "payment.screenshotDeleted": true
+        });
+        deleted++;
+      }
     }
-    window.addAdminMember = async () => {
-      const email = document.getElementById('team-email').value.trim();
-      const role = document.getElementById('team-role').value;
-      if (!email.includes('@')) return alert('सही ईमेल आईडी डालें।');
-      await setDoc(doc(db, "admins", email), { email, role, addedAt: Date.now() });
-      document.getElementById('team-email').value = '';
-      alert('✅ नया एडमिन जोड़ दिया गया!');
-    };
-    window.removeAdmin = async (email) => {
-      if (confirm(`${email} को एडमिन से हटाएं?`)) await deleteDoc(doc(db, "admins", email));
-    };
-  </script>
+    msg.textContent = `Done! Deleted ${deleted} screenshots older than 20 days.`;
+  };
+</script>
 </body>
 </html>

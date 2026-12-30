@@ -5,67 +5,73 @@ service cloud.firestore {
     function isSignedIn() {
       return request.auth != null;
     }
+
     function isAdmin() {
-      return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
-    }
-    function adminRole() {
-      return get(/databases/$(database)/documents/admins/$(request.auth.token.email)).data.role;
-    }
-    function isSuperAdmin() {
-      return isAdmin() && adminRole() == 'super_admin';
-    }
-    function isOrderManager() {
-      return isAdmin() && (adminRole() == 'super_admin' || adminRole() == 'order_manager');
-    }
-    function isMenuManager() {
-      return isAdmin() && (adminRole() == 'super_admin' || adminRole() == 'menu_manager');
+      return isSignedIn() && request.auth.token.email in [
+        "nadeem786akhter@gmail.com"
+      ];
     }
 
-    match /settings/{docId} {
+    // Public read for shops, products, roads, serviceable pincodes, settings
+    match /shops/{shopId} {
       allow read: if true;
-      allow write: if isSuperAdmin();
-    }
-
-    match /admins/{email} {
-      allow read: if isSignedIn() && (request.auth.token.email == email || isSuperAdmin());
-      allow create: if isSuperAdmin()
-        || (isSignedIn() && request.auth.token.email == 'nadeem.par.rou@gmail.com' && email == 'nadeem.par.rou@gmail.com');
-      allow update, delete: if isSuperAdmin();
+      allow write: if isAdmin();
     }
 
     match /products/{productId} {
       allow read: if true;
-      allow create, update, delete: if isMenuManager();
+      allow write: if isAdmin();
     }
 
+    match /roads/{roadId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /serviceable_pincodes/{pin} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Users & Saved Addresses
     match /users/{userId} {
-      allow read: if isSignedIn() && (request.auth.uid == userId || isOrderManager());
-      allow create, update: if isSignedIn() && request.auth.uid == userId;
-      allow delete: if isSuperAdmin();
+      allow read, write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+
+      match /addresses/{addressId} {
+        allow read, write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      }
     }
 
+    // Orders
+    match /orders/{orderId} {
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // Used UTRs (for duplicate/fake payment detection)
     match /used_utrs/{utr} {
       allow read: if isSignedIn();
       allow create: if isSignedIn() && !exists(/databases/$(database)/documents/used_utrs/$(utr));
-      allow update, delete: if isSuperAdmin();
+      allow update, delete: if isAdmin();
     }
 
-    match /orders/{orderId} {
-      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isOrderManager());
-      allow create: if isSignedIn()
-        && request.resource.data.userId == request.auth.uid
-        && request.resource.data.status == 'Pending'
-        && request.resource.data.total is number
-        && request.resource.data.total > 0
-        && request.resource.data.utr is string
-        && request.resource.data.utr.size() == 12;
-      allow update: if isOrderManager()
-        || (isSignedIn()
-            && resource.data.userId == request.auth.uid
-            && resource.data.status == 'Pending'
-            && request.resource.data.status == 'Cancelled'
-            && request.resource.data.total == resource.data.total);
-      allow delete: if isSuperAdmin();
+    // Suspicious / Fake Payment Attempts (Fraud Alerts for Admin)
+    match /suspicious_attempts/{attemptId} {
+      allow create: if isSignedIn();
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Support Tickets (Raise Ticket for Help / Call-back)
+    match /support_tickets/{ticketId} {
+      allow create: if isSignedIn();
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
     }
   }
 }
