@@ -1,0 +1,16 @@
+{
+  "name": "Momo Adda - Superfast & Steaming Hot",
+  "short_name": "Momo Adda",
+  "description": "Fresh Momos & Fast Food Delivery in Parsathua, Rohtas",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF8F0",
+  "theme_color": "#E63946",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3075/3075977.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+    function adminRole() {
+      return get(/databases/$(database)/documents/admins/$(request.auth.token.email)).data.role;
+    }
+    function isSuperAdmin() {
+      return isAdmin() && adminRole() == 'super_admin';
+    }
+    function isOrderManager() {
+      return isAdmin() && (adminRole() == 'super_admin' || adminRole() == 'order_manager');
+    }
+    function isMenuManager() {
+      return isAdmin() && (adminRole() == 'super_admin' || adminRole() == 'menu_manager');
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    match /admins/{email} {
+      allow read: if isSignedIn() && (request.auth.token.email == email || isSuperAdmin());
+      allow create: if isSuperAdmin()
+        || (isSignedIn() && request.auth.token.email == 'nadeem.par.rou@gmail.com' && email == 'nadeem.par.rou@gmail.com');
+      allow update, delete: if isSuperAdmin();
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isMenuManager();
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isOrderManager());
+      allow create, update: if isSignedIn() && request.auth.uid == userId;
+      allow delete: if isSuperAdmin();
+    }
+
+    match /used_utrs/{utr} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && !exists(/databases/$(database)/documents/used_utrs/$(utr));
+      allow update, delete: if isSuperAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isOrderManager());
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.total is number
+        && request.resource.data.total > 0
+        && request.resource.data.utr is string
+        && request.resource.data.utr.size() == 12;
+      allow update: if isOrderManager()
+        || (isSignedIn()
+            && resource.data.userId == request.auth.uid
+            && resource.data.status == 'Pending'
+            && request.resource.data.status == 'Cancelled'
+            && request.resource.data.total == resource.data.total);
+      allow delete: if isSuperAdmin();
+    }
+  }
+}
