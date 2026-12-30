@@ -2,9 +2,7 @@
   "lifecycle": {
     "rule": [
       {
-        "action": {
-          "type": "Delete"
-        },
+        "action": { "type": "Delete" },
         "condition": {
           "age": 20,
           "matchesPrefix": ["payment_screenshots/"]

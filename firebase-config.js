@@ -1,6 +1,5 @@
-// Momo Adda - Firebase Configuration
-// Replace these values with your actual Firebase Project Config from:
-// Firebase Console > Project Settings > Your apps > Web app
+// Firebase Configuration for Momo Adda
+// Replace the placeholder values below with your actual Firebase Project Config
 export const firebaseConfig = {
   apiKey: "AIzaSyDu1Hr6rAdEZpjvUYIY34LjOVYXLU6cBE8",
   authDomain: "momo-adda-a2890.firebaseapp.com",
@@ -11,18 +10,16 @@ export const firebaseConfig = {
   measurementId: "G-6MYEV7D298"
 };
 
-// Admin Emails allowed to access admin.html
+// Admin Email List (only these emails can log in to admin.html)
 export const ADMIN_EMAILS = [
   "nadeem786akhter@gmail.com"
 ];
 
-// Default Store UPI Details (can also be overridden from Admin Panel > Settings)
+// Default Store Settings (overridden by Firestore settings/store if present)
 export const DEFAULT_STORE_SETTINGS = {
-  storeName: "Momo Adda",
   upiId: "chacha.g@ybl",
   upiPayeeName: "na",
-  codEnabled: false,
   remoteOrderThresholdKm: 7,
-  requireLiveLocationOnCheckout: true,
-  screenshotRetentionDays: 20
+  enablePayNow: true,
+  enableCOD: true
 };

@@ -177,8 +177,8 @@
     }
     .acc-btn.active { border-color: var(--primary); background: #fff5f5; color: var(--primary); }
 
-    /* Map */
-    #addr-map { height: 220px; border-radius: 10px; border: 1px solid var(--border); margin-top: 8px; }
+    /* Maps */
+    #addr-map, #order-map { height: 220px; border-radius: 10px; border: 1px solid var(--border); margin-top: 8px; z-index: 1; }
 
     /* Voice Note */
     .voice-btn {
@@ -282,6 +282,16 @@
     }
     .addr-item.selected { border-color: var(--primary); background: #fff5f5; }
     .pill { font-size: 11px; background: #eee; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+    .pay-method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .pay-method-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pay-method-btn.active { border-color: var(--green); background: #dcfce7; color: #166534; }
   </style>
 </head>
 <body>
@@ -343,57 +353,89 @@
     </div>
 
     <div id="checkout-section" class="hidden">
-      <!-- Mandatory Saved Address Selection -->
+      <!-- 1. Mandatory Saved Address Selection -->
       <div class="card">
         <div class="section-title">1. डिलीवरी एड्रेस चुनें (अनिवार्य)</div>
         <div id="checkout-addresses"></div>
         <button class="btn btn-outline btn-sm" id="btn-go-add-address" style="margin-top:6px;">+ नया एड्रेस जोड़ें</button>
       </div>
 
-      <!-- Payment Section (Zero Cost UPI + Dynamic QR + OCR) -->
+      <!-- 2. Individual Order Map Pin + Individual Order Voice Note -->
       <div class="card">
-        <div class="section-title">2. पेमेंट करें (₹0 चार्ज • डायरेक्ट UPI)</div>
-        <p class="hint">नीचे दिए गए बटन से किसी भी UPI ऐप से पेमेंट करें या QR स्कैन करें:</p>
-
-        <a id="upi-deep-link" href="#" class="btn btn-green" style="margin:10px 0; text-decoration:none;">
-          Pay ₹0 using any UPI App
-        </a>
-
-        <div id="qrcode"></div>
-
-        <div style="display:flex; align-items:center; justify-content:space-between; background:#f3f4f6; padding:8px 10px; border-radius:8px; margin-bottom:10px;">
-          <span style="font-size:13px; font-weight:600;" id="display-upi-id">-</span>
-          <button class="btn btn-sm btn-gray" id="btn-copy-upi">Copy</button>
+        <div class="section-title">2. इस ऑर्डर के लिए मैप पिन और वॉइस नोट</div>
+        <p class="hint">सेव्ड एड्रेस चुनने पर उसका मैप पिन नीचे लोड हो जाएगा। आप इसे सिर्फ इस ऑर्डर के लिए बदल सकते हैं।</p>
+        <div id="order-map"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+          <span class="hint" id="order-coords">Lat: -, Lng: -</span>
+          <button class="btn btn-sm btn-outline" id="btn-order-my-location">मेरी लोकेशन</button>
         </div>
 
-        <div class="divider"></div>
-        <label>पेमेंट स्क्रीनशॉट अपलोड करें (20 दिन बाद ऑटो-डिलीट हो जाएगा)</label>
-        <input type="file" id="payment-screenshot" accept="image/*" />
-        <div id="ocr-status" class="hint"></div>
+        <label style="margin-top:12px;">इस ऑर्डर के लिए वॉइस नोट (वैकल्पिक — बोलकर रास्ता समझाएं)</label>
+        <p class="hint">यह वॉइस नोट सिर्फ इस खास ऑर्डर के साथ सेव होगा (Firestore Base64 में ~30–50 KB)।</p>
+        <button type="button" class="voice-btn" id="btn-order-record-voice" style="margin-top:6px;">🎤 दबाकर बोलें / रिकॉर्ड करें</button>
+        <div id="order-voice-preview" class="hidden" style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+          <audio id="order-voice-audio" controls style="flex:1; height:36px;"></audio>
+          <button type="button" class="btn btn-sm" id="btn-order-delete-voice" style="background:#dc2626;">डिलीट</button>
+        </div>
+        <div id="order-voice-size" class="hint"></div>
+      </div>
 
-        <label>12 अंकों का UTR / Ref No. (अनिवार्य - खुद टाइप या OCR से भरा जाएगा)</label>
-        <input type="text" id="pay-utr" maxlength="12" placeholder="उदाहरण: 432198765432" />
+      <!-- 3. Payment Section -->
+      <div class="card">
+        <div class="section-title">3. पेमेंट तरीका चुनें</div>
+        <div class="pay-method-tabs" id="pay-method-tabs">
+          <button type="button" class="pay-method-btn active" id="btn-method-paynow">Pay Now (UPI)</button>
+          <button type="button" class="pay-method-btn" id="btn-method-cod">COD (Cash)</button>
+        </div>
 
-        <div class="row-2">
-          <div>
-            <label>Amount (₹)</label>
-            <input type="text" id="pay-amount" placeholder="Auto-filled" />
+        <div id="paynow-box">
+          <p class="hint">नीचे दिए गए बटन से किसी भी UPI ऐप से पेमेंट करें या QR स्कैन करें:</p>
+
+          <a id="upi-deep-link" href="#" class="btn btn-green" style="margin:10px 0; text-decoration:none;">
+            Pay ₹0 using any UPI App
+          </a>
+
+          <div id="qrcode"></div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#f3f4f6; padding:8px 10px; border-radius:8px; margin-bottom:10px;">
+            <span style="font-size:13px; font-weight:600;" id="display-upi-id">-</span>
+            <button class="btn btn-sm btn-gray" id="btn-copy-upi">Copy</button>
           </div>
-          <div>
-            <label>Transaction ID (वैकल्पिक)</label>
-            <input type="text" id="pay-txnid" placeholder="Auto-filled" />
+
+          <div class="divider"></div>
+          <label>पेमेंट स्क्रीनशॉट अपलोड करें (ऑटो-कंप्रेस होकर Base64 में ~80–100 KB सेव होगा)</label>
+          <input type="file" id="payment-screenshot" accept="image/*" />
+          <div id="ocr-status" class="hint"></div>
+          <div id="screenshot-size" class="hint"></div>
+
+          <label>12 अंकों का UTR / Ref No. (अनिवार्य - खुद टाइप या OCR से भरा जाएगा)</label>
+          <input type="text" id="pay-utr" maxlength="12" placeholder="उदाहरण: 432198765432" />
+
+          <div class="row-2">
+            <div>
+              <label>Amount (₹)</label>
+              <input type="text" id="pay-amount" placeholder="Auto-filled" />
+            </div>
+            <div>
+              <label>Transaction ID (वैकल्पिक)</label>
+              <input type="text" id="pay-txnid" placeholder="Auto-filled" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label>Payment Date</label>
+              <input type="text" id="pay-date" placeholder="DD MMM YYYY" />
+            </div>
+            <div>
+              <label>Payment Time</label>
+              <input type="text" id="pay-time" placeholder="HH:MM AM/PM" />
+            </div>
           </div>
         </div>
 
-        <div class="row-2">
-          <div>
-            <label>Payment Date</label>
-            <input type="text" id="pay-date" placeholder="DD MMM YYYY" />
-          </div>
-          <div>
-            <label>Payment Time</label>
-            <input type="text" id="pay-time" placeholder="HH:MM AM/PM" />
-          </div>
+        <div id="cod-box" class="hidden">
+          <div class="alert alert-amber">आपने <strong>Cash on Delivery (COD)</strong> चुना है। डिलीवरी के समय पूरी राशि कैश या UPI से दें।</div>
         </div>
 
         <div id="checkout-alert"></div>
@@ -446,7 +488,7 @@
       <div id="orders-list"><p class="hint">ऑर्डर्स लोड हो रहे हैं...</p></div>
     </div>
 
-    <!-- 3C. My Saved Addresses -->
+    <!-- 3C. My Saved Addresses (No Voice Note Here — Individual Map Pin Only) -->
     <div id="acc-addresses" class="hidden">
       <div class="card">
         <div class="section-title">सेव किए हुए एड्रेसेस</div>
@@ -492,19 +534,14 @@
         <label>बारीक पता (किसके बगल में / स्कूल / गली / मकान नंबर) *</label>
         <textarea id="addr-detail" placeholder="बारीकी से लिखें: प्राइमरी स्कूल के पास, चौराहे से किधर, किस दुकान/मकान के बगल में..."></textarea>
 
-        <label>मैप पर पिन सेट करें (मैप को स्लाइड/टैप करें)</label>
+        <label>मैप पर पिन सेट करें (इस सेव्ड एड्रेस का अलग मैप पिन)</label>
         <div id="addr-map"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
           <span class="hint" id="addr-coords">Lat: -, Lng: -</span>
           <button class="btn btn-sm btn-outline" id="btn-my-location">मेरी लोकेशन</button>
         </div>
 
-        <label>वॉइस नोट (बोलकर रास्ता समझाएं - वैकल्पिक)</label>
-        <button type="button" class="voice-btn" id="btn-record-voice">🎤 दबाकर बोलें / रिकॉर्ड करें</button>
-        <div id="voice-preview" class="hidden" style="margin-top:8px; display:flex; align-items:center; gap:8px;">
-          <audio id="voice-audio" controls style="flex:1; height:36px;"></audio>
-          <button type="button" class="btn btn-sm" id="btn-delete-voice" style="background:#dc2626;">डिलीट</button>
-        </div>
+        <p class="hint" style="margin-top:8px;">* वॉइस नोट अब सेव्ड एड्रेस में नहीं, बल्कि सीधे ऑर्डर प्लेस करते समय (Checkout पर) हर ऑर्डर के लिए अलग से लिया जाएगा।</p>
 
         <button class="btn" id="btn-save-address" style="margin-top:12px;">एड्रेस सेव करें</button>
         <div id="addr-msg"></div>
@@ -552,15 +589,11 @@
     getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
     updateDoc, deleteDoc, query, where, orderBy, serverTimestamp, onSnapshot
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-  import {
-    getStorage, ref, uploadBytes, getDownloadURL, deleteObject
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
   import { firebaseConfig, DEFAULT_STORE_SETTINGS } from "./firebase-config.js";
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
-  const storage = getStorage(app);
 
   // State
   let currentUser = null;
@@ -572,13 +605,19 @@
   let selectedAddressId = null;
   let serviceablePincodes = [];
   let dynamicRoads = [];
+  let selectedPaymentMethod = "Pay Now";
 
-  // Map & Voice state
+  // Saved Address Map state
   let map, marker;
   let selectedLat = 25.08878, selectedLng = 83.75683;
-  let mediaRecorder, audioChunks = [], voiceBlob = null;
 
-  // Demo fallback products (when Firestore is empty)
+  // Per-Order Map & Voice Note state (Individual per order)
+  let orderMap, orderMarker;
+  let orderLat = 25.08878, orderLng = 83.75683;
+  let orderMediaRecorder, orderAudioChunks = [], orderVoiceBase64 = "";
+  let compressedScreenshotBase64 = "";
+
+  // Demo fallback products
   const DEMO_PRODUCTS = [
     { id: "demo1", name: "Veg Steam Momo (8 pcs)", price: 60, category: "veg", shopName: "Momo Adda Shop One", available: true },
     { id: "demo2", name: "Veg Fried Momo (8 pcs)", price: 70, category: "veg", shopName: "Momo Adda Shop One", available: true },
@@ -607,7 +646,10 @@
     ["home", "cart", "account"].forEach(t => {
       document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
     });
-    if (tab === "cart") renderCart();
+    if (tab === "cart") {
+      renderCart();
+      setTimeout(() => initOrderMap(), 180);
+    }
     if (tab === "account" && currentUser) {
       loadOrders();
       loadSavedAddresses();
@@ -683,6 +725,8 @@
       if (sDoc.exists()) storeSettings = { ...storeSettings, ...sDoc.data() };
     } catch (e) {}
 
+    applyPaymentMethodSwitches();
+
     try {
       const rSnap = await getDocs(collection(db, "roads"));
       dynamicRoads = rSnap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -704,6 +748,28 @@
     renderProducts();
     updateCartBadge();
   }
+
+  function applyPaymentMethodSwitches() {
+    const payNowBtn = document.getElementById("btn-method-paynow");
+    const codBtn = document.getElementById("btn-method-cod");
+    const enablePayNow = storeSettings.enablePayNow !== false;
+    const enableCOD = storeSettings.enableCOD !== false;
+    payNowBtn.classList.toggle("hidden", !enablePayNow);
+    codBtn.classList.toggle("hidden", !enableCOD);
+    if (!enablePayNow && enableCOD) setPaymentMethod("COD");
+    else setPaymentMethod("Pay Now");
+  }
+
+  function setPaymentMethod(method) {
+    selectedPaymentMethod = method;
+    document.getElementById("btn-method-paynow").classList.toggle("active", method === "Pay Now");
+    document.getElementById("btn-method-cod").classList.toggle("active", method === "COD");
+    document.getElementById("paynow-box").classList.toggle("hidden", method !== "Pay Now");
+    document.getElementById("cod-box").classList.toggle("hidden", method !== "COD");
+  }
+
+  document.getElementById("btn-method-paynow").onclick = () => setPaymentMethod("Pay Now");
+  document.getElementById("btn-method-cod").onclick = () => setPaymentMethod("COD");
 
   function renderRoadDropdown() {
     const sel = document.getElementById("addr-road");
@@ -825,7 +891,10 @@
       box.innerHTML = `<div class="alert alert-amber">कृपया पहले एक डिलीवरी एड्रेस जोड़ें। बिना एड्रेस के ऑर्डर प्लेस नहीं होगा।</div>`;
       return;
     }
-    if (!selectedAddressId) selectedAddressId = savedAddresses[0].id;
+    if (!selectedAddressId) {
+      selectedAddressId = savedAddresses[0].id;
+      syncOrderMapToAddress(savedAddresses[0]);
+    }
     box.innerHTML = savedAddresses.map(a => `
       <div class="addr-item ${a.id === selectedAddressId ? "selected" : ""}" onclick="window.selectAddress('${a.id}')" style="cursor:pointer;">
         <div style="font-weight:700; font-size:13px;">${a.tag || "Address"} <span class="pill">${a.pincode}</span></div>
@@ -833,7 +902,25 @@
         <div class="hint">${a.detail}</div>
       </div>`).join("");
   }
-  window.selectAddress = (id) => { selectedAddressId = id; renderCheckoutAddresses(); };
+
+  function syncOrderMapToAddress(addr) {
+    if (!addr || addr.lat == null || addr.lng == null) return;
+    orderLat = addr.lat;
+    orderLng = addr.lng;
+    if (orderMap && orderMarker) {
+      orderMarker.setLatLng([orderLat, orderLng]);
+      orderMap.setView([orderLat, orderLng], 15);
+    }
+    updateOrderCoordsText();
+  }
+
+  window.selectAddress = (id) => {
+    selectedAddressId = id;
+    const addr = savedAddresses.find(a => a.id === id);
+    syncOrderMapToAddress(addr);
+    renderCheckoutAddresses();
+  };
+
   document.getElementById("btn-go-add-address").onclick = () => {
     switchTab("account");
     switchAccTab("addresses");
@@ -893,7 +980,7 @@
     document.getElementById("profile-msg").innerHTML = `<div class="alert alert-green">प्रोफाइल सेव हो गई!</div>`;
   };
 
-  // Map
+  // Saved Address Map
   function initMap() {
     if (map) { map.invalidateSize(); return; }
     map = L.map("addr-map").setView([selectedLat, selectedLng], 14);
@@ -924,6 +1011,48 @@
         marker.setLatLng([selectedLat, selectedLng]);
       }
       updateCoordsText();
+    }, () => alert("लोकेशन परमिशन Allow करें।"));
+  };
+
+  // Per-Order Map (Checkout)
+  function initOrderMap() {
+    const el = document.getElementById("order-map");
+    if (!el || el.offsetParent === null) return;
+    if (orderMap) {
+      orderMap.invalidateSize();
+      orderMarker.setLatLng([orderLat, orderLng]);
+      orderMap.setView([orderLat, orderLng], 15);
+      return;
+    }
+    orderMap = L.map("order-map").setView([orderLat, orderLng], 14);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(orderMap);
+    orderMarker = L.marker([orderLat, orderLng], { draggable: true }).addTo(orderMap);
+    updateOrderCoordsText();
+    orderMarker.on("dragend", () => {
+      const pos = orderMarker.getLatLng();
+      orderLat = pos.lat; orderLng = pos.lng;
+      updateOrderCoordsText();
+    });
+    orderMap.on("click", (e) => {
+      orderLat = e.latlng.lat; orderLng = e.latlng.lng;
+      orderMarker.setLatLng(e.latlng);
+      updateOrderCoordsText();
+    });
+  }
+  function updateOrderCoordsText() {
+    const el = document.getElementById("order-coords");
+    if (el) el.textContent = `Lat: ${orderLat.toFixed(5)}, Lng: ${orderLng.toFixed(5)}`;
+  }
+  document.getElementById("btn-order-my-location").onclick = () => {
+    if (!navigator.geolocation) return alert("आपका ब्राउज़र GPS सपोर्ट नहीं करता।");
+    navigator.geolocation.getCurrentPosition(pos => {
+      orderLat = pos.coords.latitude;
+      orderLng = pos.coords.longitude;
+      if (orderMap && orderMarker) {
+        orderMap.setView([orderLat, orderLng], 16);
+        orderMarker.setLatLng([orderLat, orderLng]);
+      }
+      updateOrderCoordsText();
     }, () => alert("लोकेशन परमिशन Allow करें।"));
   };
 
@@ -966,42 +1095,7 @@
     }
   };
 
-  // Voice Note Recording & Delete
-  const btnVoice = document.getElementById("btn-record-voice");
-  btnVoice.onclick = async () => {
-    if (mediaRecorder && mediaRecorder.state === "recording") {
-      mediaRecorder.stop();
-      btnVoice.classList.remove("recording");
-      btnVoice.textContent = "🎤 दोबारा रिकॉर्ड करें";
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      mediaRecorder = new MediaRecorder(stream);
-      audioChunks = [];
-      mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-      mediaRecorder.onstop = () => {
-        voiceBlob = new Blob(audioChunks, { type: "audio/webm" });
-        const url = URL.createObjectURL(voiceBlob);
-        document.getElementById("voice-audio").src = url;
-        document.getElementById("voice-preview").classList.remove("hidden");
-      };
-      mediaRecorder.start();
-      btnVoice.classList.add("recording");
-      btnVoice.textContent = "⏹ रिकॉर्डिंग बंद करने के लिए दबाएं...";
-    } catch (e) {
-      alert("माइक्रोफोन परमिशन Allow करें।");
-    }
-  };
-
-  document.getElementById("btn-delete-voice").onclick = () => {
-    voiceBlob = null;
-    document.getElementById("voice-audio").src = "";
-    document.getElementById("voice-preview").classList.add("hidden");
-    btnVoice.textContent = "🎤 दबाकर बोलें / रिकॉर्ड करें";
-  };
-
-  // Save Address
+  // Save Address (NO Voice Note — Individual Map Pin Only)
   document.getElementById("btn-save-address").onclick = async () => {
     if (!currentUser) return alert("पहले लॉगिन करें।");
     const pincode = document.getElementById("addr-pincode").value.trim();
@@ -1019,13 +1113,6 @@
       return;
     }
 
-    let voiceUrl = "";
-    if (voiceBlob) {
-      const vRef = ref(storage, `voice_notes/${currentUser.uid}/${Date.now()}.webm`);
-      await uploadBytes(vRef, voiceBlob);
-      voiceUrl = await getDownloadURL(vRef);
-    }
-
     await addDoc(collection(db, "users", currentUser.uid, "addresses"), {
       tag: document.getElementById("addr-tag").value.trim() || "Home",
       pincode,
@@ -1037,13 +1124,10 @@
       detail,
       lat: selectedLat,
       lng: selectedLng,
-      voiceUrl,
       createdAt: serverTimestamp()
     });
 
-    msg.innerHTML = `<div class="alert alert-green">एड्रेस सफलतापूर्वक सेव हो गया!</div>`;
-    voiceBlob = null;
-    document.getElementById("voice-preview").classList.add("hidden");
+    msg.innerHTML = `<div class="alert alert-green">एड्रेस और मैप पिन सफलतापूर्वक सेव हो गया!</div>`;
     await loadSavedAddresses();
   };
 
@@ -1064,7 +1148,7 @@
         </div>
         <div style="font-size:13px; margin-top:4px;">${a.road}, ${a.area}, ${a.district}, ${a.state}</div>
         <div class="hint">${a.detail}</div>
-        ${a.voiceUrl ? `<audio controls src="${a.voiceUrl}" style="width:100%; height:32px; margin-top:6px;"></audio>` : ""}
+        ${a.lat != null ? `<div class="hint">📍 Map Pin: ${Number(a.lat).toFixed(5)}, ${Number(a.lng).toFixed(5)}</div>` : ""}
       </div>`).join("");
   }
 
@@ -1074,18 +1158,100 @@
     await loadSavedAddresses();
   };
 
-  // Client-side OCR via Tesseract.js
+  // Per-Order Voice Note Recording (Compressed Base64 ~30-50 KB)
+  const btnOrderVoice = document.getElementById("btn-order-record-voice");
+  btnOrderVoice.onclick = async () => {
+    if (orderMediaRecorder && orderMediaRecorder.state === "recording") {
+      orderMediaRecorder.stop();
+      btnOrderVoice.classList.remove("recording");
+      btnOrderVoice.textContent = "🎤 दोबारा रिकॉर्ड करें";
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const opts = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? { mimeType: "audio/webm;codecs=opus", audioBitsPerSecond: 16000 }
+        : { audioBitsPerSecond: 16000 };
+      orderMediaRecorder = new MediaRecorder(stream, opts);
+      orderAudioChunks = [];
+      orderMediaRecorder.ondataavailable = e => orderAudioChunks.push(e.data);
+      orderMediaRecorder.onstop = () => {
+        const blob = new Blob(orderAudioChunks, { type: "audio/webm" });
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          orderVoiceBase64 = reader.result;
+          document.getElementById("order-voice-audio").src = orderVoiceBase64;
+          document.getElementById("order-voice-preview").classList.remove("hidden");
+          const kb = Math.round((orderVoiceBase64.length * 3) / 4 / 1024);
+          document.getElementById("order-voice-size").textContent = `वॉइस नोट तैयार है (~${kb} KB Base64)`;
+        };
+        reader.readAsDataURL(blob);
+        stream.getTracks().forEach(t => t.stop());
+      };
+      orderMediaRecorder.start();
+      btnOrderVoice.classList.add("recording");
+      btnOrderVoice.textContent = "⏹ रिकॉर्डिंग बंद करने के लिए दबाएं...";
+    } catch (e) {
+      alert("माइक्रोफोन परमिशन Allow करें।");
+    }
+  };
+
+  document.getElementById("btn-order-delete-voice").onclick = () => {
+    orderVoiceBase64 = "";
+    document.getElementById("order-voice-audio").src = "";
+    document.getElementById("order-voice-preview").classList.add("hidden");
+    document.getElementById("order-voice-size").textContent = "";
+    btnOrderVoice.textContent = "🎤 दबाकर बोलें / रिकॉर्ड करें";
+  };
+
+  // Compress Payment Screenshot to Base64 (~80-100 KB)
+  function compressImageToBase64(file, maxWidth = 720, quality = 0.55) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Client-side OCR via Tesseract.js + Auto-Compression to Base64
   document.getElementById("payment-screenshot").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
     const status = document.getElementById("ocr-status");
-    status.textContent = "स्क्रीनशॉट स्कैन हो रहा है (UTR, Amount, Date, Time)... कृपया प्रतीक्षा करें।";
+    const sizeEl = document.getElementById("screenshot-size");
+    status.textContent = "स्क्रीनशॉट कंप्रेस और स्कैन हो रहा है... कृपया प्रतीक्षा करें।";
+
+    try {
+      compressedScreenshotBase64 = await compressImageToBase64(file, 720, 0.55);
+      const kb = Math.round((compressedScreenshotBase64.length * 3) / 4 / 1024);
+      sizeEl.textContent = `कंप्रेस्ड स्क्रीनशॉट तैयार (~${kb} KB Base64)`;
+    } catch (err) {
+      sizeEl.textContent = "कंप्रेस करने में समस्या आई।";
+    }
+
     try {
       const { data: { text } } = await Tesseract.recognize(file, "eng");
-      const utrMatch = text.match(/\b(\d{12})\b/);
+      const utrMatch = text.match(/(\d{12})/);
       const txnMatch = text.match(/(?:Txn|Transaction|T\d{15,}|UPI)\s*[:#-]?\s*([A-Za-z0-9]{10,30})/i);
-      const dateMatch = text.match(/\b(\d{1,2}\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*,?\s*\d{4}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})\b/i);
-      const timeMatch = text.match(/\b(\d{1,2}:\d{2}\s*(?:AM|PM|am|pm)?)\b/);
+      const dateMatch = text.match(/(\d{1,2}\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*,?\s*\d{4}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})/i);
+      const timeMatch = text.match(/(\d{1,2}:\d{2}\s*(?:AM|PM|am|pm)?)/);
 
       if (utrMatch) document.getElementById("pay-utr").value = utrMatch[1];
       if (txnMatch) document.getElementById("pay-txnid").value = txnMatch[1];
@@ -1118,7 +1284,7 @@
     });
   }
 
-  // Place Order with Anti-Fraud UTR Check & Background GPS
+  // Place Order (Saves Voice Note Base64 + Screenshot Base64 + Individual Order Map Pin in Firestore)
   document.getElementById("btn-place-order").onclick = async () => {
     const alertBox = document.getElementById("checkout-alert");
     alertBox.innerHTML = "";
@@ -1131,7 +1297,7 @@
     }
 
     const utr = document.getElementById("pay-utr").value.trim();
-    if (!/^\d{12}$/.test(utr)) {
+    if (selectedPaymentMethod === "Pay Now" && !/^\d{12}$/.test(utr)) {
       alertBox.innerHTML = `<div class="alert alert-red">कृपया सही 12 अंकों का UTR / Ref नंबर डालें।</div>`;
       return;
     }
@@ -1141,58 +1307,48 @@
     btn.textContent = "ऑर्डर वेरीफाई हो रहा है...";
 
     try {
-      // 1. Check Duplicate UTR
-      const utrRef = doc(db, "used_utrs", utr);
-      const utrSnap = await getDoc(utrRef);
-      if (utrSnap.exists()) {
-        // Log Fraud Alert for Admin
-        const profDoc = await getDoc(doc(db, "users", currentUser.uid));
-        const prof = profDoc.exists() ? profDoc.data() : {};
-        await addDoc(collection(db, "suspicious_attempts"), {
-          userId: currentUser.uid,
-          customerName: prof.fullName || currentUser.email,
-          customerPhone: prof.primaryPhone || "",
-          attemptedUtr: utr,
-          previousOrderId: utrSnap.data().orderId || "",
-          createdAt: serverTimestamp(),
-          type: "DUPLICATE_UTR"
-        });
+      // 1. Check Duplicate UTR (Only for Pay Now)
+      let utrRef = null;
+      if (selectedPaymentMethod === "Pay Now") {
+        utrRef = doc(db, "used_utrs", utr);
+        const utrSnap = await getDoc(utrRef);
+        if (utrSnap.exists()) {
+          const profDoc = await getDoc(doc(db, "users", currentUser.uid));
+          const prof = profDoc.exists() ? profDoc.data() : {};
+          await addDoc(collection(db, "suspicious_attempts"), {
+            userId: currentUser.uid,
+            customerName: prof.fullName || currentUser.email,
+            customerPhone: prof.primaryPhone || "",
+            attemptedUtr: utr,
+            previousOrderId: utrSnap.data().orderId || "",
+            createdAt: serverTimestamp(),
+            type: "DUPLICATE_UTR"
+          });
 
-        // Strict Customer Message (exact wording requested)
-        alertBox.innerHTML = `
-          <div class="alert alert-red">
-            <strong>पेमेंट गलत है, इसलिए आपका ऑर्डर डिक्लाइन हो गया है।</strong><br/>
-            किसी भी मदद के लिए 'कॉन्टैक्ट फॉर हेल्प' पर क्लिक करें।
-            <div style="margin-top:8px;">
-              <button class="btn btn-sm btn-gray" onclick="window.goSupport()">कॉन्टैक्ट फॉर हेल्प</button>
-            </div>
-          </div>`;
-        btn.disabled = false;
-        btn.textContent = "ऑर्डर प्लेस करें (Place Order)";
-        return;
+          alertBox.innerHTML = `
+            <div class="alert alert-red">
+              <strong>पेमेंट गलत है, इसलिए आपका ऑर्डर डिक्लाइन हो गया है।</strong><br/>
+              किसी भी मदद के लिए 'कॉन्टैक्ट फॉर हेल्प' पर क्लिक करें।
+              <div style="margin-top:8px;">
+                <button class="btn btn-sm btn-gray" onclick="window.goSupport()">कॉन्टैक्ट फॉर हेल्प</button>
+              </div>
+            </div>`;
+          btn.disabled = false;
+          btn.textContent = "ऑर्डर प्लेस करें (Place Order)";
+          return;
+        }
       }
 
       // 2. Capture Live Device Location in Background
       const liveLoc = await getLiveLocationSilently();
       let distanceKm = null;
       let isRemoteOrder = false;
-      if (liveLoc && addr.lat && addr.lng) {
-        distanceKm = Number(calcDistanceKm(addr.lat, addr.lng, liveLoc.lat, liveLoc.lng).toFixed(2));
+      if (liveLoc && orderLat && orderLng) {
+        distanceKm = Number(calcDistanceKm(orderLat, orderLng, liveLoc.lat, liveLoc.lng).toFixed(2));
         isRemoteOrder = distanceKm > (storeSettings.remoteOrderThresholdKm || 7);
       }
 
-      // 3. Upload Payment Screenshot (if provided)
-      let screenshotUrl = "";
-      let screenshotPath = "";
-      const file = document.getElementById("payment-screenshot").files[0];
-      if (file) {
-        screenshotPath = `payment_screenshots/${currentUser.uid}/${Date.now()}_${file.name}`;
-        const sRef = ref(storage, screenshotPath);
-        await uploadBytes(sRef, file);
-        screenshotUrl = await getDownloadURL(sRef);
-      }
-
-      // 4. Save Order
+      // 3. Save Order in Firestore (Base64 Voice Note + Base64 Screenshot + Order Map Pin)
       const profDoc = await getDoc(doc(db, "users", currentUser.uid));
       const prof = profDoc.exists() ? profDoc.data() : {};
       const items = Object.entries(cart).map(([id, qty]) => {
@@ -1207,36 +1363,51 @@
         customerPhone: prof.primaryPhone || "",
         items,
         total,
-        address: addr,
+        paymentMethod: selectedPaymentMethod,
+        address: {
+          ...addr,
+          lat: orderLat,
+          lng: orderLng
+        },
+        orderMapPin: { lat: orderLat, lng: orderLng },
+        orderVoiceNoteBase64: orderVoiceBase64 || null,
         liveDeviceLocation: liveLoc,
         distanceKm,
         isRemoteOrder,
-        payment: {
+        payment: selectedPaymentMethod === "Pay Now" ? {
           utr,
           amount: document.getElementById("pay-amount").value || total,
           txnId: document.getElementById("pay-txnid").value.trim() || "",
           ocrPaymentDate: document.getElementById("pay-date").value.trim() || "",
           ocrPaymentTime: document.getElementById("pay-time").value.trim() || "",
-          screenshotUrl,
-          screenshotPath,
+          screenshotBase64: compressedScreenshotBase64 || null,
+          screenshotDeleted: false
+        } : {
+          method: "COD",
           screenshotDeleted: false
         },
-        stageIndex: 0, // Stage 0: Payment Confirmation (Admin Controlled)
+        stageIndex: 0,
         stageName: ORDER_STAGES[0],
         status: "active",
         serverCreatedAt: serverTimestamp()
       });
 
-      // Mark UTR as used permanently
-      await setDoc(utrRef, {
-        orderId: orderRef.id,
-        userId: currentUser.uid,
-        amount: total,
-        usedAt: serverTimestamp()
-      });
+      if (utrRef) {
+        await setDoc(utrRef, {
+          orderId: orderRef.id,
+          userId: currentUser.uid,
+          amount: total,
+          usedAt: serverTimestamp()
+        });
+      }
 
-      // Clear cart & go to orders
+      // Clear cart & per-order media
       cart = {};
+      orderVoiceBase64 = "";
+      compressedScreenshotBase64 = "";
+      document.getElementById("order-voice-preview").classList.add("hidden");
+      document.getElementById("order-voice-size").textContent = "";
+      document.getElementById("screenshot-size").textContent = "";
       saveCart();
       document.getElementById("payment-screenshot").value = "";
       document.getElementById("pay-utr").value = "";
@@ -1275,7 +1446,7 @@
               <strong>₹${o.total}</strong>
             </div>
             <div class="hint">${(o.items || []).map(i => `${i.name} × ${i.qty}`).join(", ")}</div>
-            <div class="hint">UTR: ${o.payment?.utr || "-"}</div>
+            <div class="hint">${o.paymentMethod === "COD" ? "COD (Cash on Delivery)" : `UTR: ${o.payment?.utr || "-"}`}</div>
             <div class="tracker">
               ${ORDER_STAGES.map((name, idx) => `
                 <div class="tracker-step ${idx < stage ? "done" : (idx === stage ? "active" : "")}">

@@ -1,31 +1,13 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    function isSignedIn() {
-      return request.auth != null;
+    match /payment_screenshots/{userId}/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
-
-    function isAdmin() {
-      return isSignedIn() && request.auth.token.email in [
-        "nadeem786akhter@gmail.com"
-      ];
-    }
-
-    // Payment Screenshots (Auto-deleted after 20 days via lifecycle rule / admin cleanup)
-    match /payment_screenshots/{userId}/{fileName} {
-      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
-      allow write: if isSignedIn() && request.auth.uid == userId
-                   && request.resource.size < 5 * 1024 * 1024
-                   && request.resource.contentType.matches('image/.*');
-      allow delete: if isAdmin();
-    }
-
-    // Address Voice Notes
-    match /voice_notes/{userId}/{fileName} {
-      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
-      allow write: if isSignedIn() && request.auth.uid == userId
-                   && request.resource.size < 5 * 1024 * 1024;
-      allow delete: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+    match /voice_notes/{userId}/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }

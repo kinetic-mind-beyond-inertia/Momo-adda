@@ -1,19 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
     function isSignedIn() {
       return request.auth != null;
     }
-
     function isAdmin() {
       return isSignedIn() && request.auth.token.email in [
         "nadeem786akhter@gmail.com"
       ];
     }
 
-    // Public read for shops, products, roads, serviceable pincodes, settings
-    match /shops/{shopId} {
+    match /settings/{docId} {
       allow read: if true;
       allow write: if isAdmin();
     }
@@ -33,41 +30,36 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    match /settings/{docId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Users & Saved Addresses
     match /users/{userId} {
-      allow read, write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow delete: if isAdmin();
 
-      match /addresses/{addressId} {
-        allow read, write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      match /addresses/{addrId} {
+        allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+        allow write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
       }
     }
 
-    // Orders
     match /orders/{orderId} {
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
       allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
-      allow update, delete: if isAdmin();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
     }
 
-    // Used UTRs (for duplicate/fake payment detection)
     match /used_utrs/{utr} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn() && !exists(/databases/$(database)/documents/used_utrs/$(utr));
+      allow create: if isSignedIn();
       allow update, delete: if isAdmin();
     }
 
-    // Suspicious / Fake Payment Attempts (Fraud Alerts for Admin)
     match /suspicious_attempts/{attemptId} {
       allow create: if isSignedIn();
       allow read, update, delete: if isAdmin();
     }
 
-    // Support Tickets (Raise Ticket for Help / Call-back)
     match /support_tickets/{ticketId} {
       allow create: if isSignedIn();
       allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());

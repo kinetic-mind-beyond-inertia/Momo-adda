@@ -1,22 +1,15 @@
-MOMO ADDA - COMPLETE SETUP GUIDE
-================================
+MOMO ADDA - UPDATED (FIRESTORE BASE64 + 10-DAY CLEANUP REMINDER)
+=================================================================
+Includes all 7 files required to run Momo Adda independently:
+1. index.html          - Customer Web App (Saved Addresses with individual Map Pin & NO Voice Note; Checkout with individual Order Map Pin, individual Order Voice Note in Base64, & Auto-Compressed Screenshot Base64)
+2. admin.html          - Admin Panel (Includes "Clean Voice Notes & Screenshots" button + 10-day cleanup reminder banner + plays Base64 audio & displays Base64 screenshots + opens order map pin)
+3. firebase-config.js  - Firebase project configuration & default settings
+4. firestore.rules     - Firestore Security Rules
+5. storage.rules       - Firebase Storage Security Rules
+6. lifecycle.json      - Optional 20-day auto-delete rule
+7. README.txt          - Setup guide
 
-Files Included:
-1. index.html          - Customer ordering app
-2. admin.html          - Admin dashboard (orders, fraud alerts, roads, pincodes, products)
-3. firebase-config.js  - Put your Firebase Project keys and UPI ID here
-4. firestore.rules     - Paste into Firebase Console > Firestore Database > Rules
-5. storage.rules       - Paste into Firebase Console > Storage > Rules
-6. lifecycle.json      - Optional Google Cloud Storage 20-day auto-delete rule
-
-Quick Setup Steps:
-1. Open firebase-config.js and replace YOUR_FIREBASE_API_KEY, YOUR_PROJECT_ID, YOUR_UPI_ID@okaxis.
-2. In Firebase Console:
-   - Enable Authentication (Email/Password).
-   - Enable Firestore Database and paste firestore.rules.
-   - Enable Storage and paste storage.rules.
-3. Host index.html, admin.html, and firebase-config.js together on Netlify / Firebase Hosting.
-4. Open admin.html and login with nadeem786akhter@gmail.com to add:
-   - Serviceable Pincodes (e.g. 821108)
-   - Dynamic Roads (e.g. सलथुआ रोड, कुदरा रोड, मोहनिया रोड)
-   - Products for Momo Adda Shop One
+SETUP STEPS:
+1. Open firebase-config.js and fill in your real Firebase Project keys and UPI ID.
+2. Upload all 7 files to your GitHub repository / hosting.
+3. In Firebase Console -> Firestore Database -> Rules: Paste firestore.rules and Publish.
