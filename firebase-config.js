@@ -1,4 +1,4 @@
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyDu1Hr6rAdEZpjvUYIY34LjOVYXLU6cBE8",
   authDomain: "momo-adda-a2890.firebaseapp.com",
   projectId: "momo-adda-a2890",
