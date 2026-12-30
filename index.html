@@ -296,7 +296,7 @@
 
 <div class="container">
   <!-- AUTH GATE (If not signed in) -->
-  <div id="auth-box" class="card hidden">
+  <div id="auth-box" class="card">
     <div class="section-title">लॉगिन / अकाउंट बनाएं</div>
     <p class="hint">ऑर्डर करने और एड्रेस सेव करने के लिए ईमेल और पासवर्ड से लॉगिन करें।</p>
     <label>ईमेल</label>
@@ -311,7 +311,7 @@
   </div>
 
   <!-- TAB 1: HOME -->
-  <section id="tab-home">
+  <section id="tab-home" class="hidden">
     <div class="card" style="padding:10px 14px;">
       <div style="font-size:13px; color:var(--muted);">दुकान चुनें</div>
       <div id="shop-selector" style="font-weight:700; font-size:15px; margin-top:2px;">Momo Adda Shop One</div>
@@ -526,7 +526,7 @@
 </div>
 
 <!-- Bottom Navigation -->
-<nav class="bottom-nav">
+<nav class="bottom-nav hidden" id="bottom-nav">
   <button class="nav-item active" data-tab="home">
     <span class="nav-icon">🏠</span>
     <span>होम</span>
@@ -635,14 +635,21 @@
     currentUser = user;
     const authBox = document.getElementById("auth-box");
     const userPill = document.getElementById("user-pill");
+    const bottomNav = document.getElementById("bottom-nav");
     if (user) {
       authBox.classList.add("hidden");
+      bottomNav.classList.remove("hidden");
+      switchTab("home");
       userPill.textContent = user.email;
       await loadProfile();
       await loadSavedAddresses();
       loadOrders();
     } else {
       authBox.classList.remove("hidden");
+      bottomNav.classList.add("hidden");
+      ["home", "cart", "account"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add("hidden");
+      });
       userPill.textContent = "Not logged in";
     }
   });
