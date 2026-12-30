@@ -1,6 +1,5 @@
-// Momo Adda - Firebase Configuration
-export const firebaseConfig = {
-  apiKey: "AlzaSyDuTHr6rAdEZpvUYIY34LjOYVXLU6cBE8",
+const firebaseConfig = {
+  apiKey: "AIzaSyDu1Hr6rAdEZpjvUYIY34LjOVYXLU6cBE8",
   authDomain: "momo-adda-a2890.firebaseapp.com",
   projectId: "momo-adda-a2890",
   storageBucket: "momo-adda-a2890.firebasestorage.app",
