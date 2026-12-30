@@ -2,133 +2,224 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MOMO ADDA - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MOMO ADDA - परसथुआ, रोहतास</title>
+  <!-- Free Interactive Map (Leaflet) - No API Key Needed -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: #fdf6ec;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px;
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: #fdf6ec; color: #222; min-height: 100vh; }
+    .hidden { display: none !important; }
+
+    /* Loading Overlay */
+    #loadingScreen {
+      position: fixed; inset: 0; background: #fdf6ec; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
     }
+    .spinner {
+      width: 36px; height: 36px; border: 4px solid #f3d5d5; border-top-color: #d62828;
+      border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Auth Card */
+    .auth-wrap { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
     .card {
-      background: #fff;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 16px;
-      padding: 24px 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      background: #fff; width: 100%; max-width: 420px; border-radius: 16px;
+      padding: 24px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
     }
     .brand { text-align: center; margin-bottom: 18px; }
     .brand h1 { margin: 8px 0 4px; color: #d62828; font-size: 24px; }
     .brand p { margin: 0; color: #666; font-size: 13px; }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      background: #f3f3f3;
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 18px;
-    }
+    .tabs { display: flex; gap: 8px; background: #f3f3f3; padding: 4px; border-radius: 10px; margin-bottom: 18px; }
     .tab-btn {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      font-weight: 600;
-      cursor: pointer;
-      color: #555;
+      flex: 1; padding: 10px; border: none; border-radius: 8px; background: transparent;
+      font-weight: 600; cursor: pointer; color: #555;
     }
     .tab-btn.active { background: #fff; color: #d62828; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #333; }
     .input-wrap { position: relative; margin-bottom: 14px; }
-    input {
-      width: 100%;
-      padding: 12px 42px 12px 12px;
-      border: 1.5px solid #ddd;
-      border-radius: 10px;
-      font-size: 15px;
-      outline: none;
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1.5px solid #ddd; border-radius: 10px;
+      font-size: 15px; outline: none; background: #fff;
     }
-    input:focus { border-color: #d62828; }
+    input:focus, select:focus, textarea:focus { border-color: #d62828; }
     .eye-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 18px;
-      color: #555;
-      padding: 4px;
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; font-size: 18px; color: #555; padding: 4px;
     }
     .primary-btn {
-      width: 100%;
-      padding: 13px;
-      background: #d62828;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 4px;
+      width: 100%; padding: 13px; background: #d62828; color: #fff; border: none;
+      border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 4px;
     }
     .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .outline-btn {
+      width: 100%; padding: 11px; background: #fff; color: #d62828; border: 1.5px solid #d62828;
+      border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
     .link-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: none;
-      border: none;
-      color: #d62828;
-      font-weight: 600;
-      margin-top: 14px;
-      cursor: pointer;
-      text-decoration: underline;
+      display: block; width: 100%; text-align: center; background: none; border: none;
+      color: #d62828; font-weight: 600; margin-top: 14px; cursor: pointer; text-decoration: underline;
     }
-    .msg {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      display: none;
-    }
+    .msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13px; display: none; }
     .msg.error { display: block; background: #ffe5e5; color: #b00020; }
     .msg.success { display: block; background: #e6f7ea; color: #1b5e20; }
-    .hidden { display: none !important; }
-    .logged-box { text-align: center; }
-    .logout-btn {
-      margin-top: 12px;
-      padding: 10px 18px;
-      border: 1.5px solid #d62828;
-      background: #fff;
-      color: #d62828;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
+
+    /* Main App Layout */
+    #appSection { max-width: 520px; margin: 0 auto; min-height: 100vh; background: #fff8f0; padding-bottom: 84px; position: relative; }
+    .app-header {
+      position: sticky; top: 0; z-index: 50; background: #d62828; color: #fff;
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .app-header h2 { margin: 0; font-size: 18px; }
+    .app-header small { display: block; font-size: 11px; opacity: 0.9; }
+
+    /* Food Filter Tabs (Mutually Exclusive) */
+    .filter-bar {
+      position: sticky; top: 58px; z-index: 45; background: #fff; padding: 10px 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-bottom: 1px solid #eee;
+    }
+    .filter-pill {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 9px 6px; border: 1.5px solid #ddd; border-radius: 10px;
+      background: #fafafa; font-size: 12px; font-weight: 700; cursor: pointer; color: #444;
+    }
+    .filter-pill .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .dot.veg { background: #1b8a3b; }
+    .dot.nonveg { background: #d62828; }
+    .dot.egg { background: #e09f00; }
+    .filter-pill.active[data-filter="veg"] { background: #e8f7ec; border-color: #1b8a3b; color: #1b5e20; }
+    .filter-pill.active[data-filter="nonveg"] { background: #fdecec; border-color: #d62828; color: #a11616; }
+    .filter-pill.active[data-filter="egg"] { background: #fff6dc; border-color: #e09f00; color: #8a5e00; }
+
+    .page-body { padding: 12px; }
+    .section-title { margin: 4px 0 12px; font-size: 16px; color: #333; }
+
+    /* Product Cards */
+    .product-card {
+      background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #f0e6d8;
+    }
+    .product-info h4 { margin: 4px 0 4px; font-size: 15px; color: #222; }
+    .product-info p { margin: 0 0 6px; font-size: 12px; color: #666; }
+    .product-price { font-size: 15px; font-weight: 800; color: #d62828; }
+    .badge-type { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+    .badge-type.veg { background: #e8f7ec; color: #1b5e20; }
+    .badge-type.nonveg { background: #fdecec; color: #a11616; }
+    .badge-type.egg { background: #fff6dc; color: #8a5e00; }
+
+    /* Stepper */
+    .add-btn {
+      padding: 8px 16px; background: #fff; color: #d62828; border: 1.5px solid #d62828;
+      border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; min-width: 82px;
+    }
+    .stepper {
+      display: inline-flex; align-items: center; background: #d62828; color: #fff;
+      border-radius: 8px; overflow: hidden; min-width: 86px; justify-content: space-between;
+    }
+    .stepper button {
+      background: transparent; border: none; color: #fff; font-size: 18px; font-weight: 800;
+      padding: 6px 10px; cursor: pointer; line-height: 1;
+    }
+    .stepper span { font-weight: 700; font-size: 14px; padding: 0 2px; }
+
+    /* Panel Cards (Cart & Account) */
+    .panel-card {
+      background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #f0e6d8;
+    }
+    .panel-card h3 { margin: 0 0 10px; font-size: 15px; color: #d62828; }
+    .hint-text { font-size: 11px; color: #666; margin-top: -8px; margin-bottom: 10px; display: block; }
+    .age-pill {
+      display: inline-block; background: #e8f7ec; color: #1b5e20; font-size: 12px;
+      font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 10px;
+    }
+
+    /* Map Picker */
+    .map-container {
+      position: relative; width: 100%; height: 260px; border-radius: 12px;
+      overflow: hidden; border: 1.5px solid #ddd; margin-bottom: 8px;
+    }
+    #map { width: 100%; height: 100%; z-index: 1; }
+    .center-pin {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%);
+      font-size: 32px; z-index: 400; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+    }
+    .coords-bar {
+      font-size: 11px; color: #444; background: #f3f3f3; padding: 6px 10px;
+      border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Voice Note */
+    .voice-box {
+      background: #fff5f5; border: 1.5px dashed #d62828; border-radius: 12px;
+      padding: 12px; text-align: center; margin-bottom: 12px;
+    }
+    .voice-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px; background: #d62828;
+      color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; user-select: none;
+    }
+    .voice-btn.recording { background: #1b8a3b; }
+    .wave { display: flex; justify-content: center; align-items: center; gap: 4px; height: 28px; margin-top: 8px; }
+    .wave span {
+      width: 4px; height: 8px; background: #d62828; border-radius: 4px;
+      animation: waveAnim 0.7s ease-in-out infinite;
+    }
+    .wave span:nth-child(2) { animation-delay: 0.1s; }
+    .wave span:nth-child(3) { animation-delay: 0.2s; }
+    .wave span:nth-child(4) { animation-delay: 0.3s; }
+    .wave span:nth-child(5) { animation-delay: 0.4s; }
+    @keyframes waveAnim { 0%, 100% { height: 8px; } 50% { height: 26px; } }
+
+    .saved-addr {
+      border: 1px solid #eee; border-radius: 10px; padding: 10px; margin-top: 8px; background: #fafafa; font-size: 13px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px;
+      background: #fff; border-top: 1px solid #e5e5e5; display: grid; grid-template-columns: repeat(3, 1fr);
+      z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-btn {
+      position: relative; background: none; border: none; padding: 10px 6px 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 700; color: #666; cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 20px; }
+    .nav-btn.active { color: #d62828; }
+    .cart-badge {
+      position: absolute; top: 6px; right: 24%; background: #d62828; color: #fff;
+      font-size: 10px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 99px;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="brand">
-      <h1>MOMO ADDA</h1>
-      <p>परसथुआ, रोहतास • Superfast &amp; Steaming Hot</p>
-    </div>
 
-    <!-- लॉग-इन / साइन-अप व्यू -->
-    <div id="authSection">
+  <!-- Loading Screen -->
+  <div id="loadingScreen">
+    <div class="spinner"></div>
+    <div style="font-weight:600;color:#555;">लोड हो रहा है...</div>
+  </div>
+
+  <!-- AUTH SECTION -->
+  <div id="authSection" class="auth-wrap hidden">
+    <div class="card">
+      <div class="brand">
+        <h1>MOMO ADDA</h1>
+        <p>परसथुआ, रोहतास • Superfast &amp; Steaming Hot</p>
+      </div>
+
       <div class="tabs">
         <button type="button" class="tab-btn active" id="tabLogin">लॉग-इन (Login)</button>
         <button type="button" class="tab-btn" id="tabSignup">नया अकाउंट (Sign Up)</button>
       </div>
+
+      <h3 id="authHeading" style="margin:0 0 12px;font-size:15px;color:#333;">अपने अकाउंट में लॉग-इन करें</h3>
 
       <form id="authForm">
         <label for="emailInput">ईमेल आईडी (Email ID)</label>
@@ -148,35 +239,154 @@
       <button type="button" class="link-btn" id="forgotPasswordBtn">पासवर्ड भूल गए? (Forgot Password)</button>
       <div id="statusMsg" class="msg"></div>
     </div>
+  </div>
 
-    <!-- लॉग-इन होने के बाद का व्यू -->
-    <div id="userSection" class="logged-box hidden">
-      <h3 style="margin-top:0;color:#1b5e20;">स्वागत है!</h3>
-      <p id="userEmailText" style="font-weight:600;color:#333;"></p>
-      <button type="button" class="logout-btn" id="logoutBtn">लॉग-आउट करें</button>
+  <!-- MAIN APP SECTION (After Login) -->
+  <div id="appSection" class="hidden">
+    <div class="app-header">
+      <div>
+        <h2>MOMO ADDA</h2>
+        <small>परसथुआ, रोहतास • ताज़ा और गरमा-गरम</small>
+      </div>
+      <div id="headerUserEmail" style="font-size:11px;opacity:0.9;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
     </div>
+
+    <!-- HOME PAGE -->
+    <div id="pageHome">
+      <div class="filter-bar">
+        <button type="button" class="filter-pill active" data-filter="veg"><span class="dot veg"></span>Pure Veg</button>
+        <button type="button" class="filter-pill" data-filter="nonveg"><span class="dot nonveg"></span>Non-Veg</button>
+        <button type="button" class="filter-pill" data-filter="egg"><span class="dot egg"></span>Veg + Egg</button>
+      </div>
+      <div class="page-body">
+        <h3 class="section-title" id="menuHeading">🟢 Pure Veg मेन्यू</h3>
+        <div id="productList"></div>
+      </div>
+    </div>
+
+    <!-- CART PAGE -->
+    <div id="pageCart" class="page-body hidden">
+      <h3 class="section-title">🛒 आपका कार्ट</h3>
+      <div id="cartItems"></div>
+      <div id="cartSummary" class="panel-card hidden">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:10px;">
+          <span>कुल राशि</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button type="button" class="primary-btn" id="placeOrderBtn">ऑर्डर कन्फर्म करें</button>
+        <div id="orderMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <!-- MY ACCOUNT PAGE -->
+    <div id="pageAccount" class="page-body hidden">
+      <div class="panel-card">
+        <h3>👤 प्रोफ़ाइल जानकारी</h3>
+        <label for="fullNameInput">पूरा नाम (अधिकतम 15 अक्षर, सिर्फ़ अल्फाबेट्स)</label>
+        <input type="text" id="fullNameInput" maxlength="15" placeholder="जैसे: Rahul Kumar" />
+        <span class="hint-text" id="nameCount">0 / 15 अक्षर (नंबर या सिंबल मान्य नहीं)</span>
+
+        <label for="dobInput">जन्मतिथि (DOB)</label>
+        <input type="date" id="dobInput" />
+        <div id="ageDisplay" class="age-pill hidden">उम्र: -- वर्ष</div>
+
+        <label for="phone1">प्राइमरी मोबाइल नंबर * (6–9 से शुरू, 10 अंक)</label>
+        <input type="tel" id="phone1" maxlength="10" inputmode="numeric" placeholder="9876543210" />
+
+        <label for="phone2" style="margin-top:10px;">सेकेंडरी मोबाइल नंबर (6–9 से शुरू, 10 अंक)</label>
+        <input type="tel" id="phone2" maxlength="10" inputmode="numeric" placeholder="वैकल्पिक दूसरा नंबर" />
+
+        <label for="phone3" style="margin-top:10px;">तीसरा मोबाइल नंबर (6–9 से शुरू, 10 अंक)</label>
+        <input type="tel" id="phone3" maxlength="10" inputmode="numeric" placeholder="वैकल्पिक तीसरा नंबर" />
+
+        <button type="button" class="primary-btn" id="saveProfileBtn" style="margin-top:12px;">प्रोफ़ाइल सेव करें</button>
+        <div id="profileMsg" class="msg"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>📍 नया एड्रेस जोड़ें (परसथुआ लोकल)</h3>
+        <label for="addrTag">एड्रेस टैग (नाम)</label>
+        <select id="addrTag">
+          <option value="घर (Home)">घर (Home)</option>
+          <option value="दुकान / ऑफिस">दुकान / ऑफिस</option>
+          <option value="दोस्त / अन्य">दोस्त / अन्य</option>
+        </select>
+
+        <label for="addrRoad" style="margin-top:10px;">रोड / दिशा चुनें</label>
+        <select id="addrRoad">
+          <option value="सलथुआ रोड">सलथुआ रोड</option>
+          <option value="कुदरा रोड (पुल से पहले)">कुदरा रोड (पुल से पहले)</option>
+          <option value="कुदरा रोड (पुल पार करने के बाद)">कुदरा रोड (पुल पार करने के बाद)</option>
+          <option value="नुआंव रोड">नुआंव रोड</option>
+          <option value="मोहनिया रोड">मोहनिया रोड</option>
+          <option value="मतबरपुर साइड">मतबरपुर साइड</option>
+          <option value="थाना के पास / चौराहा">थाना के पास / चौराहा</option>
+        </select>
+
+        <label for="addrDetail" style="margin-top:10px;">बारीक पता (किसके बगल में / स्कूल / गली)</label>
+        <textarea id="addrDetail" rows="3" placeholder="(बारीकी से लिखें: प्राइमरी या सेकेंडरी स्कूल के पास, चौराहे से किधर, किस दुकान/मकान के बगल में...)"></textarea>
+
+        <label style="margin-top:10px;">मैप पर पिन सेट करें (मैप को स्लाइड करें)</label>
+        <div class="map-container">
+          <div id="map"></div>
+          <div class="center-pin">📍</div>
+        </div>
+        <div class="coords-bar">
+          <span id="coordsText">Lat: 25.0950, Lng: 83.7580</span>
+          <button type="button" id="locateMeBtn" style="border:none;background:#d62828;color:#fff;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;">मेरी लोकेशन</button>
+        </div>
+
+        <div class="voice-box">
+          <button type="button" class="voice-btn" id="voiceRecordBtn">🎙️ बोलकर रास्ता समझाएं (दबाकर रखें)</button>
+          <div id="voiceWave" class="wave hidden">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div id="voiceStatus" style="font-size:12px;color:#555;margin-top:6px;">अभी कोई वॉइस नोट रिकॉर्ड नहीं है</div>
+          <audio id="voicePreview" controls class="hidden" style="width:100%;margin-top:8px;height:36px;"></audio>
+        </div>
+
+        <button type="button" class="primary-btn" id="saveAddressBtn">एड्रेस सेव करें</button>
+        <div id="addrMsg" class="msg"></div>
+
+        <div id="savedAddressesList" style="margin-top:12px;"></div>
+      </div>
+
+      <button type="button" class="outline-btn" id="logoutBtn" style="margin-bottom:10px;">लॉग-आउट करें</button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-page="pageHome">
+        <span class="ico">🏠</span><span>होम</span>
+      </button>
+      <button type="button" class="nav-btn" data-page="pageCart">
+        <span class="ico">🛒</span><span>कार्ट</span>
+        <span id="cartBadge" class="cart-badge hidden">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-page="pageAccount">
+        <span class="ico">👤</span><span>माय अकाउंट</span>
+      </button>
+    </nav>
   </div>
 
   <script type="module">
     import { firebaseConfig } from "./firebase-config.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      sendPasswordResetEmail,
-      sendEmailVerification,
-      onAuthStateChanged,
-      signOut
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      sendPasswordResetEmail, sendEmailVerification, onAuthStateChanged, signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
 
-    let mode = "login"; // "login" या "signup"
-
+    // Elements
+    const loadingScreen = document.getElementById("loadingScreen");
+    const authSection = document.getElementById("authSection");
+    const appSection = document.getElementById("appSection");
     const tabLogin = document.getElementById("tabLogin");
     const tabSignup = document.getElementById("tabSignup");
+    const authHeading = document.getElementById("authHeading");
     const authForm = document.getElementById("authForm");
     const emailInput = document.getElementById("emailInput");
     const passwordInput = document.getElementById("passwordInput");
@@ -184,113 +394,382 @@
     const submitBtn = document.getElementById("submitBtn");
     const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
     const statusMsg = document.getElementById("statusMsg");
-    const authSection = document.getElementById("authSection");
-    const userSection = document.getElementById("userSection");
-    const userEmailText = document.getElementById("userEmailText");
+    const headerUserEmail = document.getElementById("headerUserEmail");
     const logoutBtn = document.getElementById("logoutBtn");
 
-    function showMessage(text, type = "error") {
-      statusMsg.textContent = text;
-      statusMsg.className = "msg " + type;
+    let mode = "login";
+    let currentUser = null;
+    let activeFilter = "veg";
+    let cart = JSON.parse(localStorage.getItem("momo_cart") || "{}");
+
+    // Sample Products (Admin products yahan se connect honge)
+    const products = [
+      { id: "m1", name: "वेज स्टीम मोमो (6 पीस)", desc: "ताज़ी सब्ज़ियों और लाल चटनी के साथ", price: 50, type: "veg" },
+      { id: "m2", name: "वेज फ्राई मोमो (6 पीस)", desc: "कुरकुरे फ्राई मोमो + मेयोनीज़", price: 60, type: "veg" },
+      { id: "m3", name: "पनीर स्टीम मोमो (6 पीस)", desc: "मसालेदार पनीर स्टफिंग", price: 80, type: "veg" },
+      { id: "m4", name: "चिकन स्टीम मोमो (6 पीस)", desc: "जूसी चिकन कीमा मोमो", price: 80, type: "nonveg" },
+      { id: "m5", name: "चिकन फ्राई मोमो (6 पीस)", desc: "क्रंची चिकन मोमो", price: 90, type: "nonveg" },
+      { id: "m6", name: "वेज + एग मोमो (6 पीस)", desc: "सब्ज़ियों और अंडे का खास स्वाद", price: 70, type: "egg" }
+    ];
+
+    function showMessage(el, text, type = "error") {
+      el.textContent = text;
+      el.className = "msg " + type;
     }
 
+    // AUTH LOGIC
     function setMode(newMode) {
       mode = newMode;
       statusMsg.className = "msg";
       if (mode === "login") {
         tabLogin.classList.add("active");
         tabSignup.classList.remove("active");
+        authHeading.textContent = "अपने अकाउंट में लॉग-इन करें";
         submitBtn.textContent = "लॉग-इन करें";
         forgotPasswordBtn.classList.remove("hidden");
       } else {
         tabSignup.classList.add("active");
         tabLogin.classList.remove("active");
+        authHeading.textContent = "नया MOMO ADDA अकाउंट बनाएं";
         submitBtn.textContent = "नया अकाउंट बनाएं";
         forgotPasswordBtn.classList.add("hidden");
       }
     }
-
     tabLogin.addEventListener("click", () => setMode("login"));
     tabSignup.addEventListener("click", () => setMode("signup"));
 
-    // आँख वाला (Show/Hide Password) बटन
     togglePasswordBtn.addEventListener("click", () => {
       const isHidden = passwordInput.type === "password";
       passwordInput.type = isHidden ? "text" : "password";
       togglePasswordBtn.textContent = isHidden ? "🙈" : "👁️";
     });
 
-    // लॉग-इन / साइन-अप सबमिट
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = emailInput.value.trim();
       const password = passwordInput.value;
-
       if (!email || password.length < 6) {
-        showMessage("सही ईमेल और कम से कम 6 अक्षर का पासवर्ड डालें।", "error");
+        showMessage(statusMsg, "सही ईमेल और कम से कम 6 अक्षर का पासवर्ड डालें।", "error");
         return;
       }
-
       submitBtn.disabled = true;
-      showMessage(mode === "login" ? "लॉग-इन हो रहा है..." : "अकाउंट बन रहा है...", "success");
-
+      showMessage(statusMsg, mode === "login" ? "लॉग-इन हो रहा है..." : "अकाउंट बन रहा है...", "success");
       try {
         if (mode === "login") {
           await signInWithEmailAndPassword(auth, email, password);
-          showMessage("लॉग-इन सफल रहा!", "success");
         } else {
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           await sendEmailVerification(cred.user);
-          showMessage("अकाउंट बन गया! आपके ईमेल पर वेरिफ़िकेशन लिंक भेजा गया है।", "success");
+          showMessage(statusMsg, "अकाउंट बन गया! आपके ईमेल पर वेरिफ़िकेशन लिंक भेजा गया है।", "success");
         }
       } catch (err) {
-        console.error(err);
         let msg = "त्रुटि: " + err.code;
-        if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
+        if (["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(err.code)) {
           msg = "ईमेल या पासवर्ड गलत है।";
         } else if (err.code === "auth/email-already-in-use") {
           msg = "यह ईमेल पहले से रजिस्टर्ड है। कृपया 'लॉग-इन' करें।";
-        } else if (err.code === "auth/weak-password") {
-          msg = "पासवर्ड कम से कम 6 अक्षर का होना चाहिए।";
-        } else if (err.code === "auth/unauthorized-domain") {
-          msg = "Firebase में अपना GitHub Pages डोमेन Authorized domains में जोड़ें।";
         }
-        showMessage(msg, "error");
+        showMessage(statusMsg, msg, "error");
       } finally {
         submitBtn.disabled = false;
       }
     });
 
-    // Forgot Password बटन
     forgotPasswordBtn.addEventListener("click", async () => {
       const email = emailInput.value.trim();
-      if (!email) {
-        showMessage("पासवर्ड रीसेट करने के लिए पहले ऊपर अपनी ईमेल आईडी लिखें।", "error");
-        emailInput.focus();
-        return;
-      }
+      if (!email) { showMessage(statusMsg, "पहले ऊपर अपनी ईमेल आईडी लिखें।", "error"); return; }
       try {
         await sendPasswordResetEmail(auth, email);
-        showMessage("पासवर्ड रीसेट लिंक आपके ईमेल (" + email + ") पर भेज दिया गया है। Inbox और Spam दोनों चेक करें।", "success");
-      } catch (err) {
-        console.error(err);
-        showMessage("रीसेट लिंक नहीं जा सका: " + err.code, "error");
+        showMessage(statusMsg, "रीसेट लिंक आपके ईमेल पर भेज दिया गया है।", "success");
+      } catch (err) { showMessage(statusMsg, "त्रुटि: " + err.code, "error"); }
+    });
+
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    // NAVIGATION
+    const navBtns = document.querySelectorAll(".nav-btn");
+    const pages = ["pageHome", "pageCart", "pageAccount"];
+    let mapInitialized = false;
+    let map, selectedLat = 25.0950, selectedLng = 83.7580;
+
+    navBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.page;
+        navBtns.forEach(b => b.classList.toggle("active", b === btn));
+        pages.forEach(p => document.getElementById(p).classList.toggle("hidden", p !== target));
+        if (target === "pageCart") renderCart();
+        if (target === "pageAccount") initMap();
+      });
+    });
+
+    // FOOD FILTERS (Mutually Exclusive)
+    const filterPills = document.querySelectorAll(".filter-pill");
+    filterPills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        activeFilter = pill.dataset.filter;
+        filterPills.forEach(p => p.classList.toggle("active", p === pill));
+        renderProducts();
+      });
+    });
+
+    function saveCart() {
+      localStorage.setItem("momo_cart", JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const totalQty = Object.values(cart).reduce((a, b) => a + b, 0);
+      const badge = document.getElementById("cartBadge");
+      badge.textContent = totalQty;
+      badge.classList.toggle("hidden", totalQty === 0);
+    }
+
+    window.changeQty = function(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      saveCart();
+      renderProducts();
+      renderCart();
+    };
+
+    function renderProducts() {
+      const heading = document.getElementById("menuHeading");
+      heading.textContent = activeFilter === "veg" ? "🟢 Pure Veg मेन्यू" : activeFilter === "nonveg" ? "🔴 Non-Veg मेन्यू" : "🟡 Veg + Egg मेन्यू";
+      const list = document.getElementById("productList");
+      const filtered = products.filter(p => p.type === activeFilter);
+      list.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        const typeLabel = p.type === "veg" ? "VEG" : p.type === "nonveg" ? "NON-VEG" : "VEG+EGG";
+        return `
+          <div class="product-card">
+            <div class="product-info">
+              <span class="badge-type ${p.type}">${typeLabel}</span>
+              <h4>${p.name}</h4>
+              <p>${p.desc}</p>
+              <div class="product-price">₹${p.price}</div>
+            </div>
+            <div>
+              ${qty === 0
+                ? `<button type="button" class="add-btn" onclick="changeQty('${p.id}', 1)">Add +</button>`
+                : `<div class="stepper">
+                     <button type="button" onclick="changeQty('${p.id}', -1)">−</button>
+                     <span>${qty}</span>
+                     <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
+                   </div>`
+              }
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const summary = document.getElementById("cartSummary");
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="panel-card" style="text-align:center;color:#666;">आपका कार्ट खाली है। होम से मोमो जोड़ें।</div>`;
+        summary.classList.add("hidden");
+        return;
       }
+      let total = 0;
+      container.innerHTML = entries.map(([id, qty]) => {
+        const p = products.find(x => x.id === id);
+        if (!p) return "";
+        const sub = p.price * qty;
+        total += sub;
+        return `
+          <div class="product-card">
+            <div class="product-info">
+              <h4>${p.name}</h4>
+              <div class="product-price">₹${p.price} × ${qty} = ₹${sub}</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('${p.id}', -1)">−</button>
+              <span>${qty}</span>
+              <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
+            </div>
+          </div>`;
+      }).join("");
+      document.getElementById("cartTotal").textContent = "₹" + total;
+      summary.classList.remove("hidden");
+    }
+
+    document.getElementById("placeOrderBtn").addEventListener("click", () => {
+      showMessage(document.getElementById("orderMsg"), "ऑर्डर अनुरोध दर्ज हो गया! (जल्द ही Admin Panel से लाइव कनेक्ट होगा।)", "success");
     });
 
-    // लॉग-आउट बटन
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
+    // PROFILE VALIDATIONS
+    const fullNameInput = document.getElementById("fullNameInput");
+    const nameCount = document.getElementById("nameCount");
+    fullNameInput.addEventListener("input", () => {
+      // Only alphabets & single spaces, max 15 chars
+      let val = fullNameInput.value.replace(/[^A-Za-z\s]/g, "").replace(/\s{2,}/g, " ").slice(0, 15);
+      fullNameInput.value = val;
+      nameCount.textContent = `${val.length} / 15 अक्षर (नंबर या सिंबल मान्य नहीं)`;
     });
 
+    const dobInput = document.getElementById("dobInput");
+    const ageDisplay = document.getElementById("ageDisplay");
+    dobInput.addEventListener("change", () => {
+      if (!dobInput.value) { ageDisplay.classList.add("hidden"); return; }
+      const dob = new Date(dobInput.value);
+      const diff = Date.now() - dob.getTime();
+      const age = Math.floor(diff / (365.25 * 24 * 60 * 60 * 1000));
+      ageDisplay.textContent = `उम्र: ${age >= 0 ? age : 0} वर्ष`;
+      ageDisplay.classList.remove("hidden");
+    });
+
+    ["phone1", "phone2", "phone3"].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => {
+        el.value = el.value.replace(/\D/g, "").slice(0, 10);
+      });
+    });
+
+    function isValidIndianMobile(num) {
+      return /^[6-9]\d{9}$/.test(num);
+    }
+
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      const msgEl = document.getElementById("profileMsg");
+      const name = fullNameInput.value.trim();
+      const p1 = document.getElementById("phone1").value;
+      const p2 = document.getElementById("phone2").value;
+      const p3 = document.getElementById("phone3").value;
+      if (!name || name.length > 15) { showMessage(msgEl, "कृपया सही नाम लिखें (अधिकतम 15 अक्षर)।", "error"); return; }
+      if (!isValidIndianMobile(p1)) { showMessage(msgEl, "प्राइमरी मोबाइल नंबर 6–9 से शुरू होकर 10 अंक का होना चाहिए।", "error"); return; }
+      if (p2 && !isValidIndianMobile(p2)) { showMessage(msgEl, "सेकेंडरी मोबाइल नंबर गलत है।", "error"); return; }
+      if (p3 && !isValidIndianMobile(p3)) { showMessage(msgEl, "तीसरा मोबाइल नंबर गलत है।", "error"); return; }
+      localStorage.setItem("momo_profile_" + currentUser.uid, JSON.stringify({ name, dob: dobInput.value, p1, p2, p3 }));
+      showMessage(msgEl, "प्रोफ़ाइल सुरक्षित हो गई!", "success");
+    });
+
+    // MAP PIN PICKER (Leaflet)
+    function initMap() {
+      if (mapInitialized) { setTimeout(() => map.invalidateSize(), 200); return; }
+      map = L.map("map").setView([selectedLat, selectedLng], 15);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
+      map.on("move", () => {
+        const c = map.getCenter();
+        selectedLat = c.lat; selectedLng = c.lng;
+        document.getElementById("coordsText").textContent = `Lat: ${selectedLat.toFixed(5)}, Lng: ${selectedLng.toFixed(5)}`;
+      });
+      mapInitialized = true;
+      setTimeout(() => map.invalidateSize(), 200);
+    }
+
+    document.getElementById("locateMeBtn").addEventListener("click", () => {
+      if (!navigator.geolocation || !map) return;
+      navigator.geolocation.getCurrentPosition(pos => {
+        map.setView([pos.coords.latitude, pos.coords.longitude], 17);
+      });
+    });
+
+    // PUSH-AND-HOLD VOICE NOTE
+    let mediaRecorder, audioChunks = [], voiceDataUrl = "";
+    const voiceBtn = document.getElementById("voiceRecordBtn");
+    const voiceWave = document.getElementById("voiceWave");
+    const voiceStatus = document.getElementById("voiceStatus");
+    const voicePreview = document.getElementById("voicePreview");
+
+    async function startRecording(e) {
+      e.preventDefault();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = ev => audioChunks.push(ev.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            voiceDataUrl = reader.result;
+            voicePreview.src = voiceDataUrl;
+            voicePreview.classList.remove("hidden");
+            voiceStatus.textContent = "वॉइस नोट रिकॉर्ड हो गया! सुनने के लिए प्ले दबाएँ।";
+          };
+          reader.readAsDataURL(blob);
+          stream.getTracks().forEach(t => t.stop());
+        };
+        mediaRecorder.start();
+        voiceBtn.classList.add("recording");
+        voiceBtn.textContent = "🔴 रिकॉर्ड हो रहा है... (छोड़ने पर रुकेगा)";
+        voiceWave.classList.remove("hidden");
+      } catch {
+        voiceStatus.textContent = "माइक की अनुमति (Permission) दें।";
+      }
+    }
+    function stopRecording(e) {
+      e.preventDefault();
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        voiceBtn.classList.remove("recording");
+        voiceBtn.textContent = "🎙️ बोलकर रास्ता समझाएं (दबाकर रखें)";
+        voiceWave.classList.add("hidden");
+      }
+    }
+    voiceBtn.addEventListener("mousedown", startRecording);
+    voiceBtn.addEventListener("touchstart", startRecording);
+    voiceBtn.addEventListener("mouseup", stopRecording);
+    voiceBtn.addEventListener("touchend", stopRecording);
+    voiceBtn.addEventListener("mouseleave", stopRecording);
+
+    // SAVE ADDRESS
+    function loadAddresses() {
+      const list = JSON.parse(localStorage.getItem("momo_addrs_" + currentUser.uid) || "[]");
+      document.getElementById("savedAddressesList").innerHTML = list.map(a => `
+        <div class="saved-addr">
+          <strong>${a.tag}</strong> • ${a.road}<br/>
+          ${a.detail}<br/>
+          <small style="color:#666;">📍 ${a.lat.toFixed(5)}, ${a.lng.toFixed(5)}</small>
+          ${a.voice ? `<audio controls src="${a.voice}" style="width:100%;height:32px;margin-top:6px;"></audio>` : ""}
+        </div>`).join("");
+    }
+
+    document.getElementById("saveAddressBtn").addEventListener("click", () => {
+      const detail = document.getElementById("addrDetail").value.trim();
+      const msgEl = document.getElementById("addrMsg");
+      if (!detail) { showMessage(msgEl, "कृपया बारीक पता और लैंडमार्क लिखें।", "error"); return; }
+      const list = JSON.parse(localStorage.getItem("momo_addrs_" + currentUser.uid) || "[]");
+      list.unshift({
+        tag: document.getElementById("addrTag").value,
+        road: document.getElementById("addrRoad").value,
+        detail, lat: selectedLat, lng: selectedLng, voice: voiceDataUrl
+      });
+      localStorage.setItem("momo_addrs_" + currentUser.uid, JSON.stringify(list));
+      document.getElementById("addrDetail").value = "";
+      voiceDataUrl = ""; voicePreview.classList.add("hidden");
+      voiceStatus.textContent = "अभी कोई वॉइस नोट रिकॉर्ड नहीं है";
+      showMessage(msgEl, "एड्रेस सेव हो गया!", "success");
+      loadAddresses();
+    });
+
+    // AUTH STATE
     onAuthStateChanged(auth, (user) => {
+      loadingScreen.classList.add("hidden");
       if (user) {
+        currentUser = user;
         authSection.classList.add("hidden");
-        userSection.classList.remove("hidden");
-        userEmailText.textContent = user.email;
+        appSection.classList.remove("hidden");
+        headerUserEmail.textContent = user.email;
+        renderProducts();
+        updateCartBadge();
+        loadAddresses();
+        const savedProf = JSON.parse(localStorage.getItem("momo_profile_" + user.uid) || "null");
+        if (savedProf) {
+          fullNameInput.value = savedProf.name || "";
+          nameCount.textContent = `${(savedProf.name || "").length} / 15 अक्षर (नंबर या सिंबल मान्य नहीं)`;
+          dobInput.value = savedProf.dob || "";
+          document.getElementById("phone1").value = savedProf.p1 || "";
+          document.getElementById("phone2").value = savedProf.p2 || "";
+          document.getElementById("phone3").value = savedProf.p3 || "";
+          dobInput.dispatchEvent(new Event("change"));
+        }
       } else {
+        currentUser = null;
         authSection.classList.remove("hidden");
-        userSection.classList.add("hidden");
+        appSection.classList.add("hidden");
       }
     });
   </script>
