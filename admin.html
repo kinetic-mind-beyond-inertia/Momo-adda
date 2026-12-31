@@ -17,65 +17,19 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); }
-    header {
-      background: #111827;
-      color: #fff;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+    header { background: #111827; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
     .container { max-width: 1050px; margin: 0 auto; padding: 14px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
-    .tab-btn {
-      white-space: nowrap;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .tab-btn { white-space: nowrap; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    .btn { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
     .btn-sm { padding: 5px 9px; font-size: 12px; }
     .btn-green { background: var(--green); }
     .btn-gray { background: #4b5563; }
+    .btn-amber { background: var(--amber); }
     label { display: block; font-size: 12px; font-weight: 600; margin: 8px 0 4px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 13px;
-    }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
     .hidden { display: none !important; }
@@ -86,28 +40,11 @@
     .badge-blue { background: #dbeafe; color: #1e40af; }
     .alert-box { background: #fee2e2; border: 1px solid #f87171; color: #991b1b; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; }
     .reminder-box { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 12px; border-radius: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
-    .item-row {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: #fafafa;
-    }
-    .switch-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      background: #f9fafb;
-    }
-    .switch-toggle {
-      width: auto;
-      transform: scale(1.3);
-      cursor: pointer;
-    }
+    .item-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
+    .shop-group-box { border: 1px solid #e5e7eb; background: #fff; border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
+    .shop-group-title { font-weight: 800; font-size: 12px; color: #b91c1c; margin-bottom: 3px; display: flex; justify-content: space-between; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: #f9fafb; }
+    .switch-toggle { width: auto; transform: scale(1.3); cursor: pointer; }
     .shot-thumb { max-width: 220px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; display: block; }
   </style>
 </head>
@@ -151,13 +88,14 @@
       <button class="tab-btn active" data-tab="orders">📦 Orders</button>
       <button class="tab-btn" data-tab="customers">👥 Customers (<span id="cust-count-badge">0</span>)</button>
       <button class="tab-btn" data-tab="fraud">🚨 Fraud Alerts (<span id="fraud-count">0</span>)</button>
+      <button class="tab-btn" data-tab="shops">🏪 Create Shop</button>
       <button class="tab-btn" data-tab="products">🥟 Products & Menu</button>
       <button class="tab-btn" data-tab="roads">🛣 Roads & Pincodes</button>
       <button class="tab-btn" data-tab="settings">⚙ Payment & UPI Switches</button>
       <button class="tab-btn" data-tab="support">📞 Support Tickets</button>
     </div>
 
-    <!-- 1. ORDERS + STORAGE CLEANUP BUTTON -->
+    <!-- 1. ORDERS -->
     <div id="tab-orders" class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <div>
@@ -173,7 +111,7 @@
       <div id="admin-orders-list">Loading orders...</div>
     </div>
 
-    <!-- 2. CUSTOMERS DIRECTORY -->
+    <!-- 2. CUSTOMERS -->
     <div id="tab-customers" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3>कुल कस्टमर्स (Total Customers: <span id="total-customers-num">0</span>)</h3>
@@ -185,13 +123,59 @@
     <!-- 3. FRAUD ALERTS -->
     <div id="tab-fraud" class="card hidden">
       <h3 style="margin-bottom:8px;">Fraud & Verification Alerts</h3>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">डुप्लीकेट UTR और स्क्रीनशॉट डेट/टाइम मिसमैच अलर्ट यहाँ दिखते हैं।</p>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">डुप्लीकेट UTR और स्क्रीनशॉट डेट/टाइम/अमाउंट मिसमैच अलर्ट यहाँ दिखते हैं।</p>
       <div id="admin-fraud-list"></div>
     </div>
 
-    <!-- 4. PRODUCTS -->
+    <!-- 3B. CREATE SHOP -->
+    <div id="tab-shops" class="card hidden">
+      <h3 style="margin-bottom:8px;">🏪 Create / Edit / Manage Shops</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">अपनी मर्ज़ी से कोई भी शॉप बनाएं, 2–3 लाइन का डिस्क्रिप्शन व टाइमिंग लिखें, और Open / Closed स्विच से नियंत्रित करें।</p>
+      <input type="hidden" id="edit-shop-id" />
+      <div class="row-2">
+        <div>
+          <label>Shop Name *</label>
+          <input type="text" id="new-shop-name" placeholder="उदाहरण: Momo Adda Shop 1" />
+        </div>
+        <div>
+          <label>Shop Location / Landmark</label>
+          <input type="text" id="new-shop-location" placeholder="उदाहरण: परसथुआ मेन बाजार" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label>Shop Timing</label>
+          <input type="text" id="new-shop-timing" placeholder="उदाहरण: शाम 4:00 से रात 10:00 बजे तक" />
+        </div>
+        <div>
+          <label>Status</label>
+          <select id="new-shop-status">
+            <option value="open">OPEN (ऑर्डर चालू)</option>
+            <option value="closed">CLOSED (ऑर्डर बंद)</option>
+          </select>
+        </div>
+      </div>
+      <label>Shop Description (2–3 लाइन — क्या मिलता है / खासियत)</label>
+      <textarea id="new-shop-desc" rows="2" placeholder="स्पेशल स्टीम, फ्राइड और कुरकुरे मोमोज़ • प्योर वेज व नॉन-वेज उपलब्ध"></textarea>
+
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn btn-green" id="btn-save-shop">+ Create Shop</button>
+        <button class="btn btn-gray hidden" id="btn-cancel-shop-edit">Cancel Edit</button>
+      </div>
+      <div id="shop-msg" style="margin-top:8px;"></div>
+      <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+      <h4 style="font-size:14px; margin-bottom:8px;">All Created Shops</h4>
+      <div id="admin-shops-list">Loading shops...</div>
+    </div>
+
+    <!-- 4. PRODUCTS (Shop-wise + Edit + Stock Toggle) -->
     <div id="tab-products" class="card hidden">
-      <h3 style="margin-bottom:8px;">Add / Update Product</h3>
+      <h3 style="margin-bottom:8px;">Add / Edit Products (Shop-wise)</h3>
+      <label>1. Select Shop (किस शॉप में प्रोडक्ट जोड़ना / देखना है) *</label>
+      <select id="prod-shop-select" style="margin-bottom:10px;">
+        <option value="">-- पहले शॉप चुनें --</option>
+      </select>
+      <input type="hidden" id="edit-prod-id" />
       <div class="row-3">
         <input type="text" id="prod-name" placeholder="Product Name" />
         <input type="number" id="prod-price" placeholder="Price (₹)" />
@@ -201,9 +185,14 @@
           <option value="egg">Veg + Egg</option>
         </select>
       </div>
-      <button class="btn btn-green" id="btn-add-prod" style="margin-top:8px;">+ Add Product</button>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn btn-green" id="btn-add-prod">+ Add Product to Selected Shop</button>
+        <button class="btn btn-gray hidden" id="btn-cancel-prod-edit">Cancel Edit</button>
+      </div>
+      <div id="prod-msg" style="margin-top:8px;"></div>
       <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
-      <div id="admin-products-list"></div>
+      <h4 style="font-size:14px; margin-bottom:8px;" id="selected-shop-products-title">Products in Selected Shop</h4>
+      <div id="admin-products-list"><p style="color:var(--muted);">प्रोडक्ट्स देखने और जोड़ने के लिए ऊपर ड्रॉपडाउन से शॉप चुनें।</p></div>
     </div>
 
     <!-- 5. ROADS & PINCODES -->
@@ -269,9 +258,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import {
-    getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
     updateDoc, deleteDoc, serverTimestamp, onSnapshot, writeBatch
@@ -283,14 +270,9 @@
   const db = getFirestore(app);
 
   const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000;
-
   const ORDER_STAGES = [
-    "Payment Confirmation",
-    "Order Accepted",
-    "Order Preparing",
-    "Order Prepared",
-    "Out for Delivery",
-    "Delivered"
+    "Payment Confirmation", "Order Accepted", "Order Preparing",
+    "Order Prepared", "Out for Delivery", "Delivered"
   ];
 
   // Tabs
@@ -298,7 +280,7 @@
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      ["orders", "customers", "fraud", "products", "roads", "settings", "support"].forEach(t => {
+      ["orders", "customers", "fraud", "shops", "products", "roads", "settings", "support"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== btn.dataset.tab);
       });
     });
@@ -325,11 +307,8 @@
   document.getElementById("btn-admin-login").onclick = async () => {
     const email = document.getElementById("admin-email").value.trim();
     const pass = document.getElementById("admin-pass").value;
-    try {
-      await signInWithEmailAndPassword(auth, email, pass);
-    } catch (e) {
-      document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">${e.message}</div>`;
-    }
+    try { await signInWithEmailAndPassword(auth, email, pass); }
+    catch (e) { document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">${e.message}</div>`; }
   };
   document.getElementById("btn-admin-logout").onclick = () => signOut(auth);
 
@@ -337,6 +316,7 @@
     loadOrders();
     loadCustomers();
     loadFraud();
+    loadShops();
     loadProducts();
     loadRoadsAndPins();
     loadSettings();
@@ -356,9 +336,7 @@
         return;
       }
       const lastMs = sDoc.data().lastCleanupMs;
-      const dateStr = new Date(lastMs).toLocaleDateString("en-GB");
-      labelEl.textContent = `आखिरी क्लीनअप: ${dateStr}`;
-
+      labelEl.textContent = `आखिरी क्लीनअप: ${new Date(lastMs).toLocaleDateString("en-GB")}`;
       const diffMs = Date.now() - lastMs;
       const diffDays = Math.floor(diffMs / (24 * 60 * 60 * 1000));
       if (diffMs >= TEN_DAYS_MS) {
@@ -371,7 +349,6 @@
     } catch (e) {}
   }
 
-  // MANUAL CLEANUP BUTTON (Deletes Base64 Voice Notes & Screenshots, keeps Order Text)
   async function runMediaCleanup() {
     if (!confirm("क्या आप सभी ऑर्डर्स के वॉइस नोट्स और पेमेंट स्क्रीनशॉट्स डिलीट करना चाहते हैं? (ऑर्डर का टेक्स्ट डेटा पूरी तरह सुरक्षित रहेगा।)")) return;
     const msgEl = document.getElementById("cleanup-msg");
@@ -380,28 +357,22 @@
       const snap = await getDocs(collection(db, "orders"));
       const batch = writeBatch(db);
       let cleanedCount = 0;
-
       snap.forEach(d => {
         const data = d.data();
-        const hasVoice = !!data.orderVoiceNoteBase64;
-        const hasShot = !!data.payment?.screenshotBase64;
-        if (hasVoice || hasShot) {
-          const updateObj = { orderVoiceNoteBase64: null };
+        if (data.orderVoiceNoteBase64 || data.payment?.screenshotBase64) {
+          const upd = { orderVoiceNoteBase64: null };
           if (data.payment) {
-            updateObj["payment.screenshotBase64"] = null;
-            updateObj["payment.screenshotDeleted"] = true;
+            upd["payment.screenshotBase64"] = null;
+            upd["payment.screenshotDeleted"] = true;
           }
-          batch.update(d.ref, updateObj);
+          batch.update(d.ref, upd);
           cleanedCount++;
         }
       });
-
       await batch.commit();
       await setDoc(doc(db, "settings", "storage_cleanup"), {
-        lastCleanupMs: Date.now(),
-        lastCleanupAt: serverTimestamp()
+        lastCleanupMs: Date.now(), lastCleanupAt: serverTimestamp()
       }, { merge: true });
-
       msgEl.innerHTML = `<div style="color:var(--green); font-weight:700; font-size:13px;">✔ क्लीनअप पूरा हुआ! ${cleanedCount} ऑर्डर्स से वॉइस नोट्स और स्क्रीनशॉट्स हटा दिए गए।</div>`;
       checkCleanupReminder();
     } catch (e) {
@@ -411,7 +382,7 @@
   document.getElementById("btn-cleanup-media").onclick = runMediaCleanup;
   document.getElementById("btn-banner-cleanup").onclick = runMediaCleanup;
 
-  // 1. ORDERS
+  // 1. ORDERS (Multi-shop groups inside the same order card + Device Location)
   function loadOrders() {
     onSnapshot(collection(db, "orders"), (snap) => {
       const box = document.getElementById("admin-orders-list");
@@ -424,34 +395,61 @@
       box.innerHTML = orders.map(o => {
         const stage = o.stageIndex || 0;
         const mismatchTag = o.ocrVerificationFlag
-          ? `<div class="alert-box" style="margin-top:6px;">⚠ वेरीफाई करना होगा: स्क्रीनशॉट मैच नहीं कर रहा है / पढ़ा नहीं जा सका। (${o.ocrVerificationNote || ""})</div>`
+          ? `<div class="alert-box" style="margin-top:6px;">⚠ वेरीफाई करना होगा: ${o.ocrVerificationNote || "स्क्रीनशॉट मैच नहीं कर रहा है / पढ़ा नहीं जा सका।"}</div>`
+          : "";
+        const pinMismatchTag = o.address?.mapPinMismatchStatus === "minor"
+          ? `<span class="badge badge-amber">Minor Pin Mismatch (${o.address.mapDetectedPincode || ""})</span>`
           : "";
         const payBadge = o.paymentMethod === "COD"
           ? `<span class="badge badge-amber">COD</span>`
           : `<span class="badge badge-blue">Pay Now</span>`;
+
+        // Delivery Map Pin
         const pinLat = o.orderMapPin?.lat ?? o.address?.lat;
         const pinLng = o.orderMapPin?.lng ?? o.address?.lng;
-        const mapLink = (pinLat != null && pinLng != null)
-          ? `<a href="https://www.google.com/maps?q=${pinLat},${pinLng}" target="_blank" style="font-size:12px; color:#1d4ed8; margin-left:6px;">🗺 मैप पिन खोलें</a>`
-          : "";
+        const deliveryMapLink = (pinLat != null && pinLng != null)
+          ? `<a href="https://www.google.com/maps?q=${pinLat},${pinLng}" target="_blank" style="font-size:12px; color:#1d4ed8; font-weight:600;">🗺 डिलीवरी लोकेशन (मैप पिन)</a>`
+          : `<span style="font-size:12px; color:var(--muted);">Delivery Map Pin: Not available</span>`;
+
+        // Device Location (at order time)
+        const devLoc = o.liveDeviceLocation;
+        const deviceLocHtml = (devLoc && devLoc.lat != null && devLoc.lng != null)
+          ? `<a href="https://www.google.com/maps?q=${devLoc.lat},${devLoc.lng}" target="_blank" style="font-size:12px; color:#15803d; font-weight:600;">📱 Device Location (at order time)</a>`
+          : `<span style="font-size:12px; color:var(--muted);">📱 Device Location: Not available</span>`;
+
+        // Shop-wise grouped headings inside the SAME order card
+        const shopGroupsHtml = (o.shopGroups && o.shopGroups.length)
+          ? o.shopGroups.map(g => `
+              <div class="shop-group-box">
+                <div class="shop-group-title">
+                  <span>🏪 ${g.shopName}</span>
+                  <span>Subtotal: ₹${g.subtotal}</span>
+                </div>
+                <div style="font-size:12px;">${(g.items || []).map(i => `${i.name} × ${i.qty} (₹${i.price * i.qty})`).join(" &nbsp;|&nbsp; ")}</div>
+              </div>`).join("")
+          : `<div style="font-size:12px; margin:4px 0;">${(o.items || []).map(i => `${i.name} × ${i.qty}`).join(", ")}</div>`;
+
         return `
           <div class="item-row">
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
               <div>
                 <strong>#${o.id.slice(-6).toUpperCase()}</strong> • ${o.customerName || ""} (${o.customerPhone || ""})
-                ${payBadge}
+                ${payBadge} ${pinMismatchTag}
                 ${o.isRemoteOrder ? `<span class="badge badge-red">Remote Order (${o.distanceKm} km)</span>` : ""}
               </div>
-              <strong>₹${o.total}</strong>
+              <strong>Grand Total: ₹${o.total}</strong>
             </div>
-            <div style="font-size:12px; margin:4px 0;">${(o.items || []).map(i => `${i.name} × ${i.qty}`).join(", ")}</div>
-            <div style="font-size:12px; color:var(--muted);">
+            ${shopGroupsHtml}
+            <div style="font-size:12px; color:var(--muted); margin-top:6px;">
               📍 ${o.address?.road || ""}, ${o.address?.area || ""}, ${o.address?.district || ""} (${o.address?.pincode || ""}) — ${o.address?.detail || ""}
-              ${mapLink}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:6px;">
+              ${deliveryMapLink}
+              ${deviceLocHtml}
             </div>
             ${o.orderVoiceNoteBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">🎙️ ऑर्डर वॉइस नोट:</strong><br/><audio controls src="${o.orderVoiceNoteBase64}" style="width:100%; max-width:340px; height:34px; margin-top:4px;"></audio></div>` : ""}
             ${o.payment?.utr ? `<div style="font-size:12px; margin-top:4px;">UTR: <strong>${o.payment.utr}</strong> | Date: ${o.payment.ocrPaymentDate || "-"} | Time: ${o.payment.ocrPaymentTime || "-"}</div>` : ""}
-            ${o.payment?.screenshotBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">💳 पेमेंट स्क्रीनशॉट:</strong><img src="${o.payment.screenshotBase64}" class="shot-thumb" alt="Payment Screenshot" /></div>` : (o.payment?.screenshotUrl ? `<div style="margin-top:4px;"><a href="${o.payment.screenshotUrl}" target="_blank" style="font-size:12px; color:#1d4ed8;">🖼 पेमेंट स्क्रीनशॉट देखें</a></div>` : "")}
+            ${o.payment?.screenshotBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">💳 पेमेंट स्क्रीनशॉट:</strong><img src="${o.payment.screenshotBase64}" class="shot-thumb" alt="Payment Screenshot" /></div>` : ""}
             ${mismatchTag}
             <div style="display:flex; gap:6px; margin-top:8px; align-items:center;">
               <select onchange="window.updateOrderStage('${o.id}', this.value)" style="max-width:240px;">
@@ -481,12 +479,7 @@
     const snap = await getDocs(collection(db, "users"));
     document.getElementById("cust-count-badge").textContent = snap.size;
     document.getElementById("total-customers-num").textContent = snap.size;
-
-    if (!snap.size) {
-      box.innerHTML = `<p style="color:var(--muted);">अभी कोई कस्टमर रजिस्टर नहीं हुआ है।</p>`;
-      return;
-    }
-
+    if (!snap.size) { box.innerHTML = `<p style="color:var(--muted);">अभी कोई कस्टमर रजिस्टर नहीं हुआ है।</p>`; return; }
     const cards = [];
     for (const d of snap.docs) {
       const u = d.data();
@@ -500,7 +493,6 @@
           }).join("");
         }
       } catch (e) {}
-
       cards.push(`
         <div class="item-row">
           <div style="display:flex; justify-content:space-between; align-items:flex-start;">
@@ -525,9 +517,8 @@
     box.innerHTML = cards.join("");
   }
   document.getElementById("btn-refresh-customers").onclick = loadCustomers;
-
   window.deleteCustomerAccount = async (uid) => {
-    if (!confirm("क्या आप वाकई इस कस्टमर का अकाउंट डेटा डिलीट करना चाहते हैं ताकि वह दोबारा नया नंबर डाल सके?")) return;
+    if (!confirm("क्या आप वाकई इस कस्टमर का अकाउंट डेटा डिलीट करना चाहते हैं?")) return;
     await deleteDoc(doc(db, "users", uid));
     loadCustomers();
   };
@@ -539,10 +530,7 @@
       const box = document.getElementById("admin-fraud-list");
       const items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-      if (!items.length) {
-        box.innerHTML = `<p style="color:var(--muted);">कोई फ्रॉड अलर्ट नहीं है।</p>`;
-        return;
-      }
+      if (!items.length) { box.innerHTML = `<p style="color:var(--muted);">कोई फ्रॉड अलर्ट नहीं है।</p>`; return; }
       box.innerHTML = items.map(f => `
         <div class="alert-box">
           <strong>${f.type || "ALERT"}</strong> — ${f.customerName || ""} (${f.customerPhone || ""})
@@ -554,28 +542,215 @@
   }
   window.dismissFraud = async (id) => { await deleteDoc(doc(db, "suspicious_attempts", id)); };
 
-  // 4. PRODUCTS
-  async function loadProducts() {
-    const snap = await getDocs(collection(db, "products"));
-    const box = document.getElementById("admin-products-list");
-    if (!snap.size) { box.innerHTML = `<p style="color:var(--muted);">कोई प्रोडक्ट नहीं है।</p>`; return; }
-    box.innerHTML = snap.docs.map(d => {
-      const p = d.data();
+  // 3B. SHOPS MANAGEMENT (Create, Edit, Open/Closed Toggle, Delete with confirmation)
+  let adminShops = [];
+  async function loadShops() {
+    const snap = await getDocs(collection(db, "shops"));
+    adminShops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const listBox = document.getElementById("admin-shops-list");
+    const dropSel = document.getElementById("prod-shop-select");
+    const prevVal = dropSel.value;
+
+    if (!adminShops.length) {
+      listBox.innerHTML = `<p style="color:var(--muted);">अभी कोई शॉप नहीं बनाई गई है। ऊपर नाम लिखकर अपनी पहली शॉप बनाएं।</p>`;
+      dropSel.innerHTML = `<option value="">-- पहले Create Shop टैब में शॉप बनाएं --</option>`;
+      return;
+    }
+
+    listBox.innerHTML = adminShops.map(s => {
+      const isOpen = s.isOpen !== false;
       return `
-        <div class="item-row" style="display:flex; justify-content:space-between; align-items:center;">
-          <div><strong>${p.name}</strong> — ₹${p.price} <span class="badge badge-green">${p.category}</span></div>
-          <button class="btn btn-sm" onclick="window.delProd('${d.id}')">Delete</button>
+        <div class="item-row">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>🏪 ${s.name}</strong>
+              <span class="badge ${isOpen ? "badge-green" : "badge-red"}" style="margin-left:6px;">${isOpen ? "OPEN" : "CLOSED"}</span>
+              ${s.description ? `<div style="font-size:12px; color:#374151; margin-top:4px; white-space:pre-line;">${s.description}</div>` : ""}
+              <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+                ${s.location ? `📍 ${s.location}` : ""} ${s.timing ? ` &nbsp;•&nbsp; 🕒 ${s.timing}` : ""}
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm ${isOpen ? "btn-amber" : "btn-green"}" onclick="window.toggleShopOpen('${s.id}', ${isOpen})">${isOpen ? "Set Closed" : "Set Open"}</button>
+              <button class="btn btn-sm btn-gray" onclick="window.editShop('${s.id}')">Edit</button>
+              <button class="btn btn-sm" onclick="window.delShop('${s.id}')">Delete</button>
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+
+    dropSel.innerHTML = `<option value="">-- शॉप चुनें (Select Shop) --</option>` +
+      adminShops.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+    if (prevVal && adminShops.some(s => s.id === prevVal)) dropSel.value = prevVal;
+  }
+
+  document.getElementById("btn-save-shop").onclick = async () => {
+    const editId = document.getElementById("edit-shop-id").value;
+    const name = document.getElementById("new-shop-name").value.trim();
+    const location = document.getElementById("new-shop-location").value.trim();
+    const timing = document.getElementById("new-shop-timing").value.trim();
+    const description = document.getElementById("new-shop-desc").value.trim();
+    const isOpen = document.getElementById("new-shop-status").value === "open";
+    const msg = document.getElementById("shop-msg");
+
+    if (!name) {
+      msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">कृपया शॉप का नाम लिखें।</span>`;
+      return;
+    }
+
+    const payload = { name, location, timing, description, isOpen, updatedAt: serverTimestamp() };
+    if (editId) {
+      await updateDoc(doc(db, "shops", editId), payload);
+      msg.innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">✔ "${name}" शॉप अपडेट हो गई!</span>`;
+    } else {
+      await addDoc(collection(db, "shops"), { ...payload, createdAt: serverTimestamp() });
+      msg.innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">✔ "${name}" शॉप बन गई! अब Products टैब में ड्रॉपडाउन से चुनकर प्रोडक्ट्स जोड़ें।</span>`;
+    }
+    resetShopForm();
+    await loadShops();
+  };
+
+  function resetShopForm() {
+    document.getElementById("edit-shop-id").value = "";
+    document.getElementById("new-shop-name").value = "";
+    document.getElementById("new-shop-location").value = "";
+    document.getElementById("new-shop-timing").value = "";
+    document.getElementById("new-shop-desc").value = "";
+    document.getElementById("new-shop-status").value = "open";
+    document.getElementById("btn-save-shop").textContent = "+ Create Shop";
+    document.getElementById("btn-cancel-shop-edit").classList.add("hidden");
+  }
+  document.getElementById("btn-cancel-shop-edit").onclick = resetShopForm;
+
+  window.editShop = (id) => {
+    const s = adminShops.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById("edit-shop-id").value = s.id;
+    document.getElementById("new-shop-name").value = s.name || "";
+    document.getElementById("new-shop-location").value = s.location || "";
+    document.getElementById("new-shop-timing").value = s.timing || "";
+    document.getElementById("new-shop-desc").value = s.description || "";
+    document.getElementById("new-shop-status").value = s.isOpen === false ? "closed" : "open";
+    document.getElementById("btn-save-shop").textContent = "Update Shop";
+    document.getElementById("btn-cancel-shop-edit").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.toggleShopOpen = async (id, currentOpen) => {
+    await updateDoc(doc(db, "shops", id), { isOpen: !currentOpen });
+    await loadShops();
+  };
+
+  window.delShop = async (id) => {
+    const pSnap = await getDocs(collection(db, "products"));
+    const count = pSnap.docs.filter(d => d.data().shopId === id).length;
+    const warn = count > 0
+      ? `इस शॉप में ${count} प्रोडक्ट्स मौजूद हैं! क्या आप वाकई यह शॉप डिलीट करना चाहते हैं?`
+      : "क्या आप वाकई यह शॉप डिलीट करना चाहते हैं?";
+    if (!confirm(warn)) return;
+    await deleteDoc(doc(db, "shops", id));
+    await loadShops();
+    await loadProducts();
+  };
+
+  // 4. PRODUCTS (Shop-wise + Edit + Stock Toggle)
+  let currentShopProducts = [];
+  document.getElementById("prod-shop-select").addEventListener("change", () => {
+    resetProdForm();
+    loadProducts();
+  });
+
+  async function loadProducts() {
+    const selectedShopId = document.getElementById("prod-shop-select").value;
+    const box = document.getElementById("admin-products-list");
+    const titleEl = document.getElementById("selected-shop-products-title");
+    const selectedShop = adminShops.find(s => s.id === selectedShopId);
+
+    if (!selectedShopId) {
+      titleEl.textContent = "Products in Selected Shop";
+      box.innerHTML = `<p style="color:var(--muted);">प्रोडक्ट्स देखने और जोड़ने के लिए ऊपर ड्रॉपडाउन से शॉप चुनें।</p>`;
+      return;
+    }
+
+    titleEl.textContent = `Products in: ${selectedShop ? selectedShop.name : ""}`;
+    const snap = await getDocs(collection(db, "products"));
+    currentShopProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .filter(p => p.shopId === selectedShopId);
+
+    if (!currentShopProducts.length) {
+      box.innerHTML = `<p style="color:var(--muted);">इस शॉप में अभी कोई प्रोडक्ट नहीं है। ऊपर से नया प्रोडक्ट जोड़ें।</p>`;
+      return;
+    }
+    box.innerHTML = currentShopProducts.map(p => {
+      const inStock = p.available !== false;
+      return `
+        <div class="item-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>${p.name}</strong> — ₹${p.price}
+            <span class="badge badge-blue">${p.category}</span>
+            <span class="badge ${inStock ? "badge-green" : "badge-red"}">${inStock ? "In Stock" : "Out of Stock"}</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm ${inStock ? "btn-amber" : "btn-green"}" onclick="window.toggleProdStock('${p.id}', ${inStock})">${inStock ? "Mark Out of Stock" : "Mark In Stock"}</button>
+            <button class="btn btn-sm btn-gray" onclick="window.editProd('${p.id}')">Edit</button>
+            <button class="btn btn-sm" onclick="window.delProd('${p.id}')">Delete</button>
+          </div>
         </div>`;
     }).join("");
   }
+
   document.getElementById("btn-add-prod").onclick = async () => {
+    const selectedShopId = document.getElementById("prod-shop-select").value;
+    const msg = document.getElementById("prod-msg");
+    if (!selectedShopId) {
+      msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">कृपया पहले ऊपर ड्रॉपडाउन से शॉप चुनें।</span>`;
+      return;
+    }
+    const editId = document.getElementById("edit-prod-id").value;
     const name = document.getElementById("prod-name").value.trim();
     const price = Number(document.getElementById("prod-price").value);
     const category = document.getElementById("prod-cat").value;
-    if (!name || !price) return;
-    await addDoc(collection(db, "products"), { name, price, category, available: true, shopName: "Momo Adda Shop One" });
+    if (!name || !price) {
+      msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">कृपया प्रोडक्ट का नाम और कीमत लिखें।</span>`;
+      return;
+    }
+    const shopObj = adminShops.find(s => s.id === selectedShopId);
+    if (editId) {
+      await updateDoc(doc(db, "products", editId), { name, price, category });
+      msg.innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">✔ प्रोडक्ट "${name}" अपडेट हो गया!</span>`;
+    } else {
+      await addDoc(collection(db, "products"), {
+        name, price, category, available: true,
+        shopId: selectedShopId,
+        shopName: shopObj ? shopObj.name : ""
+      });
+      msg.innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">✔ प्रोडक्ट "${name}" इस शॉप में जुड़ गया!</span>`;
+    }
+    resetProdForm();
+    loadProducts();
+  };
+
+  function resetProdForm() {
+    document.getElementById("edit-prod-id").value = "";
     document.getElementById("prod-name").value = "";
     document.getElementById("prod-price").value = "";
+    document.getElementById("btn-add-prod").textContent = "+ Add Product to Selected Shop";
+    document.getElementById("btn-cancel-prod-edit").classList.add("hidden");
+  }
+  document.getElementById("btn-cancel-prod-edit").onclick = resetProdForm;
+
+  window.editProd = (id) => {
+    const p = currentShopProducts.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById("edit-prod-id").value = p.id;
+    document.getElementById("prod-name").value = p.name;
+    document.getElementById("prod-price").value = p.price;
+    document.getElementById("prod-cat").value = p.category;
+    document.getElementById("btn-add-prod").textContent = "Update Product";
+    document.getElementById("btn-cancel-prod-edit").classList.remove("hidden");
+  };
+  window.toggleProdStock = async (id, currentAvail) => {
+    await updateDoc(doc(db, "products", id), { available: !currentAvail });
     loadProducts();
   };
   window.delProd = async (id) => { await deleteDoc(doc(db, "products", id)); loadProducts(); };
@@ -587,15 +762,13 @@
       `<div class="item-row" style="display:flex; justify-content:space-between; padding:6px 10px;">
         <span>${d.data().name}</span>
         <button class="btn btn-sm" onclick="window.delRoad('${d.id}')">×</button>
-      </div>`
-    ).join("");
+      </div>`).join("");
     const pSnap = await getDocs(collection(db, "serviceable_pincodes"));
     document.getElementById("admin-pins-list").innerHTML = pSnap.docs.map(d =>
       `<div class="item-row" style="display:flex; justify-content:space-between; padding:6px 10px;">
         <span>${d.id}</span>
         <button class="btn btn-sm" onclick="window.delPin('${d.id}')">×</button>
-      </div>`
-    ).join("");
+      </div>`).join("");
   }
   document.getElementById("btn-add-road").onclick = async () => {
     const name = document.getElementById("new-road-name").value.trim();
