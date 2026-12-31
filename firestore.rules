@@ -49,14 +49,17 @@ service cloud.firestore {
 
     match /orders/{orderId} {
       allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.stageIndex == 0
+        && request.resource.data.total > 0;
       allow update: if isAdmin();
       allow delete: if isAdmin();
     }
 
     match /used_utrs/{utr} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn();
+      allow create: if isSignedIn() && !exists(/databases/$(database)/documents/used_utrs/$(utr));
       allow update, delete: if isAdmin();
     }
 

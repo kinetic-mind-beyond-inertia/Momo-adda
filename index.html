@@ -404,6 +404,141 @@
     .account-row-btn .arrow { color: var(--muted); font-size: 18px; font-weight: 700; }
 
   
+    /* v19 Saved Addresses Modern UI */
+    .add-addr-top-btn {
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      margin-bottom: 14px;
+    }
+    .add-addr-top-btn:active { background: #f9fafb; }
+    .plus-circle-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.8px solid #1f2937;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .addr-card-v19 {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .addr-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .addr-check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.6px solid #6b7280;
+      color: #6b7280;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .addr-card-body { flex: 1; min-width: 0; }
+    .addr-card-title { font-weight: 700; font-size: 15px; color: #111827; margin-bottom: 3px; }
+    .addr-card-text { font-size: 12.5px; color: #4b5563; line-height: 1.45; }
+    .addr-more-wrap { position: relative; flex-shrink: 0; }
+    .addr-more-btn {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+      padding: 2px 6px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .addr-dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: 28px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      z-index: 300;
+      min-width: 120px;
+      overflow: hidden;
+    }
+    .addr-dropdown-menu button {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: none;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: block;
+      color: #1f2937;
+    }
+    .addr-dropdown-menu button:hover { background: #f3f4f6; }
+    .addr-dropdown-menu button.del-opt { color: #b91c1c; border-top: 1px solid #f1f5f9; }
+    .addr-map-strip {
+      margin-top: 12px;
+      background: #eef2f6;
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .addr-map-strip.added {
+      background: #ecfdf5;
+      color: #166534;
+    }
+    .addr-map-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .addr-map-arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #111827;
+      flex-shrink: 0;
+    }
+
     /* v17 Split Email Input (Username + Domain Dropdown) */
     .email-split {
       display: flex;
@@ -777,15 +912,21 @@
       <div id="orders-list"><p class="hint">ऑर्डर्स लोड हो रहे हैं...</p></div>
     </div>
 
-    <!-- My Saved Addresses -->
+    <!-- My Saved Addresses (v19: Screenshot-style list + Add New Address form toggle + Edit/Delete 3-dot) -->
     <div id="acc-addresses" class="hidden">
-      <div class="card">
-        <div class="section-title">सेव किए हुए एड्रेसेस</div>
+      <div id="addr-list-view">
+        <button type="button" class="add-addr-top-btn" id="btn-open-add-addr">
+          <span class="plus-circle-icon">+</span>
+          <span>Add new address</span>
+        </button>
+        <div style="font-size:13.5px; font-weight:600; color:#6b7280; margin: 4px 2px 10px;">Saved Addresses</div>
         <div id="saved-addresses-list"><p class="hint">अभी कोई एड्रेस सेव नहीं है।</p></div>
       </div>
 
-      <div class="card">
-        <div class="section-title">नया एड्रेस जोड़ें</div>
+      <div id="addr-form-view" class="card hidden">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-back-addr-list" style="margin-bottom:10px;">← वापस सेव्ड एड्रेसेस देखें</button>
+        <div class="section-title" id="addr-form-title">नया एड्रेस जोड़ें</div>
+        <input type="hidden" id="edit-addr-id" />
 
         <!-- Dropdown Address Tag -->
         <label>एड्रेस टैग (नाम चुनें) *</label>
@@ -945,6 +1086,7 @@
   // Maps
   let addrMap, addrTileLayer, addrIsSat = false;
   let selectedLat = CENTER_LAT, selectedLng = CENTER_LNG;
+  let hasExplicitMapPin = false;
   let orderMap, orderTileLayer, orderIsSat = false;
   let orderLat = CENTER_LAT, orderLng = CENTER_LNG;
 
@@ -1030,7 +1172,10 @@
     document.getElementById("account-menu-view").classList.add("hidden");
     document.getElementById("acc-back-bar").classList.remove("hidden");
     ["profile", "orders", "addresses", "support"].forEach(s => document.getElementById(`acc-${s}`).classList.toggle("hidden", s !== sub));
-    if (sub === "addresses") setTimeout(() => initAddrMap(), 180);
+    if (sub === "addresses") {
+      showAddressListView();
+      if (currentUser) loadSavedAddresses();
+    }
     if (sub === "orders" && currentUser) loadOrders();
     if (sub === "profile" && currentUser) loadProfile();
   }
@@ -1308,7 +1453,10 @@
         await signOut(auth);
       }
     } catch (e) {
-      loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;">${e.message}</div>`;
+      const errTxt = (e.code === "auth/too-many-requests")
+        ? "बहुत बार कोशिश करने से यह थोड़ी देर के लिए लॉक हो गया है। कृपया 2–3 मिनट बाद दोबारा कोशिश करें।"
+        : (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" ? "ईमेल आईडी या पासवर्ड गलत है।" : e.message);
+      loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;">${errTxt}</div>`;
     } finally {
       checkingVerify = false;
       btnCheckVerified.disabled = false;
@@ -1410,6 +1558,14 @@
     btnSignup.disabled = true;
     btnSignup.textContent = "अकाउंट बन रहा है...";
     try {
+      // v20: Check duplicate primaryPhone before creating Auth account
+      const phoneDupSnap = await getDocs(query(collection(db, "users"), where("primaryPhone", "==", phone)));
+      if (!phoneDupSnap.empty) {
+        btnSignup.disabled = false;
+        btnSignup.textContent = "Sign Up करें";
+        msg.innerHTML = `<div class="alert alert-red">यह मोबाइल नंबर (${phone}) पहले से किसी अन्य अकाउंट में रजिस्टर्ड है! कृपया <strong>Login</strong> टैब से लॉगिन करें।</div>`;
+        return;
+      }
       justSignedUp = true;
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await setDoc(doc(db, "users", cred.user.uid), {
@@ -1449,22 +1605,22 @@
 
   // LOAD CONFIG, SHOPS, PRODUCTS
   async function loadAppConfig() {
-    try {
-      const sDoc = await getDoc(doc(db, "settings", "store"));
-      if (sDoc.exists()) storeSettings = { ...storeSettings, ...sDoc.data() };
-    } catch (e) {}
-    applyPaymentMethodSwitches();
+    // v20: Real-time listeners so Admin changes reflect instantly without refresh
+    onSnapshot(doc(db, "settings", "store"), (sDoc) => {
+      if (sDoc.exists()) {
+        storeSettings = { ...storeSettings, ...sDoc.data() };
+        applyPaymentMethodSwitches();
+      }
+    });
 
-    try {
-      const rSnap = await getDocs(collection(db, "roads"));
+    onSnapshot(collection(db, "roads"), (rSnap) => {
       dynamicRoads = rSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-    } catch (e) {}
-    renderRoadDropdown();
+      renderRoadDropdown();
+    });
 
-    try {
-      const pinSnap = await getDocs(collection(db, "serviceable_pincodes"));
+    onSnapshot(collection(db, "serviceable_pincodes"), (pinSnap) => {
       serviceablePincodes = pinSnap.docs.map(d => d.id);
-    } catch (e) {}
+    });
 
     onSnapshot(collection(db, "shops"), (snap) => {
       allShops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1748,7 +1904,7 @@
     syncOrderMapToAddress(savedAddresses.find(a => a.id === id));
     renderCheckoutAddresses();
   };
-  document.getElementById("btn-go-add-address").onclick = () => { switchTab("account"); switchAccTab("addresses"); };
+  document.getElementById("btn-go-add-address").onclick = () => { switchTab("account"); switchAccTab("addresses"); document.getElementById("btn-open-add-addr").click(); };
 
   function updatePaymentUI(total) {
     const upiId = storeSettings.upiId || "YOUR_UPI_ID@okaxis";
@@ -1781,12 +1937,28 @@
       document.getElementById("prof-phone3").value = d.phone3 || "";
     }
   }
+  ["prof-phone2", "prof-phone3"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", () => {
+      el.value = el.value.replace(/\D/g, "").slice(0, 10);
+    });
+  });
   document.getElementById("btn-save-profile").onclick = async () => {
     if (!currentUser) return alert("पहले लॉगिन करें।");
+    const p2 = document.getElementById("prof-phone2").value.trim();
+    const p3 = document.getElementById("prof-phone3").value.trim();
+    if (p2 && !/^[6-9]\d{9}$/.test(p2)) {
+      document.getElementById("profile-msg").innerHTML = `<div class="alert alert-red">दूसरा मोबाइल नंबर सही 10 अंकों का होना चाहिए (6, 7, 8 या 9 से शुरू)।</div>`;
+      return;
+    }
+    if (p3 && !/^[6-9]\d{9}$/.test(p3)) {
+      document.getElementById("profile-msg").innerHTML = `<div class="alert alert-red">तीसरा मोबाइल नंबर सही 10 अंकों का होना चाहिए (6, 7, 8 या 9 से शुरू)।</div>`;
+      return;
+    }
     await setDoc(doc(db, "users", currentUser.uid), {
       dob: document.getElementById("prof-dob").value || "",
-      phone2: document.getElementById("prof-phone2").value.trim() || "",
-      phone3: document.getElementById("prof-phone3").value.trim() || "",
+      phone2: p2,
+      phone3: p3,
       updatedAt: serverTimestamp()
     }, { merge: true });
     document.getElementById("profile-msg").innerHTML = `<div class="alert alert-green">प्रोफाइल सेव हो गई!</div>`;
@@ -1905,6 +2077,7 @@
       pinEl.classList.remove("moving");
       const c = addrMap.getCenter();
       selectedLat = c.lat; selectedLng = c.lng;
+      hasExplicitMapPin = true;
       updateAddrMapInfo();
     });
     updateAddrMapInfo();
@@ -1922,6 +2095,7 @@
     const loc = await captureDeviceLocationOnce();
     if (!loc) return alert("लोकेशन परमिशन Allow करें।");
     selectedLat = loc.lat; selectedLng = loc.lng;
+    hasExplicitMapPin = true;
     if (addrMap) addrMap.setView([selectedLat, selectedLng], 16);
     updateAddrMapInfo();
   };
@@ -1929,12 +2103,14 @@
     const c = extractCoordsFromLink(e.target.value.trim());
     if (c) {
       selectedLat = c.lat; selectedLng = c.lng;
+      hasExplicitMapPin = true;
       if (addrMap) addrMap.setView([selectedLat, selectedLng], 16);
       updateAddrMapInfo("Google Maps लिंक से सेट किया गया स्थान");
     }
   });
   setupAutocomplete("addr-map-search", "addr-suggest-list", (lat, lng, name) => {
     selectedLat = lat; selectedLng = lng;
+    hasExplicitMapPin = true;
     if (addrMap) addrMap.setView([lat, lng], 15);
     updateAddrMapInfo(name);
   });
@@ -2064,9 +2240,117 @@
     }, 250);
   });
 
-  // Save Address
+  // v19 Saved Addresses View Toggles & Edit/Delete 3-Dot Menu
+  function showAddressListView() {
+    document.getElementById("addr-list-view").classList.remove("hidden");
+    document.getElementById("addr-form-view").classList.add("hidden");
+    document.getElementById("edit-addr-id").value = "";
+    document.getElementById("addr-form-title").textContent = "नया एड्रेस जोड़ें";
+    document.getElementById("btn-save-address").textContent = "एड्रेस सेव करें";
+    document.getElementById("addr-msg").innerHTML = "";
+  }
+  function showAddressFormView(scrollToMap = false) {
+    document.getElementById("addr-list-view").classList.add("hidden");
+    document.getElementById("addr-form-view").classList.remove("hidden");
+    setTimeout(() => {
+      initAddrMap();
+      if (scrollToMap) {
+        const mapEl = document.getElementById("addr-map-search");
+        if (mapEl) mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 180);
+  }
+  document.getElementById("btn-open-add-addr").onclick = () => {
+    document.getElementById("edit-addr-id").value = "";
+    document.getElementById("addr-form-title").textContent = "नया एड्रेस जोड़ें";
+    document.getElementById("btn-save-address").textContent = "एड्रेस सेव करें";
+    document.getElementById("addr-tag-select").value = "";
+    document.getElementById("addr-tag-custom").value = "";
+    document.getElementById("addr-tag-custom").classList.add("hidden");
+    document.getElementById("addr-pincode").value = "";
+    document.getElementById("addr-state").value = "";
+    document.getElementById("addr-district").value = "";
+    document.getElementById("addr-area").innerHTML = `<option value="">पहले 6 अंकों का पिन कोड डालें</option>`;
+    document.getElementById("addr-road").value = "";
+    document.getElementById("addr-detail").value = "";
+    document.getElementById("addr-gmaps-link").value = "";
+    document.getElementById("pin-status").textContent = "6 अंकों का पिन कोड लिखते ही राज्य और जिला अपने-आप भर जाएंगे।";
+    pinVerified = false;
+    selectedLat = CENTER_LAT; selectedLng = CENTER_LNG;
+    hasExplicitMapPin = false;
+    showAddressFormView(false);
+  };
+  document.getElementById("btn-back-addr-list").onclick = showAddressListView;
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".addr-more-wrap")) {
+      document.querySelectorAll(".addr-dropdown-menu").forEach(m => m.classList.add("hidden"));
+    }
+  });
+  window.toggleAddrMenu = (id, ev) => {
+    if (ev) ev.stopPropagation();
+    const target = document.getElementById(`addr-menu-${id}`);
+    document.querySelectorAll(".addr-dropdown-menu").forEach(m => {
+      if (m !== target) m.classList.add("hidden");
+    });
+    if (target) target.classList.toggle("hidden");
+  };
+
+  window.editAddress = (id, scrollToMap = false) => {
+    const a = savedAddresses.find(x => x.id === id);
+    if (!a) return;
+    document.querySelectorAll(".addr-dropdown-menu").forEach(m => m.classList.add("hidden"));
+    document.getElementById("edit-addr-id").value = a.id;
+    document.getElementById("addr-form-title").textContent = "एड्रेस एडिट करें (Edit Address)";
+    document.getElementById("btn-save-address").textContent = "अपडेट करें (Update Address)";
+
+    const tagSel = document.getElementById("addr-tag-select");
+    const knownTags = Array.from(tagSel.options).map(o => o.value);
+    if (knownTags.includes(a.tag)) {
+      tagSel.value = a.tag;
+      document.getElementById("addr-tag-custom").classList.add("hidden");
+    } else {
+      tagSel.value = "अन्य (Other)";
+      document.getElementById("addr-tag-custom").value = a.tag || "";
+      document.getElementById("addr-tag-custom").classList.remove("hidden");
+    }
+    document.getElementById("addr-pincode").value = a.pincode || "";
+    document.getElementById("addr-state").value = a.state || "";
+    document.getElementById("addr-district").value = a.district || "";
+    document.getElementById("addr-area").innerHTML = `<option value="${a.area || ""}">${a.area || ""}</option>`;
+    // v20: Fetch all post offices for this pincode so user can change area while editing
+    if (a.pincode && /^\d{6}$/.test(a.pincode)) {
+      fetch(`https://api.postalpincode.in/pincode/${a.pincode}`)
+        .then(r => r.json())
+        .then(data => {
+          const pos = data[0]?.PostOffice || [];
+          if (pos.length) {
+            const areaSel = document.getElementById("addr-area");
+            areaSel.innerHTML = `<option value="">गाँव / एरिया चुनें</option>` +
+              pos.map(po => `<option value="${po.Name}" ${po.Name === a.area ? "selected" : ""}>${po.Name}</option>`).join("");
+          }
+        }).catch(() => {});
+    }
+    document.getElementById("addr-road").value = a.road || "";
+    document.getElementById("addr-detail").value = a.detail || "";
+    document.getElementById("addr-gmaps-link").value = a.gmapsLink || "";
+    document.getElementById("pin-status").innerHTML = `<span style="color:#15803d; font-weight:700;">✔ Verified (${a.district || ""}, ${a.state || ""})</span>`;
+    pinVerified = true;
+    if (a.lat != null && a.lng != null) {
+      selectedLat = Number(a.lat); selectedLng = Number(a.lng);
+      hasExplicitMapPin = (a.mapPinned !== false);
+      if (addrMap) addrMap.setView([selectedLat, selectedLng], 15);
+    } else {
+      selectedLat = CENTER_LAT; selectedLng = CENTER_LNG;
+      hasExplicitMapPin = false;
+    }
+    showAddressFormView(scrollToMap);
+  };
+
+  // Save / Update Address
   document.getElementById("btn-save-address").onclick = async () => {
     if (!currentUser) return alert("पहले लॉगिन करें।");
+    const editId = document.getElementById("edit-addr-id").value;
     const tagSel = document.getElementById("addr-tag-select").value;
     const tagCustom = document.getElementById("addr-tag-custom").value.trim();
     const finalTag = tagSel === "अन्य (Other)" ? (tagCustom || "Other") : tagSel;
@@ -2090,20 +2374,28 @@
       return;
     }
 
-    await addDoc(collection(db, "users", currentUser.uid, "addresses"), {
+    const payload = {
       tag: finalTag,
       pincode,
       state: document.getElementById("addr-state").value,
       district: document.getElementById("addr-district").value,
       country: "India",
       area, road, detail,
-      lat: selectedLat, lng: selectedLng,
+      lat: hasExplicitMapPin ? selectedLat : null,
+      lng: hasExplicitMapPin ? selectedLng : null,
+      mapPinned: hasExplicitMapPin,
       gmapsLink: gmapsLink || null,
-      createdAt: serverTimestamp()
-    });
+      updatedAt: serverTimestamp()
+    };
 
-    msg.innerHTML = `<div class="alert alert-green">एड्रेस और मैप पिन सफलतापूर्वक सेव हो गया!</div>`;
+    if (editId) {
+      await setDoc(doc(db, "users", currentUser.uid, "addresses", editId), payload, { merge: true });
+    } else {
+      await addDoc(collection(db, "users", currentUser.uid, "addresses"), { ...payload, createdAt: serverTimestamp() });
+    }
+
     await loadSavedAddresses();
+    showAddressListView();
   };
 
   async function loadSavedAddresses() {
@@ -2112,22 +2404,39 @@
     savedAddresses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     const box = document.getElementById("saved-addresses-list");
     if (!savedAddresses.length) {
-      box.innerHTML = `<p class="hint">अभी कोई एड्रेस सेव नहीं है।</p>`;
+      box.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">अभी कोई एड्रेस सेव नहीं है। ऊपर <strong>+ Add new address</strong> दबाकर जोड़ें।</div>`;
       return;
     }
-    box.innerHTML = savedAddresses.map(a => `
-      <div class="addr-item">
-        <div style="display:flex; justify-content:space-between;">
-          <strong>${a.tag} <span class="pill">${a.pincode}</span></strong>
-          <button class="btn btn-sm" style="background:#dc2626;" onclick="window.deleteAddress('${a.id}')">हटाएं</button>
-        </div>
-        <div style="font-size:13px; margin-top:4px;">${a.road}, ${a.area}, ${a.district}, ${a.state}</div>
-        <div class="hint">${a.detail}</div>
-        ${a.lat != null ? `<div class="hint">📍 Map Pin: ${Number(a.lat).toFixed(5)}, ${Number(a.lng).toFixed(5)}</div>` : ""}
-        ${a.gmapsLink ? `<div class="hint"><a href="${a.gmapsLink}" target="_blank" style="color:#1d4ed8;">🔗 Google Maps Shared Link</a></div>` : ""}
-      </div>`).join("");
+    box.innerHTML = savedAddresses.map(a => {
+      const hasMap = (a.lat != null && a.lng != null);
+      return `
+        <div class="addr-card-v19">
+          <div class="addr-card-top">
+            <span class="addr-check-icon">✓</span>
+            <div class="addr-card-body">
+              <div class="addr-card-title">${a.tag || "Saved Address"}</div>
+              <div class="addr-card-text">${a.detail ? `${a.detail}, ` : ""}${a.road || ""}, ${a.area || ""}, ${a.district || ""}, ${a.pincode || ""}</div>
+            </div>
+            <div class="addr-more-wrap">
+              <button type="button" class="addr-more-btn" onclick="window.toggleAddrMenu('${a.id}', event)" aria-label="Options">⋮</button>
+              <div id="addr-menu-${a.id}" class="addr-dropdown-menu hidden">
+                <button type="button" onclick="window.editAddress('${a.id}', false)">✏️ Edit</button>
+                <button type="button" class="del-opt" onclick="window.deleteAddress('${a.id}')">🗑️ Delete</button>
+              </div>
+            </div>
+          </div>
+          <div class="addr-map-strip ${hasMap ? "added" : ""}" onclick="window.editAddress('${a.id}', true)">
+            <div class="addr-map-strip-left">
+              <span class="plus-circle-icon" style="width:20px; height:20px; font-size:13px; border-color:${hasMap ? "#166534" : "#374151"};">${hasMap ? "✓" : "+"}</span>
+              <span>${hasMap ? "📍 Map location added (टैप करके बदलें)" : "Add map location to help us reach you easily"}</span>
+            </div>
+            <span class="addr-map-arrow">→</span>
+          </div>
+        </div>`;
+    }).join("");
   }
   window.deleteAddress = async (id) => {
+    document.querySelectorAll(".addr-dropdown-menu").forEach(m => m.classList.add("hidden"));
     if (!confirm("क्या आप यह एड्रेस हटाना चाहते हैं?")) return;
     await deleteDoc(doc(db, "users", currentUser.uid, "addresses", id));
     await loadSavedAddresses();
@@ -2238,6 +2547,21 @@
     if (!groups.length) {
       alertBox.innerHTML = `<div class="alert alert-red">आपका कार्ट खाली है।</div>`;
       return;
+    }
+    // v20: Live check that all shops in cart are OPEN and all items are In Stock
+    for (const g of groups) {
+      const shopObj = allShops.find(s => s.id === g.shopId);
+      if (shopObj && shopObj.isOpen === false) {
+        alertBox.innerHTML = `<div class="alert alert-red">क्षमा करें, <strong>${g.shopName}</strong> अभी CLOSED है। कृपया ऑर्डर करने के लिए उसके आइटम कार्ट से हटाएं।</div>`;
+        return;
+      }
+      for (const it of g.items) {
+        const prodObj = allProducts.find(p => p.id === it.id);
+        if (!prodObj || prodObj.available === false) {
+          alertBox.innerHTML = `<div class="alert alert-red">क्षमा करें, <strong>${it.name}</strong> अभी Out of Stock है। कृपया उसे कार्ट से हटाएं।</div>`;
+          return;
+        }
+      }
     }
     const utr = document.getElementById("pay-utr").value.trim();
     if (selectedPaymentMethod === "Pay Now" && !/^\d{12}$/.test(utr)) {
