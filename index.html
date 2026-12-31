@@ -68,7 +68,7 @@
     .btn-green { background: var(--green); }
     .btn-gray { background: #4b5563; }
 
-    /* Shop Cards (Home Page) */
+    /* Shop Cards */
     .shop-card {
       background: #fff;
       border: 1.5px solid var(--border);
@@ -90,82 +90,52 @@
     .shop-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 
     /* Filter Tabs */
-    .filter-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
+    .filter-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .filter-tabs::-webkit-scrollbar { display: none; }
-    .filter-tab {
-      white-space: nowrap;
-      padding: 7px 14px;
-      border-radius: 20px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-    }
+    .filter-tab { white-space: nowrap; padding: 7px 14px; border-radius: 20px; border: 1.5px solid var(--border); background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text); }
     .filter-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Product Cards */
+    /* Product Catalog Cards (with Thumbnail & Description) */
     .product-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .product-card {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-bottom: 4px; }
+    .prod-left { display: flex; gap: 10px; align-items: center; flex: 1; min-width: 0; }
+    .prod-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: #f3f4f6;
+    }
+    .prod-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-bottom: 3px; }
     .badge-veg { background: #dcfce7; color: #166534; }
     .badge-nonveg { background: #fee2e2; color: #991b1b; }
     .badge-egg { background: #fef3c7; color: #92400e; }
     .badge-oos { background: #e5e7eb; color: #4b5563; }
-    .price { font-weight: 700; font-size: 15px; color: var(--text); margin-top: 4px; }
-    .qty-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #fff5f5;
-      border: 1px solid var(--primary);
-      border-radius: 8px;
-      padding: 4px 8px;
-    }
+    .price { font-weight: 800; font-size: 15px; color: var(--text); margin-top: 3px; }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; background: #fff5f5; border: 1px solid var(--primary); border-radius: 8px; padding: 4px 8px; }
     .qty-ctrl button { background: none; border: none; color: var(--primary); font-size: 18px; font-weight: 700; cursor: pointer; width: 22px; }
 
     /* Cart Shop Group */
-    .cart-shop-group {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      background: #faf9f7;
-    }
-    .cart-shop-head {
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--primary-dark);
-      border-bottom: 1px dashed #d1ccc6;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
+    .cart-shop-group { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: #faf9f7; }
+    .cart-shop-head { font-weight: 800; font-size: 14px; color: var(--primary-dark); border-bottom: 1px dashed #d1ccc6; padding-bottom: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; }
 
     /* Forms */
     label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: #333; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d1ccc6; border-radius: 10px; font-size: 14px; background: #fff; }
     textarea { resize: vertical; min-height: 64px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .search-row { display: flex; gap: 6px; margin-top: 6px; }
     .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .alert { padding: 10px 12px; border-radius: 10px; font-size: 13px; margin: 10px 0; line-height: 1.45; }
     .alert-red { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
@@ -177,8 +147,69 @@
     .acc-btn { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text); text-align: center; }
     .acc-btn.active { border-color: var(--primary); background: #fff5f5; color: var(--primary); }
 
-    /* Maps */
-    #addr-map, #order-map { height: 220px; border-radius: 10px; border: 1px solid var(--border); margin-top: 8px; z-index: 1; }
+    /* Modern Map Container with Center Fixed Bouncing Pin & Toggle */
+    .map-wrap { position: relative; margin-top: 8px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--border); }
+    .map-box { height: 245px; width: 100%; z-index: 1; }
+    .center-pin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -100%);
+      z-index: 500;
+      pointer-events: none;
+      font-size: 32px;
+      line-height: 1;
+      transition: transform 0.18s ease-out;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35));
+    }
+    .center-pin.moving {
+      transform: translate(-50%, -128%) scale(1.08);
+    }
+    .map-toggle-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 500;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .map-info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    /* Autocomplete Suggestions */
+    .suggest-wrap { position: relative; }
+    .suggest-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid #d1ccc6;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      max-height: 190px;
+      overflow-y: auto;
+      z-index: 600;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    .suggest-item {
+      padding: 9px 11px;
+      font-size: 12.5px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+    }
+    .suggest-item:hover { background: #fff5f5; }
 
     /* Voice Note */
     .voice-btn { background: #1f2937; color: #fff; padding: 10px 14px; border-radius: 10px; border: none; width: 100%; font-weight: 600; cursor: pointer; }
@@ -193,10 +224,7 @@
     .tracker-step.active .tracker-dot { background: var(--primary); box-shadow: 0 0 0 2px #fca5a5; }
     .tracker-step.done, .tracker-step.active { color: var(--text); font-weight: 700; }
 
-    /* QR */
     #qrcode { display: flex; justify-content: center; margin: 12px 0; }
-
-    /* Bottom Nav */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 10px; z-index: 200; box-shadow: 0 -2px 10px rgba(0,0,0,0.06); }
     .nav-item { background: none; border: none; color: #666; font-size: 11px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; }
     .nav-item.active { color: var(--primary); }
@@ -211,10 +239,52 @@
     .pay-method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
     .pay-method-btn { padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
     .pay-method-btn.active { border-color: var(--green); background: #dcfce7; color: #166534; }
-
-    /* Location Permission Poke Modal */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-box { background: #fff; border-radius: 16px; max-width: 380px; width: 100%; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); text-align: center; }
+  
+    /* Big Welcome Banner & Auth Tabs (v5) */
+    .welcome-banner {
+      background: linear-gradient(135deg, #d62828 0%, #9b1c1c 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 18px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(214,40,40,0.28);
+    }
+    .welcome-banner h2 { font-size: 32px; letter-spacing: 1.5px; font-weight: 900; margin-bottom: 6px; }
+    .welcome-banner p { font-size: 13.5px; opacity: 0.95; }
+    .auth-tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .auth-tab-btn {
+      padding: 13px 10px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .auth-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(214,40,40,0.25);
+    }
+    .auth-window-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
   </style>
 </head>
 <body>
@@ -243,24 +313,66 @@
 </div>
 
 <div class="container">
-  <!-- AUTH GATE -->
-  <div id="auth-box" class="card">
-    <div class="section-title">लॉगिन / अकाउंट बनाएं</div>
-    <p class="hint">ऑर्डर करने और एड्रेस सेव करने के लिए ईमेल और पासवर्ड से लॉगिन करें।</p>
-    <label>ईमेल</label>
-    <input type="email" id="auth-email" placeholder="example@gmail.com" />
-    <label>पासवर्ड</label>
-    <input type="password" id="auth-password" placeholder="कम से कम 6 अक्षर" />
-    <div class="row-2" style="margin-top:12px;">
-      <button class="btn" id="btn-login">लॉगिन करें</button>
-      <button class="btn btn-outline" id="btn-signup">नया अकाउंट</button>
+  <!-- AUTH GATE (v5: Big Banner + Separate Login & Sign Up Tabs/Windows) -->
+  <div id="auth-box">
+    <div class="welcome-banner">
+      <div style="font-size:40px; margin-bottom:4px;">🥟</div>
+      <h2>MOMO ADDA</h2>
+      <p>परसथुआ, रोहतास, बिहार • ताज़ा और गरमा-गरम मोमोज़ आपके घर तक</p>
     </div>
-    <div id="auth-msg"></div>
+
+    <div class="auth-tab-bar">
+      <button type="button" class="auth-tab-btn active" id="tab-btn-login">Login</button>
+      <button type="button" class="auth-tab-btn" id="tab-btn-signup">Sign Up</button>
+    </div>
+
+    <!-- Separate Login Window (v6: Strict Email Verification + 24h Resend Cooldown + Login Lock) -->
+    <div id="login-window" class="auth-window-card">
+      <div class="section-title">अपने अकाउंट में Login करें</div>
+      <p class="hint">ईमेल वेरीफाई होने के बाद ही Login बटन काम करेगा।</p>
+      <label>ईमेल आईडी (Email ID)</label>
+      <input type="email" id="login-email" placeholder="example@gmail.com" autocomplete="email" />
+      <label>पासवर्ड (Password)</label>
+      <input type="password" id="login-password" placeholder="अपना पासवर्ड डालें" autocomplete="current-password" />
+
+      <div id="login-verify-status" style="margin-top:10px;"></div>
+
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-check-verified" style="flex:1;">✔ Check Verification Status</button>
+        <button type="button" class="btn btn-gray btn-sm hidden" id="btn-resend-verify" style="flex:1;">📧 Resend Verification Link</button>
+      </div>
+      <div id="resend-timer-hint" class="hint"></div>
+
+      <button class="btn" id="btn-login" style="margin-top:14px;" disabled>Login करें</button>
+      <div id="login-msg"></div>
+    </div>
+
+    <!-- Separate Sign Up Window (v6: Strict Name/Phone/Email Validations + Verification Link) -->
+    <div id="signup-window" class="auth-window-card hidden">
+      <div class="section-title">नया अकाउंट बनाएं (Sign Up)</div>
+      <p class="hint">पहली बार आ रहे हैं? नीचे अपनी पूरी जानकारी भरकर अकाउंट बनाएं।</p>
+      <label>पूरा नाम (सिर्फ़ अक्षर, अधिकतम 15 अक्षर) *</label>
+      <input type="text" id="signup-name" maxlength="15" placeholder="उदाहरण: Amit Kumar" />
+      <div id="signup-name-hint" class="hint">सिर्फ़ अल्फाबेट (A–Z / a–z और स्पेस) — अधिकतम 15 अक्षर।</div>
+
+      <label>मोबाइल नंबर (10 अंक, 6–9 से शुरू) *</label>
+      <input type="tel" id="signup-phone" maxlength="10" inputmode="numeric" placeholder="उदाहरण: 9876543210" />
+      <div id="signup-phone-hint" class="hint">सिर्फ़ अंक (0–9), पहला अंक 6, 7, 8 या 9 होना चाहिए।</div>
+
+      <label>ईमेल आईडी (Email ID — प्रॉपर डोमेन के साथ) *</label>
+      <input type="email" id="signup-email" placeholder="example@gmail.com" autocomplete="email" />
+      <div id="signup-email-status" class="hint"></div>
+
+      <label>क्रिएट पासवर्ड (Create Password) *</label>
+      <input type="password" id="signup-password" placeholder="कम से कम 6 अक्षरों का पासवर्ड" autocomplete="new-password" />
+
+      <button class="btn btn-green" id="btn-signup" style="margin-top:14px;">Sign Up करें</button>
+      <div id="signup-msg"></div>
+    </div>
   </div>
 
-  <!-- TAB 1: HOME (Shop Cards -> Enter Shop -> Products) -->
+  <!-- TAB 1: HOME -->
   <section id="tab-home" class="hidden">
-    <!-- View A: All Shops List (No Dropdown) -->
     <div id="shops-home-view">
       <div class="section-title" style="margin-bottom:10px;">🏪 शॉप चुनें (अपनी पसंदीदा शॉप में जाएं)</div>
       <div id="shop-cards-list">
@@ -268,7 +380,6 @@
       </div>
     </div>
 
-    <!-- View B: Inside Selected Shop -->
     <div id="shop-products-view" class="hidden">
       <div class="card" style="padding:12px 14px;">
         <button class="btn btn-outline btn-sm" id="btn-back-shops" style="margin-bottom:8px;">← सभी शॉप्स देखें</button>
@@ -283,7 +394,6 @@
         </div>
       </div>
 
-      <!-- 4 Default Filter Tabs -->
       <div class="filter-tabs" id="product-filters">
         <button class="filter-tab active" data-filter="all">All Products</button>
         <button class="filter-tab" data-filter="veg">Pure Veg</button>
@@ -308,26 +418,36 @@
     </div>
 
     <div id="checkout-section" class="hidden">
-      <!-- 1. Mandatory Saved Address Selection -->
       <div class="card">
         <div class="section-title">1. डिलीवरी एड्रेस चुनें (अनिवार्य)</div>
         <div id="checkout-addresses"></div>
         <button class="btn btn-outline btn-sm" id="btn-go-add-address" style="margin-top:6px;">+ नया एड्रेस जोड़ें</button>
       </div>
 
-      <!-- 2. Delivery Map Pin (with Search Bar) + Individual Order Voice Note -->
+      <!-- Modern Map Pin + Autocomplete + Google Maps Link + Voice Note -->
       <div class="card">
-        <div class="section-title">2. डिलीवरी लोकेशन (मैप पिन) और इस ऑर्डर का वॉइस नोट</div>
-        <p class="hint">जगह का नाम सर्च करें या मैप पर पिन सेट करें। यह बदलाव सिर्फ इसी ऑर्डर के लिए रहेगा।</p>
-        <div class="search-row">
-          <input type="text" id="order-map-search" placeholder="गाँव, बाजार या स्कूल सर्च करें..." />
-          <button type="button" class="btn btn-sm" id="btn-order-map-search">🔍 Search</button>
+        <div class="section-title">2. डिलीवरी लोकेशन (मैप सरकाकर पिन सेट करें) और वॉइस नोट</div>
+        <p class="hint">परसथुआ और आसपास के गाँवों में मैप सरकाकर सटीक लोकेशन सेट करें या ऊपर सर्च करें।</p>
+        <div class="suggest-wrap" style="margin-top:6px;">
+          <input type="text" id="order-map-search" placeholder="🔍 गाँव, बाजार या स्कूल टाइप करें (ऑटो-सजेशन)..." autocomplete="off" />
+          <div id="order-suggest-list" class="suggest-list hidden"></div>
         </div>
-        <div id="order-map"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
-          <span class="hint" id="order-coords">Lat: -, Lng: -</span>
-          <button type="button" class="btn btn-sm btn-outline" id="btn-order-my-location">मेरी लोकेशन</button>
+        <div class="map-wrap">
+          <div id="order-map" class="map-box"></div>
+          <div id="order-center-pin" class="center-pin">📍</div>
+          <button type="button" id="btn-order-map-toggle" class="map-toggle-btn">🛰 Satellite</button>
         </div>
+        <div class="map-info-card">
+          <div id="order-place-name" style="font-weight:700; color:var(--text);">परसथुआ चौराहा, रोहतास</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+            <span id="order-distance-badge" style="font-size:11.5px; font-weight:700; color:var(--green);">✔ In Delivery Zone</span>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-order-my-location">मेरी लोकेशन</button>
+          </div>
+          <div class="hint" id="order-coords">Lat: -, Lng: -</div>
+        </div>
+
+        <label style="margin-top:10px;">Google Maps Share Location Link (वैकल्पिक)</label>
+        <input type="url" id="order-gmaps-link" placeholder="https://maps.app.goo.gl/... पेस्ट करें" />
 
         <label style="margin-top:12px;">इस ऑर्डर के लिए वॉइस नोट (वैकल्पिक — बोलकर रास्ता समझाएं)</label>
         <p class="hint">यह वॉइस नोट सिर्फ इस खास ऑर्डर के साथ सेव होगा (Firestore Base64 में ~30–50 KB)।</p>
@@ -339,7 +459,7 @@
         <div id="order-voice-size" class="hint"></div>
       </div>
 
-      <!-- 3. Payment Section -->
+      <!-- Payment Section -->
       <div class="card">
         <div class="section-title">3. पेमेंट तरीका चुनें</div>
         <div class="pay-method-tabs" id="pay-method-tabs">
@@ -406,7 +526,6 @@
       <button class="acc-btn" data-acc="support">कॉन्टैक्ट फॉर सपोर्ट</button>
     </div>
 
-    <!-- 3A. User Profile -->
     <div id="acc-profile" class="card">
       <div class="section-title">यूज़र प्रोफाइल (User Profile)</div>
       <label>पूरा नाम (अनिवार्य) *</label>
@@ -425,13 +544,12 @@
       <button class="btn btn-outline btn-sm" id="btn-logout">लॉगआउट करें</button>
     </div>
 
-    <!-- 3B. My Orders -->
     <div id="acc-orders" class="card hidden">
       <div class="section-title">माय ऑर्डर्स (My Orders)</div>
       <div id="orders-list"><p class="hint">ऑर्डर्स लोड हो रहे हैं...</p></div>
     </div>
 
-    <!-- 3C. My Saved Addresses (No Voice Note — Map Search + Individual Map Pin) -->
+    <!-- My Saved Addresses -->
     <div id="acc-addresses" class="hidden">
       <div class="card">
         <div class="section-title">सेव किए हुए एड्रेसेस</div>
@@ -440,15 +558,24 @@
 
       <div class="card">
         <div class="section-title">नया एड्रेस जोड़ें</div>
-        <label>एड्रेस टैग (नाम)</label>
-        <input type="text" id="addr-tag" placeholder="घर (Home) / ऑफिस / दुकान" value="घर (Home)" />
 
-        <label>पिन कोड (6 अंक - एडमिन द्वारा सर्विसिबल) *</label>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="addr-pincode" maxlength="6" placeholder="उदाहरण: 821108" />
-          <button type="button" class="btn btn-sm" id="btn-verify-pin">Verify</button>
-        </div>
-        <div id="pin-status" class="hint"></div>
+        <!-- Dropdown Address Tag -->
+        <label>एड्रेस टैग (नाम चुनें) *</label>
+        <select id="addr-tag-select">
+          <option value="">-- टैग चुनें --</option>
+          <option value="घर (Home)">घर (Home)</option>
+          <option value="ऑफिस (Office)">ऑफिस (Office)</option>
+          <option value="दोस्त का घर">दोस्त का घर</option>
+          <option value="पत्नी का घर">पत्नी का घर</option>
+          <option value="दुकान (Shop)">दुकान (Shop)</option>
+          <option value="अन्य (Other)">अन्य (Other)</option>
+        </select>
+        <input type="text" id="addr-tag-custom" class="hidden" style="margin-top:6px;" placeholder="अपना कस्टम टैग लिखें (जैसे: मौसी का घर)" />
+
+        <!-- Auto-Verify 6-digit Pincode (NO Verify Button) -->
+        <label>पिन कोड (6 अंक डालते ही ऑटो-वेरीफाई होगा) *</label>
+        <input type="text" id="addr-pincode" maxlength="6" placeholder="उदाहरण: 821108" inputmode="numeric" />
+        <div id="pin-status" class="hint">6 अंकों का पिन कोड लिखते ही राज्य और जिला अपने-आप भर जाएंगे।</div>
 
         <div class="row-2">
           <div>
@@ -466,7 +593,7 @@
 
         <label>गाँव / एरिया / पोस्ट ऑफिस चुनें *</label>
         <select id="addr-area">
-          <option value="">पहले पिन कोड वेरीफाई करें</option>
+          <option value="">पहले 6 अंकों का पिन कोड डालें</option>
         </select>
 
         <label>रोड / दिशा चुनें (एडमिन द्वारा नियंत्रित) *</label>
@@ -477,24 +604,36 @@
         <label>बारीक पता (किसके बगल में / स्कूल / गली / मकान नंबर) *</label>
         <textarea id="addr-detail" placeholder="बारीकी से लिखें: प्राइमरी स्कूल के पास, चौराहे से किधर, किस दुकान/मकान के बगल में..."></textarea>
 
-        <label>मैप पर जगह सर्च करें और पिन सेट करें (इस सेव्ड एड्रेस का अलग मैप पिन)</label>
-        <div class="search-row">
-          <input type="text" id="addr-map-search" placeholder="गाँव, बाजार या स्कूल सर्च करें..." />
-          <button type="button" class="btn btn-sm" id="btn-addr-map-search">🔍 Search</button>
+        <!-- Modern Free Local Map with Center Fixed Bouncing Pin + Satellite Toggle + Autocomplete -->
+        <label>मैप पर जगह चुनें (परसथुआ, रोहतास और आसपास के गाँव)</label>
+        <div class="suggest-wrap">
+          <input type="text" id="addr-map-search" placeholder="🔍 गाँव, बाजार या स्कूल टाइप करें (ऑटो-सजेशन)..." autocomplete="off" />
+          <div id="addr-suggest-list" class="suggest-list hidden"></div>
         </div>
-        <div id="addr-map"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
-          <span class="hint" id="addr-coords">Lat: -, Lng: -</span>
-          <button type="button" class="btn btn-sm btn-outline" id="btn-my-location">मेरी लोकेशन</button>
+        <div class="map-wrap">
+          <div id="addr-map" class="map-box"></div>
+          <div id="addr-center-pin" class="center-pin">📍</div>
+          <button type="button" id="btn-addr-map-toggle" class="map-toggle-btn">🛰 Satellite</button>
+        </div>
+        <div class="map-info-card">
+          <div id="addr-place-name" style="font-weight:700; color:var(--text);">परसथुआ चौराहा, रोहतास</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+            <span id="addr-distance-badge" style="font-size:11.5px; font-weight:700; color:var(--green);">✔ In Delivery Zone</span>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-my-location">मेरी लोकेशन</button>
+          </div>
+          <div class="hint" id="addr-coords">Lat: -, Lng: -</div>
         </div>
 
-        <p class="hint" style="margin-top:8px;">* वॉइस नोट अब सेव्ड एड्रेस में नहीं, बल्कि सीधे Checkout पर हर ऑर्डर के लिए अलग से लिया जाता है।</p>
+        <!-- Google Maps Share Location Link -->
+        <label>Google Maps Share Location Link (वैकल्पिक)</label>
+        <input type="url" id="addr-gmaps-link" placeholder="Google Maps → Share → Copy link करके यहाँ पेस्ट करें" />
+        <p class="hint">अगर लिंक में Lat/Lng होंगे तो मैप अपने-आप उस जगह पिन सेट कर देगा।</p>
+
         <button class="btn" id="btn-save-address" style="margin-top:12px;">एड्रेस सेव करें</button>
         <div id="addr-msg"></div>
       </div>
     </div>
 
-    <!-- 3D. Contact for Support -->
     <div id="acc-support" class="card hidden">
       <div class="section-title">कॉन्टैक्ट फॉर सपोर्ट (Help & Call-back)</div>
       <p class="hint">अगर आपके किसी ऑर्डर या पेमेंट में समस्या है, तो नीचे क्लिक करके कॉल-बैक टिकट रेज़ करें। एडमिन टीम आपको जल्द कॉल करेगी।</p>
@@ -508,7 +647,6 @@
   </section>
 </div>
 
-<!-- Bottom Navigation -->
 <nav class="bottom-nav hidden" id="bottom-nav">
   <button class="nav-item active" data-tab="home">
     <span class="nav-icon">🏠</span>
@@ -529,17 +667,32 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
     getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-    createUserWithEmailAndPassword, signOut
+    createUserWithEmailAndPassword, fetchSignInMethodsForEmail,
+    sendEmailVerification, signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
     deleteDoc, query, where, serverTimestamp, onSnapshot
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-  import { firebaseConfig, DEFAULT_STORE_SETTINGS } from "./firebase-config.js";
+  import { firebaseConfig, DEFAULT_STORE_SETTINGS, LOCAL_CENTER } from "./firebase-config.js";
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+
+  // Local area constants (Parsathua Chowk, Rohtas, Bihar)
+  const CENTER_LAT = LOCAL_CENTER.lat || 25.08878;
+  const CENTER_LNG = LOCAL_CENTER.lng || 83.75683;
+  const DELIVERY_RADIUS_KM = LOCAL_CENTER.deliveryRadiusKm || 8;
+  const LOCAL_BOUNDS = [
+    [CENTER_LAT - 0.14, CENTER_LNG - 0.16],
+    [CENTER_LAT + 0.14, CENTER_LNG + 0.16]
+  ];
+  const VIEWBOX = `${CENTER_LNG - 0.18},${CENTER_LAT + 0.16},${CENTER_LNG + 0.18},${CENTER_LAT - 0.16}`;
+
+  // Free modern tile layers
+  const TILE_VOYAGER = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+  const TILE_SATELLITE = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 
   // State
   let currentUser = null;
@@ -555,37 +708,26 @@
   let dynamicRoads = [];
   let selectedPaymentMethod = "Pay Now";
 
-  // Device Location Cache (for immediate capture once Allowed)
   let lastKnownDeviceLoc = null;
   let deviceLocAllowed = localStorage.getItem("momo_adda_loc_allowed") === "true";
 
-  // Saved Address Map state
-  let map, marker;
-  let selectedLat = 25.08878, selectedLng = 83.75683;
+  // Maps
+  let addrMap, addrTileLayer, addrIsSat = false;
+  let selectedLat = CENTER_LAT, selectedLng = CENTER_LNG;
+  let orderMap, orderTileLayer, orderIsSat = false;
+  let orderLat = CENTER_LAT, orderLng = CENTER_LNG;
 
-  // Per-Order Map & Voice Note state
-  let orderMap, orderMarker;
-  let orderLat = 25.08878, orderLng = 83.75683;
   let orderMediaRecorder, orderAudioChunks = [], orderVoiceBase64 = "";
   let compressedScreenshotBase64 = "";
 
   const ORDER_STAGES = [
-    "Payment Confirmation",
-    "Order Accepted",
-    "Order Preparing",
-    "Order Prepared",
-    "Out for Delivery",
-    "Delivered"
+    "Payment Confirmation", "Order Accepted", "Order Preparing",
+    "Order Prepared", "Out for Delivery", "Delivered"
   ];
 
-  // ============================================
-  // GENTLE LOCATION PERMISSION POKE LOGIC
-  // ============================================
+  // Gentle Location Permission Poke
   function checkAndPokeLocation() {
-    if (deviceLocAllowed) {
-      captureDeviceLocationOnce();
-      return;
-    }
+    if (deviceLocAllowed) { captureDeviceLocationOnce(); return; }
     if (!navigator.geolocation) return;
     if (navigator.permissions && navigator.permissions.query) {
       navigator.permissions.query({ name: "geolocation" }).then(res => {
@@ -626,47 +768,34 @@
     sessionStorage.setItem("momo_loc_poked_this_session", "1");
     document.getElementById("loc-poke-modal").classList.add("hidden");
   };
-
   document.getElementById("btn-loc-allow").onclick = async () => {
     document.getElementById("loc-poke-modal").classList.add("hidden");
     sessionStorage.setItem("momo_loc_poked_this_session", "1");
     await captureDeviceLocationOnce();
   };
 
-  // ============================================
-  // NAVIGATION & TABS
-  // ============================================
-  document.querySelectorAll(".nav-item").forEach(btn => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-  });
-
+  // Navigation
+  document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
   function switchTab(tab) {
     document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-    ["home", "cart", "account"].forEach(t => {
-      document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
-    });
-    if (tab === "cart") {
-      renderCart();
-      setTimeout(() => initOrderMap(), 180);
-    }
-    if (tab === "account" && currentUser) {
-      loadOrders();
-      loadSavedAddresses();
-    }
+    ["home", "cart", "account"].forEach(t => document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab));
+    if (tab === "cart") { renderCart(); setTimeout(() => initOrderMap(), 180); }
+    if (tab === "account" && currentUser) { loadOrders(); loadSavedAddresses(); }
   }
 
-  document.querySelectorAll(".acc-btn").forEach(btn => {
-    btn.addEventListener("click", () => switchAccTab(btn.dataset.acc));
-  });
-
+  document.querySelectorAll(".acc-btn").forEach(btn => btn.addEventListener("click", () => switchAccTab(btn.dataset.acc)));
   function switchAccTab(sub) {
     document.querySelectorAll(".acc-btn").forEach(b => b.classList.toggle("active", b.dataset.acc === sub));
-    ["profile", "orders", "addresses", "support"].forEach(s => {
-      document.getElementById(`acc-${s}`).classList.toggle("hidden", s !== sub);
-    });
-    if (sub === "addresses") setTimeout(() => initMap(), 150);
+    ["profile", "orders", "addresses", "support"].forEach(s => document.getElementById(`acc-${s}`).classList.toggle("hidden", s !== sub));
+    if (sub === "addresses") setTimeout(() => initAddrMap(), 180);
     if (sub === "orders" && currentUser) loadOrders();
   }
+
+  // Tag Dropdown ("Other" custom box)
+  document.getElementById("addr-tag-select").addEventListener("change", (e) => {
+    const customBox = document.getElementById("addr-tag-custom");
+    customBox.classList.toggle("hidden", e.target.value !== "अन्य (Other)");
+  });
 
   // AUTH
   onAuthStateChanged(auth, async (user) => {
@@ -675,6 +804,11 @@
     const userPill = document.getElementById("user-pill");
     const bottomNav = document.getElementById("bottom-nav");
     if (user) {
+      if (justSignedUp || checkingVerify) return;
+      if (!user.emailVerified) {
+        await signOut(auth);
+        return;
+      }
       authBox.classList.add("hidden");
       bottomNav.classList.remove("hidden");
       switchTab("home");
@@ -686,38 +820,338 @@
     } else {
       authBox.classList.remove("hidden");
       bottomNav.classList.add("hidden");
-      ["home", "cart", "account"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.add("hidden");
-      });
+      ["home", "cart", "account"].forEach(t => document.getElementById(`tab-${t}`).classList.add("hidden"));
       userPill.textContent = "Not logged in";
     }
   });
 
-  document.getElementById("btn-login").onclick = async () => {
-    const email = document.getElementById("auth-email").value.trim();
-    const pass = document.getElementById("auth-password").value;
+  // Switch between Login & Sign Up tabs/windows (v6)
+  const tabBtnLogin = document.getElementById("tab-btn-login");
+  const tabBtnSignup = document.getElementById("tab-btn-signup");
+  const loginWindow = document.getElementById("login-window");
+  const signupWindow = document.getElementById("signup-window");
+
+  const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+  let justSignedUp = false;
+  let checkingVerify = false;
+  let signupEmailBlocked = false;
+  let signupEmailTimer = null;
+  let resendCountdownInterval = null;
+  let verifiedForEmail = "";
+
+  function isValidEmailDomain(email) {
+    return /^[^\s@]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+  }
+
+  function getLastResendMs(email) {
     try {
-      await signInWithEmailAndPassword(auth, email, pass);
+      const key = "momo_verify_sent_" + email.toLowerCase();
+      return Number(localStorage.getItem(key) || "0");
+    } catch (e) { return 0; }
+  }
+
+  function setLastResendMs(email, ms) {
+    try {
+      const key = "momo_verify_sent_" + email.toLowerCase();
+      localStorage.setItem(key, String(ms));
+    } catch (e) {}
+  }
+
+  function formatRemaining(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    return `${h} घंटे ${m} मिनट`;
+  }
+
+  function updateResendCooldownUI(email) {
+    const resendBtn = document.getElementById("btn-resend-verify");
+    const timerHint = document.getElementById("resend-timer-hint");
+    if (resendCountdownInterval) { clearInterval(resendCountdownInterval); resendCountdownInterval = null; }
+    if (!email || !isValidEmailDomain(email)) {
+      resendBtn.classList.add("hidden");
+      timerHint.textContent = "";
+      return;
+    }
+    const tick = () => {
+      const last = getLastResendMs(email);
+      const diff = Date.now() - last;
+      if (last > 0 && diff < ONE_DAY_MS) {
+        resendBtn.disabled = true;
+        timerHint.innerHTML = `<span style="color:#b45309; font-weight:600;">⏳ नया वेरिफिकेशन लिंक ${formatRemaining(ONE_DAY_MS - diff)} बाद भेज सकते हैं (24 घंटे में 1 लिंक)।</span>`;
+      } else {
+        resendBtn.disabled = false;
+        timerHint.textContent = "";
+        if (resendCountdownInterval) { clearInterval(resendCountdownInterval); resendCountdownInterval = null; }
+      }
+    };
+    tick();
+    resendCountdownInterval = setInterval(tick, 30000);
+  }
+
+  function showAuthWindow(mode) {
+    const isLogin = mode === "login";
+    tabBtnLogin.classList.toggle("active", isLogin);
+    tabBtnSignup.classList.toggle("active", !isLogin);
+    loginWindow.classList.toggle("hidden", !isLogin);
+    signupWindow.classList.toggle("hidden", isLogin);
+  }
+  tabBtnLogin.onclick = () => showAuthWindow("login");
+  tabBtnSignup.onclick = () => showAuthWindow("signup");
+
+  // Strict live input filters for Sign Up Name & Phone
+  const signupNameInput = document.getElementById("signup-name");
+  const signupPhoneInput = document.getElementById("signup-phone");
+  const signupEmailInput = document.getElementById("signup-email");
+  const signupEmailStatus = document.getElementById("signup-email-status");
+  const btnSignup = document.getElementById("btn-signup");
+
+  signupNameInput.addEventListener("input", () => {
+    const cleaned = signupNameInput.value.replace(/[^A-Za-z ]/g, "").slice(0, 15);
+    if (signupNameInput.value !== cleaned) signupNameInput.value = cleaned;
+    document.getElementById("signup-name-hint").textContent = `${cleaned.length}/15 अक्षर (सिर्फ़ अल्फाबेट और स्पेस)`;
+  });
+
+  signupPhoneInput.addEventListener("input", () => {
+    let digits = signupPhoneInput.value.replace(/\D/g, "").slice(0, 10);
+    if (digits.length > 0 && !/^[6-9]/.test(digits)) {
+      digits = "";
+      document.getElementById("signup-phone-hint").innerHTML = `<span style="color:#dc2626; font-weight:600;">मोबाइल नंबर 6, 7, 8 या 9 से ही शुरू होना चाहिए।</span>`;
+    } else {
+      document.getElementById("signup-phone-hint").textContent = `${digits.length}/10 अंक (सिर्फ़ 0–9, 6–9 से शुरू)`;
+    }
+    signupPhoneInput.value = digits;
+  });
+
+  // Real-time email duplicate check (prevents unnecessary button clicks / Firebase hits)
+  signupEmailInput.addEventListener("input", () => {
+    clearTimeout(signupEmailTimer);
+    signupEmailBlocked = false;
+    btnSignup.disabled = false;
+    const email = signupEmailInput.value.trim();
+    signupEmailStatus.innerHTML = "";
+    if (!email || !isValidEmailDomain(email)) return;
+
+    signupEmailTimer = setTimeout(async () => {
+      try {
+        const methods = await fetchSignInMethodsForEmail(auth, email);
+        if (methods && methods.length > 0) {
+          signupEmailBlocked = true;
+          btnSignup.disabled = true;
+          signupEmailStatus.innerHTML = `<div class="alert alert-red" style="margin:6px 0 0;">यह ईमेल आईडी पहले से रजिस्टर्ड है! कृपया <strong>Login</strong> टैब में जाकर लॉगिन करें।</div>`;
+        } else {
+          const uSnap = await getDocs(query(collection(db, "users"), where("email", "==", email)));
+          if (!uSnap.empty) {
+            signupEmailBlocked = true;
+            btnSignup.disabled = true;
+            signupEmailStatus.innerHTML = `<div class="alert alert-red" style="margin:6px 0 0;">यह ईमेल आईडी पहले से रजिस्टर्ड है! कृपया <strong>Login</strong> टैब में जाकर लॉगिन करें।</div>`;
+          } else {
+            signupEmailStatus.innerHTML = `<span style="color:#15803d; font-weight:600;">✔ यह ईमेल आईडी उपलब्ध है।</span>`;
+          }
+        }
+      } catch (e) {}
+    }, 550);
+  });
+
+  // Login Verification Gate & Lock
+  const loginEmailInput = document.getElementById("login-email");
+  const loginPassInput = document.getElementById("login-password");
+  const loginVerifyStatus = document.getElementById("login-verify-status");
+  const btnCheckVerified = document.getElementById("btn-check-verified");
+  const btnResendVerify = document.getElementById("btn-resend-verify");
+  const btnLogin = document.getElementById("btn-login");
+
+  function resetLoginLock() {
+    verifiedForEmail = "";
+    btnLogin.disabled = true;
+    loginVerifyStatus.innerHTML = "";
+    btnResendVerify.classList.add("hidden");
+    document.getElementById("resend-timer-hint").textContent = "";
+  }
+  loginEmailInput.addEventListener("input", resetLoginLock);
+  loginPassInput.addEventListener("input", () => {
+    if (loginEmailInput.value.trim() !== verifiedForEmail) btnLogin.disabled = true;
+  });
+
+  btnCheckVerified.onclick = async () => {
+    const email = loginEmailInput.value.trim();
+    const pass = loginPassInput.value;
+    const msg = document.getElementById("login-msg");
+    msg.innerHTML = "";
+    loginVerifyStatus.innerHTML = "";
+    btnLogin.disabled = true;
+
+    if (!email || !isValidEmailDomain(email)) {
+      loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;">कृपया प्रॉपर डोमेन के साथ सही ईमेल आईडी डालें (जैसे @gmail.com)।</div>`;
+      return;
+    }
+    if (!pass || pass.length < 6) {
+      loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;">वेरिफिकेशन स्टेटस जांचने के लिए पासवर्ड भी डालें।</div>`;
+      return;
+    }
+
+    btnCheckVerified.disabled = true;
+    btnCheckVerified.textContent = "जांच हो रही है...";
+    try {
+      checkingVerify = true;
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      await cred.user.reload();
+      if (cred.user.emailVerified) {
+        verifiedForEmail = email;
+        btnLogin.disabled = false;
+        btnResendVerify.classList.add("hidden");
+        document.getElementById("resend-timer-hint").textContent = "";
+        loginVerifyStatus.innerHTML = `<div class="alert alert-green" style="margin:0;"><strong>✔ ईमेल वेरीफाई हो चुका है!</strong> अब नीचे <strong>Login करें</strong> बटन दबाकर ऐप में प्रवेश करें।</div>`;
+        await signOut(auth);
+      } else {
+        verifiedForEmail = "";
+        btnLogin.disabled = true;
+        btnResendVerify.classList.remove("hidden");
+        loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;"><strong>✖ आपका ईमेल अभी वेरीफाई नहीं हुआ है।</strong><br/>कृपया अपने ईमेल में भेजे गए लिंक पर क्लिक करके वेरीफाई करें, उसके बाद ही Login बटन चालू होगा।</div>`;
+        updateResendCooldownUI(email);
+        await signOut(auth);
+      }
     } catch (e) {
-      document.getElementById("auth-msg").innerHTML = `<div class="alert alert-red">${e.message}</div>`;
+      loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;">${e.message}</div>`;
+    } finally {
+      checkingVerify = false;
+      btnCheckVerified.disabled = false;
+      btnCheckVerified.textContent = "✔ Check Verification Status";
     }
   };
 
-  document.getElementById("btn-signup").onclick = async () => {
-    const email = document.getElementById("auth-email").value.trim();
-    const pass = document.getElementById("auth-password").value;
+  btnResendVerify.onclick = async () => {
+    const email = loginEmailInput.value.trim();
+    const pass = loginPassInput.value;
+    if (!email || !pass) return;
+    const last = getLastResendMs(email);
+    if (last > 0 && (Date.now() - last) < ONE_DAY_MS) {
+      updateResendCooldownUI(email);
+      return;
+    }
+    btnResendVerify.disabled = true;
     try {
-      await createUserWithEmailAndPassword(auth, email, pass);
+      checkingVerify = true;
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      if (cred.user.emailVerified) {
+        verifiedForEmail = email;
+        btnLogin.disabled = false;
+        btnResendVerify.classList.add("hidden");
+        loginVerifyStatus.innerHTML = `<div class="alert alert-green" style="margin:0;"><strong>✔ यह ईमेल पहले ही वेरीफाई हो चुका है!</strong> अब Login करें।</div>`;
+      } else {
+        await sendEmailVerification(cred.user);
+        setLastResendMs(email, Date.now());
+        loginVerifyStatus.innerHTML = `<div class="alert alert-green" style="margin:0;">✔ नया वेरिफिकेशन लिंक आपके ईमेल पर भेज दिया गया है। अब ईमेल खोलकर वेरीफाई करें।</div>`;
+        updateResendCooldownUI(email);
+      }
+      await signOut(auth);
     } catch (e) {
-      document.getElementById("auth-msg").innerHTML = `<div class="alert alert-red">${e.message}</div>`;
+      loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;">${e.message}</div>`;
+      btnResendVerify.disabled = false;
+    } finally {
+      checkingVerify = false;
+    }
+  };
+
+  // Strict Login Handler (only runs when emailVerified check unlocked it)
+  btnLogin.onclick = async () => {
+    const email = loginEmailInput.value.trim();
+    const pass = loginPassInput.value;
+    const msg = document.getElementById("login-msg");
+    msg.innerHTML = "";
+    if (email !== verifiedForEmail || btnLogin.disabled) {
+      msg.innerHTML = `<div class="alert alert-red">कृपया पहले ऊपर <strong>Check Verification Status</strong> दबाकर ईमेल वेरीफाई जांचें।</div>`;
+      return;
+    }
+    try {
+      justSignedUp = false;
+      checkingVerify = false;
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      await cred.user.reload();
+      if (!cred.user.emailVerified) {
+        await signOut(auth);
+        btnLogin.disabled = true;
+        verifiedForEmail = "";
+        btnResendVerify.classList.remove("hidden");
+        updateResendCooldownUI(email);
+        msg.innerHTML = `<div class="alert alert-red">बिना ईमेल वेरीफाई किए लॉगिन नहीं होगा। कृपया पहले ईमेल लिंक पर क्लिक करें।</div>`;
+      }
+    } catch (e) {
+      msg.innerHTML = `<div class="alert alert-red">${e.message}</div>`;
+    }
+  };
+
+  // Strict Sign Up Handler
+  btnSignup.onclick = async () => {
+    const msg = document.getElementById("signup-msg");
+    msg.innerHTML = "";
+    if (signupEmailBlocked) {
+      msg.innerHTML = `<div class="alert alert-red">यह ईमेल आईडी पहले से रजिस्टर्ड है। कृपया Login टैब से लॉगिन करें।</div>`;
+      return;
+    }
+    const fullName = signupNameInput.value.trim();
+    const phone = signupPhoneInput.value.trim();
+    const email = signupEmailInput.value.trim();
+    const pass = document.getElementById("signup-password").value;
+
+    if (!fullName || !/^[A-Za-z ]{1,15}$/.test(fullName)) {
+      msg.innerHTML = `<div class="alert alert-red">कृपया सही नाम लिखें (सिर्फ़ अल्फाबेट और स्पेस, अधिकतम 15 अक्षर, कोई नंबर नहीं)।</div>`;
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      msg.innerHTML = `<div class="alert alert-red">कृपया सही 10 अंकों का मोबाइल नंबर लिखें (6, 7, 8 या 9 से शुरू)।</div>`;
+      return;
+    }
+    if (!email || !isValidEmailDomain(email)) {
+      msg.innerHTML = `<div class="alert alert-red">कृपया प्रॉपर डोमेन के साथ सही ईमेल आईडी लिखें (उदाहरण: @gmail.com, @yahoo.com)।</div>`;
+      return;
+    }
+    if (!pass || pass.length < 6) {
+      msg.innerHTML = `<div class="alert alert-red">कृपया कम से कम 6 अक्षरों का पासवर्ड बनाएं।</div>`;
+      return;
+    }
+
+    btnSignup.disabled = true;
+    btnSignup.textContent = "अकाउंट बन रहा है...";
+    try {
+      justSignedUp = true;
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "users", cred.user.uid), {
+        fullName,
+        primaryPhone: phone,
+        email,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      // Send Email Verification Link & start 24h cooldown timer
+      await sendEmailVerification(cred.user);
+      setLastResendMs(email, Date.now());
+
+      await signOut(auth);
+      justSignedUp = false;
+
+      signupEmailBlocked = true;
+      btnSignup.disabled = true;
+      btnSignup.textContent = "Sign Up पूरा हुआ";
+      msg.innerHTML = `<div class="alert alert-green"><strong>आपका साइन-अप पूरा हो चुका है और अकाउंट बन चुका है!</strong><br/>आपके ईमेल (<strong>${email}</strong>) पर <strong>वेरिफिकेशन लिंक</strong> भेजा जा चुका है। कृपया अपना ईमेल खोलकर अकाउंट वेरीफाई करें, उसके बाद <strong>Login</strong> टैब में जाकर लॉगिन करें।</div>`;
+    } catch (e) {
+      justSignedUp = false;
+      if (e.code === "auth/email-already-in-use") {
+        signupEmailBlocked = true;
+        btnSignup.disabled = true;
+        msg.innerHTML = `<div class="alert alert-red">यह ईमेल आईडी पहले से रजिस्टर्ड है! कृपया <strong>Login</strong> टैब में जाकर लॉगिन करें।</div>`;
+      } else {
+        btnSignup.disabled = false;
+        btnSignup.textContent = "Sign Up करें";
+        msg.innerHTML = `<div class="alert alert-red">${e.message}</div>`;
+      }
     }
   };
 
   document.getElementById("btn-logout").onclick = () => signOut(auth);
 
-  // ============================================
   // LOAD CONFIG, SHOPS, PRODUCTS
-  // ============================================
   async function loadAppConfig() {
     try {
       const sDoc = await getDoc(doc(db, "settings", "store"));
@@ -759,7 +1193,6 @@
     if (!enablePayNow && enableCOD) setPaymentMethod("COD");
     else setPaymentMethod("Pay Now");
   }
-
   function setPaymentMethod(method) {
     selectedPaymentMethod = method;
     document.getElementById("btn-method-paynow").classList.toggle("active", method === "Pay Now");
@@ -767,7 +1200,6 @@
     document.getElementById("paynow-box").classList.toggle("hidden", method !== "Pay Now");
     document.getElementById("cod-box").classList.toggle("hidden", method !== "COD");
   }
-
   document.getElementById("btn-method-paynow").onclick = () => setPaymentMethod("Pay Now");
   document.getElementById("btn-method-cod").onclick = () => setPaymentMethod("COD");
 
@@ -777,11 +1209,9 @@
       sel.innerHTML = `<option value="सलथुआ रोड">सलथुआ रोड</option><option value="कुदरा रोड">कुदरा रोड</option><option value="मोहनिया रोड">मोहनिया रोड</option>`;
       return;
     }
-    sel.innerHTML = `<option value="">रोड / दिशा चुनें</option>` +
-      dynamicRoads.map(r => `<option value="${r.name}">${r.name}</option>`).join("");
+    sel.innerHTML = `<option value="">रोड / दिशा चुनें</option>` + dynamicRoads.map(r => `<option value="${r.name}">${r.name}</option>`).join("");
   }
 
-  // Render Shop Cards on Home Page (No Dropdown)
   function renderShopCards() {
     const box = document.getElementById("shop-cards-list");
     if (!allShops.length) {
@@ -810,7 +1240,6 @@
     if (!shop) return;
     activeShopId = shopId;
     const isOpen = shop.isOpen !== false;
-
     document.getElementById("shops-home-view").classList.add("hidden");
     document.getElementById("shop-products-view").classList.remove("hidden");
     document.getElementById("active-shop-name").textContent = shop.name;
@@ -818,10 +1247,8 @@
     badge.textContent = isOpen ? "OPEN" : "CLOSED";
     badge.className = `shop-status-badge ${isOpen ? "status-open" : "status-closed"}`;
     document.getElementById("active-shop-desc").textContent = shop.description || "";
-    document.getElementById("active-shop-meta").innerHTML =
-      `${shop.location ? `<span>📍 ${shop.location}</span>` : ""} ${shop.timing ? `<span>🕒 ${shop.timing}</span>` : ""}`;
+    document.getElementById("active-shop-meta").innerHTML = `${shop.location ? `<span>📍 ${shop.location}</span>` : ""} ${shop.timing ? `<span>🕒 ${shop.timing}</span>` : ""}`;
     document.getElementById("active-shop-closed-alert").classList.toggle("hidden", isOpen);
-
     renderProducts();
   };
 
@@ -844,7 +1271,6 @@
     const list = document.getElementById("product-list");
     const shop = allShops.find(s => s.id === activeShopId);
     const shopOpen = shop ? shop.isOpen !== false : true;
-
     const byShop = allProducts.filter(p => p.shopId === activeShopId);
     const filtered = activeFilter === "all" ? byShop : byShop.filter(p => p.category === activeFilter);
     if (!filtered.length) {
@@ -857,25 +1283,21 @@
       const badgeClass = p.category === "veg" ? "badge-veg" : (p.category === "nonveg" ? "badge-nonveg" : "badge-egg");
       const badgeText = p.category === "veg" ? "PURE VEG" : (p.category === "nonveg" ? "NON-VEG" : "VEG + EGG");
       let ctrlHtml = "";
-      if (!inStock) {
-        ctrlHtml = `<span class="badge badge-oos">Out of Stock</span>`;
-      } else if (!shopOpen) {
-        ctrlHtml = `<button class="btn btn-sm btn-gray" disabled>Closed</button>`;
-      } else if (qty === 0) {
-        ctrlHtml = `<button class="btn btn-sm" onclick="window.addToCart('${p.id}')">+ जोड़ें</button>`;
-      } else {
-        ctrlHtml = `<div class="qty-ctrl">
-          <button onclick="window.updateQty('${p.id}', -1)">−</button>
-          <span style="font-weight:700;">${qty}</span>
-          <button onclick="window.updateQty('${p.id}', 1)">+</button>
-        </div>`;
-      }
+      if (!inStock) ctrlHtml = `<span class="badge badge-oos">Out of Stock</span>`;
+      else if (!shopOpen) ctrlHtml = `<button class="btn btn-sm btn-gray" disabled>Closed</button>`;
+      else if (qty === 0) ctrlHtml = `<button class="btn btn-sm" onclick="window.addToCart('${p.id}')">+ जोड़ें</button>`;
+      else ctrlHtml = `<div class="qty-ctrl"><button onclick="window.updateQty('${p.id}', -1)">−</button><span style="font-weight:700;">${qty}</span><button onclick="window.updateQty('${p.id}', 1)">+</button></div>`;
+      const thumbHtml = p.imageBase64 ? `<img src="${p.imageBase64}" class="prod-thumb" alt="${p.name}" />` : "";
       return `
         <div class="product-card" style="${inStock ? "" : "opacity:0.65;"}">
-          <div>
-            <span class="badge ${badgeClass}">${badgeText}</span>
-            <div style="font-weight:700; font-size:15px;">${p.name}</div>
-            <div class="price">₹${p.price}</div>
+          <div class="prod-left">
+            ${thumbHtml}
+            <div style="min-width:0;">
+              <span class="badge ${badgeClass}">${badgeText}</span>
+              <div style="font-weight:700; font-size:15px;">${p.name}</div>
+              ${p.description ? `<div class="prod-desc">${p.description}</div>` : ""}
+              <div class="price">₹${p.price}</div>
+            </div>
           </div>
           <div>${ctrlHtml}</div>
         </div>`;
@@ -895,21 +1317,18 @@
     if (cart[id] <= 0) delete cart[id];
     saveCart();
   };
-
   function saveCart() {
     localStorage.setItem("momo_adda_cart", JSON.stringify(cart));
     if (activeShopId) renderProducts();
     updateCartBadge();
     if (!document.getElementById("tab-cart").classList.contains("hidden")) renderCart();
   }
-
   function updateCartBadge() {
     const count = Object.values(cart).reduce((a, b) => a + b, 0);
     const badge = document.getElementById("cart-badge");
     badge.textContent = count;
     badge.classList.toggle("hidden", count === 0);
   }
-
   function getGroupedCart() {
     const groups = {};
     let grandTotal = 0;
@@ -932,14 +1351,12 @@
     const box = document.getElementById("cart-items");
     const checkoutSec = document.getElementById("checkout-section");
     const { groups, grandTotal } = getGroupedCart();
-
     if (!groups.length) {
       box.innerHTML = `<p class="hint">आपका कार्ट खाली है। होम से किसी भी शॉप के आइटम जोड़ें।</p>`;
       document.getElementById("cart-total").textContent = "₹0";
       checkoutSec.classList.add("hidden");
       return;
     }
-
     box.innerHTML = groups.map(g => `
       <div class="cart-shop-group">
         <div class="cart-shop-head">
@@ -959,7 +1376,6 @@
             </div>
           </div>`).join("")}
       </div>`).join("");
-
     document.getElementById("cart-total").textContent = `₹${grandTotal}`;
     checkoutSec.classList.remove("hidden");
     renderCheckoutAddresses();
@@ -985,27 +1401,19 @@
   }
 
   function syncOrderMapToAddress(addr) {
-    if (!addr || addr.lat == null || addr.lng == null) return;
-    orderLat = addr.lat;
-    orderLng = addr.lng;
-    if (orderMap && orderMarker) {
-      orderMarker.setLatLng([orderLat, orderLng]);
-      orderMap.setView([orderLat, orderLng], 15);
-    }
-    updateOrderCoordsText();
+    if (!addr) return;
+    if (addr.gmapsLink) document.getElementById("order-gmaps-link").value = addr.gmapsLink;
+    if (addr.lat == null || addr.lng == null) return;
+    orderLat = addr.lat; orderLng = addr.lng;
+    if (orderMap) orderMap.setView([orderLat, orderLng], 15);
+    updateOrderMapInfo();
   }
-
   window.selectAddress = (id) => {
     selectedAddressId = id;
-    const addr = savedAddresses.find(a => a.id === id);
-    syncOrderMapToAddress(addr);
+    syncOrderMapToAddress(savedAddresses.find(a => a.id === id));
     renderCheckoutAddresses();
   };
-
-  document.getElementById("btn-go-add-address").onclick = () => {
-    switchTab("account");
-    switchAccTab("addresses");
-  };
+  document.getElementById("btn-go-add-address").onclick = () => { switchTab("account"); switchAccTab("addresses"); };
 
   function updatePaymentUI(total) {
     const upiId = storeSettings.upiId || "YOUR_UPI_ID@okaxis";
@@ -1016,16 +1424,11 @@
     link.textContent = `Pay ₹${total} using any UPI App`;
     document.getElementById("display-upi-id").textContent = upiId;
     document.getElementById("pay-amount").value = total;
-
     const qrDiv = document.getElementById("qrcode");
     qrDiv.innerHTML = "";
     new QRCode(qrDiv, { text: upiUrl, width: 160, height: 160 });
   }
-
-  document.getElementById("btn-copy-upi").onclick = () => {
-    navigator.clipboard.writeText(storeSettings.upiId || "");
-    alert("UPI ID कॉपी हो गई!");
-  };
+  document.getElementById("btn-copy-upi").onclick = () => { navigator.clipboard.writeText(storeSettings.upiId || ""); alert("UPI ID कॉपी हो गई!"); };
 
   // Profile
   async function loadProfile() {
@@ -1040,7 +1443,6 @@
       document.getElementById("prof-phone3").value = d.phone3 || "";
     }
   }
-
   document.getElementById("btn-save-profile").onclick = async () => {
     if (!currentUser) return alert("पहले लॉगिन करें।");
     const fullName = document.getElementById("prof-name").value.trim();
@@ -1050,9 +1452,7 @@
       return;
     }
     await setDoc(doc(db, "users", currentUser.uid), {
-      fullName,
-      primaryPhone,
-      email: currentUser.email,
+      fullName, primaryPhone, email: currentUser.email,
       dob: document.getElementById("prof-dob").value || "",
       phone2: document.getElementById("prof-phone2").value.trim() || "",
       phone3: document.getElementById("prof-phone3").value.trim() || "",
@@ -1062,173 +1462,296 @@
   };
 
   // ============================================
-  // FREE MAP SEARCH (OpenStreetMap Nominatim)
+  // MODERN FREE MAP UTILS (Parsathua Locked + Voyager/Satellite + Autocomplete)
   // ============================================
-  async function searchLocationOnMap(queryText, targetMap, targetMarker, onCoords) {
-    if (!queryText.trim()) return alert("कृपया किसी जगह का नाम लिखें।");
-    try {
-      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=in&q=${encodeURIComponent(queryText)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (!data.length) return alert("यह जगह मैप पर नहीं मिली। थोड़ा अलग नाम लिखकर कोशिश करें।");
-      const lat = parseFloat(data[0].lat);
-      const lng = parseFloat(data[0].lon);
-      if (targetMap && targetMarker) {
-        targetMap.setView([lat, lng], 15);
-        targetMarker.setLatLng([lat, lng]);
-      }
-      onCoords(lat, lng);
-    } catch (e) {
-      alert("सर्च करने में समस्या आई, इंटरनेट जांचें।");
-    }
+  function calcDistanceKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+    return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
   }
 
-  // Reverse Geocode for Minor Pin Mismatch detection
-  async function checkPinMismatch(lat, lng, enteredPin) {
-    try {
-      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
-      const data = await res.json();
-      const detectedPin = data.address?.postcode || "";
-      if (detectedPin && enteredPin && detectedPin !== enteredPin) {
-        return { status: "minor", detectedPin };
-      }
-      return { status: "ok", detectedPin };
-    } catch (e) {
-      return { status: "unknown", detectedPin: "" };
-    }
+  function extractCoordsFromLink(urlStr) {
+    if (!urlStr) return null;
+    const m1 = urlStr.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+    if (m1) return { lat: parseFloat(m1[1]), lng: parseFloat(m1[2]) };
+    const m2 = urlStr.match(/[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/);
+    if (m2) return { lat: parseFloat(m2[1]), lng: parseFloat(m2[2]) };
+    return null;
   }
 
-  // Saved Address Map
-  function initMap() {
-    if (map) { map.invalidateSize(); return; }
-    map = L.map("addr-map").setView([selectedLat, selectedLng], 14);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
-    marker = L.marker([selectedLat, selectedLng], { draggable: true }).addTo(map);
-    updateCoordsText();
-    marker.on("dragend", () => {
-      const pos = marker.getLatLng();
-      selectedLat = pos.lat; selectedLng = pos.lng;
-      updateCoordsText();
+  function setupAutocomplete(inputId, listId, onSelect) {
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+    let timer = null;
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      const q = input.value.trim();
+      if (q.length < 3) { list.classList.add("hidden"); return; }
+      timer = setTimeout(async () => {
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=in&viewbox=${VIEWBOX}&bounded=0&q=${encodeURIComponent(q)}`;
+          const res = await fetch(url);
+          const data = await res.json();
+          if (!data.length) {
+            list.innerHTML = `<div class="suggest-item" style="color:var(--muted);">कोई मिलता-जुलता स्थान नहीं मिला</div>`;
+            list.classList.remove("hidden");
+            return;
+          }
+          list.innerHTML = data.map((d, i) =>
+            `<div class="suggest-item" data-idx="${i}">${d.display_name}</div>`
+          ).join("");
+          list.classList.remove("hidden");
+          list.querySelectorAll(".suggest-item").forEach(el => {
+            el.onclick = () => {
+              const item = data[Number(el.dataset.idx)];
+              input.value = item.display_name.split(",")[0];
+              list.classList.add("hidden");
+              onSelect(parseFloat(item.lat), parseFloat(item.lon), item.display_name);
+            };
+          });
+        } catch (e) {}
+      }, 380);
     });
-    map.on("click", (e) => {
-      selectedLat = e.latlng.lat; selectedLng = e.latlng.lng;
-      marker.setLatLng(e.latlng);
-      updateCoordsText();
+    document.addEventListener("click", (e) => {
+      if (!input.contains(e.target) && !list.contains(e.target)) list.classList.add("hidden");
     });
   }
-  function updateCoordsText() {
-    document.getElementById("addr-coords").textContent = `Lat: ${selectedLat.toFixed(5)}, Lng: ${selectedLng.toFixed(5)}`;
+
+  let revTimer = null;
+  function updateMapCardUI(lat, lng, coordsElId, nameElId, badgeElId, forcedName = null) {
+    document.getElementById(coordsElId).textContent = `Lat: ${lat.toFixed(5)}, Lng: ${lng.toFixed(5)}`;
+    const dist = calcDistanceKm(CENTER_LAT, CENTER_LNG, lat, lng);
+    const badge = document.getElementById(badgeElId);
+    if (dist <= DELIVERY_RADIUS_KM) {
+      badge.style.color = "var(--green)";
+      badge.textContent = `✔ In Delivery Zone (~${dist.toFixed(1)} km from परसथुआ)`;
+    } else {
+      badge.style.color = "var(--primary)";
+      badge.textContent = `⚠ Out of Range (~${dist.toFixed(1)} km • मैक्स ${DELIVERY_RADIUS_KM} km)`;
+    }
+    if (forcedName) {
+      document.getElementById(nameElId).textContent = forcedName.split(",").slice(0, 3).join(", ");
+      return;
+    }
+    clearTimeout(revTimer);
+    revTimer = setTimeout(async () => {
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+        const d = await res.json();
+        if (d.display_name) {
+          document.getElementById(nameElId).textContent = d.display_name.split(",").slice(0, 3).join(", ");
+        }
+      } catch (e) {}
+    }, 450);
   }
-  document.getElementById("btn-addr-map-search").onclick = () => {
-    const q = document.getElementById("addr-map-search").value;
-    searchLocationOnMap(q, map, marker, (lat, lng) => {
-      selectedLat = lat; selectedLng = lng; updateCoordsText();
+
+  function initAddrMap() {
+    if (addrMap) { addrMap.invalidateSize(); return; }
+    addrMap = L.map("addr-map", {
+      center: [selectedLat, selectedLng],
+      zoom: 14,
+      minZoom: 12,
+      maxZoom: 19,
+      maxBounds: LOCAL_BOUNDS,
+      maxBoundsViscosity: 0.9
     });
+    addrTileLayer = L.tileLayer(TILE_VOYAGER, { attribution: "© CartoDB / OSM" }).addTo(addrMap);
+    L.circle([CENTER_LAT, CENTER_LNG], {
+      radius: DELIVERY_RADIUS_KM * 1000,
+      color: "#d62828",
+      fillColor: "#d62828",
+      fillOpacity: 0.06,
+      weight: 1.5,
+      dashArray: "6 6"
+    }).addTo(addrMap);
+    L.marker([CENTER_LAT, CENTER_LNG]).addTo(addrMap).bindPopup("<strong>परसथुआ चौराहा (Momo Adda Hub)</strong>");
+
+    const pinEl = document.getElementById("addr-center-pin");
+    addrMap.on("movestart", () => pinEl.classList.add("moving"));
+    addrMap.on("moveend", () => {
+      pinEl.classList.remove("moving");
+      const c = addrMap.getCenter();
+      selectedLat = c.lat; selectedLng = c.lng;
+      updateAddrMapInfo();
+    });
+    updateAddrMapInfo();
+  }
+  function updateAddrMapInfo(forcedName = null) {
+    updateMapCardUI(selectedLat, selectedLng, "addr-coords", "addr-place-name", "addr-distance-badge", forcedName);
+  }
+  document.getElementById("btn-addr-map-toggle").onclick = () => {
+    if (!addrMap) return;
+    addrIsSat = !addrIsSat;
+    addrTileLayer.setUrl(addrIsSat ? TILE_SATELLITE : TILE_VOYAGER);
+    document.getElementById("btn-addr-map-toggle").textContent = addrIsSat ? "🗺 Map" : "🛰 Satellite";
   };
   document.getElementById("btn-my-location").onclick = async () => {
     const loc = await captureDeviceLocationOnce();
     if (!loc) return alert("लोकेशन परमिशन Allow करें।");
     selectedLat = loc.lat; selectedLng = loc.lng;
-    if (map && marker) {
-      map.setView([selectedLat, selectedLng], 16);
-      marker.setLatLng([selectedLat, selectedLng]);
-    }
-    updateCoordsText();
+    if (addrMap) addrMap.setView([selectedLat, selectedLng], 16);
+    updateAddrMapInfo();
   };
+  document.getElementById("addr-gmaps-link").addEventListener("input", (e) => {
+    const c = extractCoordsFromLink(e.target.value.trim());
+    if (c) {
+      selectedLat = c.lat; selectedLng = c.lng;
+      if (addrMap) addrMap.setView([selectedLat, selectedLng], 16);
+      updateAddrMapInfo("Google Maps लिंक से सेट किया गया स्थान");
+    }
+  });
+  setupAutocomplete("addr-map-search", "addr-suggest-list", (lat, lng, name) => {
+    selectedLat = lat; selectedLng = lng;
+    if (addrMap) addrMap.setView([lat, lng], 15);
+    updateAddrMapInfo(name);
+  });
 
-  // Per-Order Map (Checkout)
   function initOrderMap() {
     const el = document.getElementById("order-map");
     if (!el || el.offsetParent === null) return;
     if (orderMap) {
       orderMap.invalidateSize();
-      orderMarker.setLatLng([orderLat, orderLng]);
       orderMap.setView([orderLat, orderLng], 15);
       return;
     }
-    orderMap = L.map("order-map").setView([orderLat, orderLng], 14);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(orderMap);
-    orderMarker = L.marker([orderLat, orderLng], { draggable: true }).addTo(orderMap);
-    updateOrderCoordsText();
-    orderMarker.on("dragend", () => {
-      const pos = orderMarker.getLatLng();
-      orderLat = pos.lat; orderLng = pos.lng;
-      updateOrderCoordsText();
+    orderMap = L.map("order-map", {
+      center: [orderLat, orderLng],
+      zoom: 14,
+      minZoom: 12,
+      maxZoom: 19,
+      maxBounds: LOCAL_BOUNDS,
+      maxBoundsViscosity: 0.9
     });
-    orderMap.on("click", (e) => {
-      orderLat = e.latlng.lat; orderLng = e.latlng.lng;
-      orderMarker.setLatLng(e.latlng);
-      updateOrderCoordsText();
+    orderTileLayer = L.tileLayer(TILE_VOYAGER, { attribution: "© CartoDB / OSM" }).addTo(orderMap);
+    L.circle([CENTER_LAT, CENTER_LNG], {
+      radius: DELIVERY_RADIUS_KM * 1000,
+      color: "#d62828",
+      fillColor: "#d62828",
+      fillOpacity: 0.06,
+      weight: 1.5,
+      dashArray: "6 6"
+    }).addTo(orderMap);
+    L.marker([CENTER_LAT, CENTER_LNG]).addTo(orderMap).bindPopup("<strong>परसथुआ चौराहा (Momo Adda Hub)</strong>");
+
+    const pinEl = document.getElementById("order-center-pin");
+    orderMap.on("movestart", () => pinEl.classList.add("moving"));
+    orderMap.on("moveend", () => {
+      pinEl.classList.remove("moving");
+      const c = orderMap.getCenter();
+      orderLat = c.lat; orderLng = c.lng;
+      updateOrderMapInfo();
     });
+    updateOrderMapInfo();
   }
-  function updateOrderCoordsText() {
-    const el = document.getElementById("order-coords");
-    if (el) el.textContent = `Lat: ${orderLat.toFixed(5)}, Lng: ${orderLng.toFixed(5)}`;
+  function updateOrderMapInfo(forcedName = null) {
+    updateMapCardUI(orderLat, orderLng, "order-coords", "order-place-name", "order-distance-badge", forcedName);
   }
-  document.getElementById("btn-order-map-search").onclick = () => {
-    const q = document.getElementById("order-map-search").value;
-    searchLocationOnMap(q, orderMap, orderMarker, (lat, lng) => {
-      orderLat = lat; orderLng = lng; updateOrderCoordsText();
-    });
+  document.getElementById("btn-order-map-toggle").onclick = () => {
+    if (!orderMap) return;
+    orderIsSat = !orderIsSat;
+    orderTileLayer.setUrl(orderIsSat ? TILE_SATELLITE : TILE_VOYAGER);
+    document.getElementById("btn-order-map-toggle").textContent = orderIsSat ? "🗺 Map" : "🛰 Satellite";
   };
   document.getElementById("btn-order-my-location").onclick = async () => {
     const loc = await captureDeviceLocationOnce();
     if (!loc) return alert("लोकेशन परमिशन Allow करें।");
     orderLat = loc.lat; orderLng = loc.lng;
-    if (orderMap && orderMarker) {
-      orderMap.setView([orderLat, orderLng], 16);
-      orderMarker.setLatLng([orderLat, orderLng]);
-    }
-    updateOrderCoordsText();
+    if (orderMap) orderMap.setView([orderLat, orderLng], 16);
+    updateOrderMapInfo();
   };
+  document.getElementById("order-gmaps-link").addEventListener("input", (e) => {
+    const c = extractCoordsFromLink(e.target.value.trim());
+    if (c) {
+      orderLat = c.lat; orderLng = c.lng;
+      if (orderMap) orderMap.setView([orderLat, orderLng], 16);
+      updateOrderMapInfo("Google Maps लिंक से सेट किया गया स्थान");
+    }
+  });
+  setupAutocomplete("order-map-search", "order-suggest-list", (lat, lng, name) => {
+    orderLat = lat; orderLng = lng;
+    if (orderMap) orderMap.setView([lat, lng], 15);
+    updateOrderMapInfo(name);
+  });
 
-  // Pincode Verification
+  // Reverse Geocode for Minor Pin Mismatch
+  async function checkPinMismatch(lat, lng, enteredPin) {
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+      const data = await res.json();
+      const detectedPin = data.address?.postcode || "";
+      if (detectedPin && enteredPin && detectedPin !== enteredPin) return { status: "minor", detectedPin };
+      return { status: "ok", detectedPin };
+    } catch (e) { return { status: "unknown", detectedPin: "" }; }
+  }
+
+  // AUTO-VERIFY 6-DIGIT PINCODE (No Verify Button)
   let pinVerified = false;
-  document.getElementById("btn-verify-pin").onclick = async () => {
-    const pin = document.getElementById("addr-pincode").value.trim();
+  let pinCheckTimer = null;
+  document.getElementById("addr-pincode").addEventListener("input", (e) => {
+    const pin = e.target.value.replace(/\D/g, "").slice(0, 6);
+    e.target.value = pin;
     const status = document.getElementById("pin-status");
     const areaSel = document.getElementById("addr-area");
     pinVerified = false;
-    if (!/^\d{6}$/.test(pin)) {
-      status.innerHTML = `<span style="color:#dc2626;">कृपया सही 6 अंकों का पिन कोड डालें।</span>`;
+    document.getElementById("addr-state").value = "";
+    document.getElementById("addr-district").value = "";
+
+    if (pin.length < 6) {
+      status.innerHTML = `6 अंकों का पिन कोड लिखते ही ऑटो-वेरीफाई होगा (${pin.length}/6)।`;
+      areaSel.innerHTML = `<option value="">पहले 6 अंकों का पिन कोड डालें</option>`;
       return;
     }
-    if (serviceablePincodes.length > 0 && !serviceablePincodes.includes(pin)) {
-      status.innerHTML = `<span style="color:#dc2626;">क्षमा करें, अभी इस पिन कोड (${pin}) पर हमारी डिलीवरी उपलब्ध नहीं है।</span>`;
-      return;
-    }
-    status.textContent = "पिन कोड वेरीफाई हो रहा है...";
-    try {
-      const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
-      const data = await res.json();
-      if (data[0]?.Status !== "Success" || !data[0].PostOffice?.length) {
-        status.innerHTML = `<span style="color:#dc2626;">यह वैध भारतीय पिन कोड नहीं है।</span>`;
+
+    clearTimeout(pinCheckTimer);
+    pinCheckTimer = setTimeout(async () => {
+      if (serviceablePincodes.length > 0 && !serviceablePincodes.includes(pin)) {
+        status.innerHTML = `<span style="color:#dc2626; font-weight:700;">✖ क्षमा करें, यह पिन कोड (${pin}) अभी Serviceable नहीं है।</span>`;
+        areaSel.innerHTML = `<option value="">डिलीवरी उपलब्ध नहीं</option>`;
         return;
       }
-      const pos = data[0].PostOffice;
-      document.getElementById("addr-state").value = pos[0].State;
-      document.getElementById("addr-district").value = pos[0].District;
-      document.getElementById("addr-country").value = "India";
-      areaSel.innerHTML = `<option value="">गाँव / एरिया चुनें</option>` +
-        pos.map(po => `<option value="${po.Name}">${po.Name}</option>`).join("");
-      pinVerified = true;
-      status.innerHTML = `<span style="color:#15803d;">✔ पिन कोड वेरीफाई हो गया (${pos[0].District}, ${pos[0].State})</span>`;
-    } catch (e) {
-      status.innerHTML = `<span style="color:#dc2626;">वेरिफिकेशन में समस्या आई, इंटरनेट जांचें।</span>`;
-    }
-  };
+      status.textContent = "पिन कोड ऑटो-वेरीफाई हो रहा है...";
+      try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+        const data = await res.json();
+        if (data[0]?.Status !== "Success" || !data[0].PostOffice?.length) {
+          status.innerHTML = `<span style="color:#dc2626; font-weight:700;">✖ यह वैध भारतीय पिन कोड नहीं है।</span>`;
+          return;
+        }
+        const pos = data[0].PostOffice;
+        document.getElementById("addr-state").value = pos[0].State;
+        document.getElementById("addr-district").value = pos[0].District;
+        document.getElementById("addr-country").value = "India";
+        areaSel.innerHTML = `<option value="">गाँव / एरिया चुनें</option>` +
+          pos.map(po => `<option value="${po.Name}">${po.Name}</option>`).join("");
+        pinVerified = true;
+        status.innerHTML = `<span style="color:#15803d; font-weight:700;">✔ Serviceable! (${pos[0].District}, ${pos[0].State})</span>`;
+      } catch (err) {
+        status.innerHTML = `<span style="color:#dc2626;">वेरिफिकेशन में समस्या आई, इंटरनेट जांचें।</span>`;
+      }
+    }, 250);
+  });
 
-  // Save Address (NO Voice Note — Individual Map Pin Only)
+  // Save Address
   document.getElementById("btn-save-address").onclick = async () => {
     if (!currentUser) return alert("पहले लॉगिन करें।");
+    const tagSel = document.getElementById("addr-tag-select").value;
+    const tagCustom = document.getElementById("addr-tag-custom").value.trim();
+    const finalTag = tagSel === "अन्य (Other)" ? (tagCustom || "Other") : tagSel;
     const pincode = document.getElementById("addr-pincode").value.trim();
     const area = document.getElementById("addr-area").value;
     const road = document.getElementById("addr-road").value;
     const detail = document.getElementById("addr-detail").value.trim();
+    const gmapsLink = document.getElementById("addr-gmaps-link").value.trim();
     const msg = document.getElementById("addr-msg");
 
+    if (!finalTag) {
+      msg.innerHTML = `<div class="alert alert-red">कृपया एड्रेस टैग (घर/ऑफिस/दुकान आदि) चुनें।</div>`;
+      return;
+    }
     if (!pinVerified) {
-      msg.innerHTML = `<div class="alert alert-red">कृपया पहले पिन कोड डालकर 'Verify' बटन दबाएं।</div>`;
+      msg.innerHTML = `<div class="alert alert-red">यह पिन कोड वैध या Serviceable नहीं है। कृपया सही 6 अंकों का Serviceable पिन कोड डालें।</div>`;
       return;
     }
     if (!area || !road || !detail) {
@@ -1237,16 +1760,14 @@
     }
 
     await addDoc(collection(db, "users", currentUser.uid, "addresses"), {
-      tag: document.getElementById("addr-tag").value.trim() || "Home",
+      tag: finalTag,
       pincode,
       state: document.getElementById("addr-state").value,
       district: document.getElementById("addr-district").value,
       country: "India",
-      area,
-      road,
-      detail,
-      lat: selectedLat,
-      lng: selectedLng,
+      area, road, detail,
+      lat: selectedLat, lng: selectedLng,
+      gmapsLink: gmapsLink || null,
       createdAt: serverTimestamp()
     });
 
@@ -1272,16 +1793,16 @@
         <div style="font-size:13px; margin-top:4px;">${a.road}, ${a.area}, ${a.district}, ${a.state}</div>
         <div class="hint">${a.detail}</div>
         ${a.lat != null ? `<div class="hint">📍 Map Pin: ${Number(a.lat).toFixed(5)}, ${Number(a.lng).toFixed(5)}</div>` : ""}
+        ${a.gmapsLink ? `<div class="hint"><a href="${a.gmapsLink}" target="_blank" style="color:#1d4ed8;">🔗 Google Maps Shared Link</a></div>` : ""}
       </div>`).join("");
   }
-
   window.deleteAddress = async (id) => {
     if (!confirm("क्या आप यह एड्रेस हटाना चाहते हैं?")) return;
     await deleteDoc(doc(db, "users", currentUser.uid, "addresses", id));
     await loadSavedAddresses();
   };
 
-  // Per-Order Voice Note Recording
+  // Voice Note Recording
   const btnOrderVoice = document.getElementById("btn-order-record-voice");
   btnOrderVoice.onclick = async () => {
     if (orderMediaRecorder && orderMediaRecorder.state === "recording") {
@@ -1314,11 +1835,8 @@
       orderMediaRecorder.start();
       btnOrderVoice.classList.add("recording");
       btnOrderVoice.textContent = "⏹ रिकॉर्डिंग बंद करने के लिए दबाएं...";
-    } catch (e) {
-      alert("माइक्रोफोन परमिशन Allow करें।");
-    }
+    } catch (e) { alert("माइक्रोफोन परमिशन Allow करें।"); }
   };
-
   document.getElementById("btn-order-delete-voice").onclick = () => {
     orderVoiceBase64 = "";
     document.getElementById("order-voice-audio").src = "";
@@ -1327,7 +1845,7 @@
     btnOrderVoice.textContent = "🎤 दबाकर बोलें / रिकॉर्ड करें";
   };
 
-  // Compress Payment Screenshot to Base64
+  // Compress Payment Screenshot
   function compressImageToBase64(file, maxWidth = 720, quality = 0.55) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -1349,65 +1867,47 @@
     });
   }
 
-  let lastOcrText = "";
   document.getElementById("payment-screenshot").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
     const status = document.getElementById("ocr-status");
     const sizeEl = document.getElementById("screenshot-size");
-    status.textContent = "स्क्रीनशॉट कंप्रेस और स्कैन हो रहा है... कृपया प्रतीक्षा करें।";
+    status.textContent = "स्क्रीनशॉट कंप्रेस और स्कैन हो रहा है...";
     try {
       compressedScreenshotBase64 = await compressImageToBase64(file, 720, 0.55);
-      const kb = Math.round((compressedScreenshotBase64.length * 3) / 4 / 1024);
-      sizeEl.textContent = `कंप्रेस्ड स्क्रीनशॉट तैयार (~${kb} KB Base64)`;
-    } catch (err) {
-      sizeEl.textContent = "कंप्रेस करने में समस्या आई।";
-    }
+      sizeEl.textContent = `कंप्रेस्ड स्क्रीनशॉट तैयार (~${Math.round((compressedScreenshotBase64.length * 3) / 4 / 1024)} KB Base64)`;
+    } catch (err) { sizeEl.textContent = "कंप्रेस करने में समस्या आई।"; }
     try {
       const { data: { text } } = await Tesseract.recognize(file, "eng");
-      lastOcrText = text || "";
       const utrMatch = text.match(/\b(\d{12})\b/);
       const txnMatch = text.match(/(?:Txn|Transaction|T\d{15,}|UPI)\s*[:#-]?\s*([A-Za-z0-9]{10,30})/i);
       const dateMatch = text.match(/\b(\d{1,2}\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*,?\s*\d{4}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})\b/i);
       const timeMatch = text.match(/\b(\d{1,2}:\d{2}\s*(?:AM|PM|am|pm)?)\b/);
-
       if (utrMatch) document.getElementById("pay-utr").value = utrMatch[1];
       if (txnMatch) document.getElementById("pay-txnid").value = txnMatch[1];
       if (dateMatch) document.getElementById("pay-date").value = dateMatch[1];
       if (timeMatch) document.getElementById("pay-time").value = timeMatch[1];
-
       status.innerHTML = `<span style="color:#15803d;">✔ स्कैन पूरा हुआ! कृपया UTR और अन्य डिटेल एक बार जांच लें।</span>`;
     } catch (err) {
       status.innerHTML = `<span style="color:#b45309;">OCR स्कैन पूरा नहीं हो सका, कृपया UTR नंबर खुद से टाइप करें।</span>`;
     }
   });
 
-  function calcDistanceKm(lat1, lon1, lat2, lon2) {
-    const R = 6371;
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
-    return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-  }
-
-  // PLACE ORDER (Never blocked by missing Device Location)
+  // PLACE ORDER
   document.getElementById("btn-place-order").onclick = async () => {
     const alertBox = document.getElementById("checkout-alert");
     alertBox.innerHTML = "";
     if (!currentUser) return alert("पहले लॉगिन करें।");
-
     const addr = savedAddresses.find(a => a.id === selectedAddressId);
     if (!addr) {
       alertBox.innerHTML = `<div class="alert alert-red">कृपया ऑर्डर करने से पहले एक सेव्ड एड्रेस चुनें।</div>`;
       return;
     }
-
     const { groups, grandTotal } = getGroupedCart();
     if (!groups.length) {
       alertBox.innerHTML = `<div class="alert alert-red">आपका कार्ट खाली है।</div>`;
       return;
     }
-
     const utr = document.getElementById("pay-utr").value.trim();
     if (selectedPaymentMethod === "Pay Now" && !/^\d{12}$/.test(utr)) {
       alertBox.innerHTML = `<div class="alert alert-red">कृपया सही 12 अंकों का UTR / Ref नंबर डालें।</div>`;
@@ -1417,9 +1917,7 @@
     const btn = document.getElementById("btn-place-order");
     btn.disabled = true;
     btn.textContent = "ऑर्डर वेरीफाई हो रहा है...";
-
     try {
-      // 1. Check Duplicate UTR
       let utrRef = null;
       if (selectedPaymentMethod === "Pay Now") {
         utrRef = doc(db, "used_utrs", utr);
@@ -1428,62 +1926,36 @@
           const profDoc = await getDoc(doc(db, "users", currentUser.uid));
           const prof = profDoc.exists() ? profDoc.data() : {};
           await addDoc(collection(db, "suspicious_attempts"), {
-            userId: currentUser.uid,
-            customerName: prof.fullName || currentUser.email,
-            customerPhone: prof.primaryPhone || "",
-            attemptedUtr: utr,
-            previousOrderId: utrSnap.data().orderId || "",
-            createdAt: serverTimestamp(),
-            type: "DUPLICATE_UTR"
+            userId: currentUser.uid, customerName: prof.fullName || currentUser.email,
+            customerPhone: prof.primaryPhone || "", attemptedUtr: utr,
+            previousOrderId: utrSnap.data().orderId || "", createdAt: serverTimestamp(), type: "DUPLICATE_UTR"
           });
-          alertBox.innerHTML = `
-            <div class="alert alert-red">
-              <strong>पेमेंट गलत है, इसलिए आपका ऑर्डर डिक्लाइन हो गया है।</strong><br/>
-              किसी भी मदद के लिए 'कॉन्टैक्ट फॉर हेल्प' पर क्लिक करें।
-              <div style="margin-top:8px;">
-                <button class="btn btn-sm btn-gray" onclick="window.goSupport()">कॉन्टैक्ट फॉर हेल्प</button>
-              </div>
-            </div>`;
-          btn.disabled = false;
-          btn.textContent = "ऑर्डर प्लेस करें (Place Order)";
+          alertBox.innerHTML = `<div class="alert alert-red"><strong>पेमेंट गलत है, इसलिए आपका ऑर्डर डिक्लाइन हो गया है।</strong><div style="margin-top:8px;"><button class="btn btn-sm btn-gray" onclick="window.goSupport()">कॉन्टैक्ट फॉर हेल्प</button></div></div>`;
+          btn.disabled = false; btn.textContent = "ऑर्डर प्लेस करें (Place Order)";
           return;
         }
       }
 
-      // 2. Capture Live Device Location Silently on EVERY Order (Never blocks order)
       const liveLoc = await captureDeviceLocationOnce() || lastKnownDeviceLoc || null;
-      let distanceKm = null;
-      let isRemoteOrder = false;
+      let distanceKm = null, isRemoteOrder = false;
       if (liveLoc && orderLat && orderLng) {
         distanceKm = Number(calcDistanceKm(orderLat, orderLng, liveLoc.lat, liveLoc.lng).toFixed(2));
         isRemoteOrder = distanceKm > (storeSettings.remoteOrderThresholdKm || 7);
       }
 
-      // 3. Minor Pin Mismatch Check (non-blocking)
       const pinCheck = await checkPinMismatch(orderLat, orderLng, addr.pincode);
-
-      // 4. Silent OCR Verification Flag
-      let ocrVerificationFlag = false;
-      let ocrVerificationNote = "";
+      let ocrVerificationFlag = false, ocrVerificationNote = "";
       if (selectedPaymentMethod === "Pay Now") {
         const payAmt = Number(document.getElementById("pay-amount").value || 0);
         const payDate = document.getElementById("pay-date").value.trim();
         const payTime = document.getElementById("pay-time").value.trim();
-        if (!compressedScreenshotBase64) {
-          ocrVerificationFlag = true;
-          ocrVerificationNote = "पेमेंट स्क्रीनशॉट अपलोड नहीं किया गया";
-        } else if (payAmt !== grandTotal) {
-          ocrVerificationFlag = true;
-          ocrVerificationNote = `Amount mismatch (Entered ₹${payAmt} vs Total ₹${grandTotal})`;
-        } else if (!payDate || !payTime) {
-          ocrVerificationFlag = true;
-          ocrVerificationNote = "स्क्रीनशॉट में Date या Time पढ़ा नहीं जा सका";
-        }
+        if (!compressedScreenshotBase64) { ocrVerificationFlag = true; ocrVerificationNote = "पेमेंट स्क्रीनशॉट अपलोड नहीं किया गया"; }
+        else if (payAmt !== grandTotal) { ocrVerificationFlag = true; ocrVerificationNote = `Amount mismatch (₹${payAmt} vs ₹${grandTotal})`; }
+        else if (!payDate || !payTime) { ocrVerificationFlag = true; ocrVerificationNote = "स्क्रीनशॉट में Date या Time पढ़ा नहीं जा सका"; }
       }
 
-      // 5. Flatten items for backwards compatibility + save shopGroups
+      const orderGmapsLink = document.getElementById("order-gmaps-link").value.trim() || addr.gmapsLink || null;
       const flatItems = groups.flatMap(g => g.items);
-
       const profDoc = await getDoc(doc(db, "users", currentUser.uid));
       const prof = profDoc.exists() ? profDoc.data() : {};
 
@@ -1496,81 +1968,52 @@
         total: grandTotal,
         paymentMethod: selectedPaymentMethod,
         address: {
-          ...addr,
-          lat: orderLat,
-          lng: orderLng,
+          ...addr, lat: orderLat, lng: orderLng,
+          gmapsLink: orderGmapsLink,
           mapPinMismatchStatus: pinCheck.status,
           mapDetectedPincode: pinCheck.detectedPin
         },
         orderMapPin: { lat: orderLat, lng: orderLng },
         orderVoiceNoteBase64: orderVoiceBase64 || null,
         liveDeviceLocation: liveLoc,
-        distanceKm,
-        isRemoteOrder,
-        ocrVerificationFlag,
-        ocrVerificationNote,
+        distanceKm, isRemoteOrder,
+        ocrVerificationFlag, ocrVerificationNote,
         payment: selectedPaymentMethod === "Pay Now" ? {
-          utr,
-          amount: document.getElementById("pay-amount").value || grandTotal,
+          utr, amount: document.getElementById("pay-amount").value || grandTotal,
           txnId: document.getElementById("pay-txnid").value.trim() || "",
           ocrPaymentDate: document.getElementById("pay-date").value.trim() || "",
           ocrPaymentTime: document.getElementById("pay-time").value.trim() || "",
           screenshotBase64: compressedScreenshotBase64 || null,
           screenshotDeleted: false
-        } : {
-          method: "COD",
-          screenshotDeleted: false
-        },
-        stageIndex: 0,
-        stageName: ORDER_STAGES[0],
-        status: "active",
-        serverCreatedAt: serverTimestamp()
+        } : { method: "COD", screenshotDeleted: false },
+        stageIndex: 0, stageName: ORDER_STAGES[0], status: "active", serverCreatedAt: serverTimestamp()
       });
 
       if (ocrVerificationFlag) {
         await addDoc(collection(db, "suspicious_attempts"), {
-          userId: currentUser.uid,
-          orderId: orderRef.id,
-          customerName: prof.fullName || currentUser.email,
-          customerPhone: prof.primaryPhone || "",
-          attemptedUtr: utr,
-          note: ocrVerificationNote,
-          createdAt: serverTimestamp(),
-          type: "OCR_MISMATCH"
+          userId: currentUser.uid, orderId: orderRef.id,
+          customerName: prof.fullName || currentUser.email, customerPhone: prof.primaryPhone || "",
+          attemptedUtr: utr, note: ocrVerificationNote, createdAt: serverTimestamp(), type: "OCR_MISMATCH"
         });
       }
+      if (utrRef) await setDoc(utrRef, { orderId: orderRef.id, userId: currentUser.uid, amount: grandTotal, usedAt: serverTimestamp() });
 
-      if (utrRef) {
-        await setDoc(utrRef, {
-          orderId: orderRef.id,
-          userId: currentUser.uid,
-          amount: grandTotal,
-          usedAt: serverTimestamp()
-        });
-      }
-
-      cart = {};
-      orderVoiceBase64 = "";
-      compressedScreenshotBase64 = "";
+      cart = {}; orderVoiceBase64 = ""; compressedScreenshotBase64 = "";
       document.getElementById("order-voice-preview").classList.add("hidden");
       document.getElementById("order-voice-size").textContent = "";
       document.getElementById("screenshot-size").textContent = "";
-      saveCart();
       document.getElementById("payment-screenshot").value = "";
       document.getElementById("pay-utr").value = "";
-      switchTab("account");
-      switchAccTab("orders");
+      saveCart();
+      switchTab("account"); switchAccTab("orders");
     } catch (e) {
       alertBox.innerHTML = `<div class="alert alert-red">ऑर्डर सेव करने में त्रुटि: ${e.message}</div>`;
     } finally {
-      btn.disabled = false;
-      btn.textContent = "ऑर्डर प्लेस करें (Place Order)";
+      btn.disabled = false; btn.textContent = "ऑर्डर प्लेस करें (Place Order)";
     }
   };
-
   window.goSupport = () => { switchTab("account"); switchAccTab("support"); };
 
-  // Load Orders with 6-Dot Live Tracker
   let ordersUnsub = null;
   function loadOrders() {
     if (!currentUser) return;
@@ -1580,10 +2023,7 @@
       const box = document.getElementById("orders-list");
       const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (b.serverCreatedAt?.seconds || 0) - (a.serverCreatedAt?.seconds || 0));
-      if (!orders.length) {
-        box.innerHTML = `<p class="hint">अभी तक कोई ऑर्डर नहीं है।</p>`;
-        return;
-      }
+      if (!orders.length) { box.innerHTML = `<p class="hint">अभी तक कोई ऑर्डर नहीं है।</p>`; return; }
       box.innerHTML = orders.map(o => {
         const stage = o.stageIndex || 0;
         const groupsHtml = (o.shopGroups && o.shopGroups.length)
@@ -1600,8 +2040,7 @@
             <div class="tracker">
               ${ORDER_STAGES.map((name, idx) => `
                 <div class="tracker-step ${idx < stage ? "done" : (idx === stage ? "active" : "")}">
-                  <div class="tracker-dot"></div>
-                  <span>${name}</span>
+                  <div class="tracker-dot"></div><span>${name}</span>
                 </div>`).join("")}
             </div>
           </div>`;
@@ -1609,7 +2048,6 @@
     });
   }
 
-  // Support Tickets
   document.getElementById("btn-raise-ticket").onclick = async () => {
     if (!currentUser) return alert("पहले लॉगिन करें।");
     const subject = document.getElementById("ticket-subject").value.trim();
@@ -1621,13 +2059,8 @@
     const profDoc = await getDoc(doc(db, "users", currentUser.uid));
     const prof = profDoc.exists() ? profDoc.data() : {};
     await addDoc(collection(db, "support_tickets"), {
-      userId: currentUser.uid,
-      customerName: prof.fullName || currentUser.email,
-      customerPhone: prof.primaryPhone || "",
-      subject,
-      message,
-      status: "open",
-      createdAt: serverTimestamp()
+      userId: currentUser.uid, customerName: prof.fullName || currentUser.email,
+      customerPhone: prof.primaryPhone || "", subject, message, status: "open", createdAt: serverTimestamp()
     });
     document.getElementById("ticket-subject").value = "";
     document.getElementById("ticket-message").value = "";

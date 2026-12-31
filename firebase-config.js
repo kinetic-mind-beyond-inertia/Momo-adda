@@ -23,3 +23,10 @@ export const DEFAULT_STORE_SETTINGS = {
   enablePayNow: true,
   enableCOD: true
 };
+
+// Local Area Map Center: Parsathua Chowk, Rohtas, Bihar
+export const LOCAL_CENTER = {
+  lat: 25.08878,
+  lng: 83.75683,
+  deliveryRadiusKm: 8
+};
