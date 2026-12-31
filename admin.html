@@ -178,6 +178,27 @@
       </div>
       <label>Shop Description (2–3 लाइन — क्या मिलता है / खासियत)</label>
       <textarea id="new-shop-desc" rows="2" placeholder="स्पेशल स्टीम, फ्राइड और कुरकुरे मोमोज़ • प्योर वेज व नॉन-वेज उपलब्ध"></textarea>
+      <div class="row-2">
+        <div>
+          <label>Shop Banner Image (वैकल्पिक — चौड़ी फ़ोटो, ऑटो-कंप्रेस)</label>
+          <input type="file" id="shop-banner-file" accept="image/*" />
+          <div id="shop-banner-preview-wrap" class="hidden" style="margin-top:6px; display:flex; align-items:center; gap:8px;">
+            <img id="shop-banner-preview" style="width:110px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" alt="Banner Preview" />
+            <span id="shop-banner-size" style="font-size:11px; color:var(--muted);"></span>
+            <button type="button" class="btn btn-sm btn-gray" id="btn-clear-shop-banner">हटाएं</button>
+          </div>
+        </div>
+        <div>
+          <label>Banner Theme (अगर फ़ोटो न लगाएं)</label>
+          <select id="new-shop-theme">
+            <option value="auto">Auto (नाम के हिसाब से)</option>
+            <option value="momo">Red-Orange (Momo / Fast Food)</option>
+            <option value="farm">Green-Gold (Poultry / Egg / Farm)</option>
+            <option value="grocery">Blue (Kirana / Grocery)</option>
+            <option value="sweet">Purple-Pink (Sweets / Drinks)</option>
+          </select>
+        </div>
+      </div>
       <div style="display:flex; gap:8px; margin-top:10px;">
         <button class="btn btn-green" id="btn-save-shop">+ Create Shop</button>
         <button class="btn btn-gray hidden" id="btn-cancel-shop-edit">Cancel Edit</button>
@@ -366,8 +387,9 @@
   };
   document.getElementById("btn-admin-logout").onclick = () => signOut(auth);
 
-  function initAdminData() {
-    loadOrders(); loadCustomers(); loadFraud(); loadShops();
+  async function initAdminData() {
+    loadOrders(); loadCustomers(); loadFraud();
+    await loadShops();
     loadProducts(); loadRoadsAndPins(); loadSettings(); loadTickets(); checkCleanupReminder();
   }
 
@@ -473,6 +495,7 @@
             <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:6px;">
               ${deliveryMapLink} ${gmapsSharedLink} ${deviceLocHtml}
             </div>
+            ${o.orderIp ? `<div style="margin-top:6px; font-size:11.5px; color:#4b5563; background:#f3f4f6; padding:5px 8px; border-radius:6px;">🌐 <strong>Order IP:</strong> ${o.orderIp}</div>` : ""}
             ${o.orderVoiceNoteBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">🎙️ ऑर्डर वॉइस नोट:</strong><br/><audio controls src="${o.orderVoiceNoteBase64}" style="width:100%; max-width:340px; height:34px; margin-top:4px;"></audio></div>` : ""}
             ${o.payment?.utr ? `<div style="font-size:12px; margin-top:4px;">UTR: <strong>${o.payment.utr}</strong> | Date: ${o.payment.ocrPaymentDate || "-"} | Time: ${o.payment.ocrPaymentTime || "-"}</div>` : ""}
             ${o.payment?.screenshotBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">💳 पेमेंट स्क्रीनशॉट:</strong><img src="${o.payment.screenshotBase64}" class="shot-thumb" alt="Screenshot" /></div>` : ""}
@@ -517,7 +540,7 @@
             <button class="btn btn-sm" onclick="window.deleteCustomerAccount('${d.id}')">Delete Account</button>
           </div>
           <div style="font-size:13px; margin-top:6px;">📞 ${u.primaryPhone || "-"} | 2: ${u.phone2 || "-"} | 3: ${u.phone3 || "-"} | DOB: ${u.dob || "-"}</div>
-          <div style="margin-top:6px; background:#fff; padding:8px; border-radius:8px; border:1px solid var(--border);">${addrHtml}${o.orderIp ? `<div style="margin-top:6px; font-size:11.5px; color:#4b5563; background:#f3f4f6; padding:5px 8px; border-radius:6px;">🌐 <strong>Order IP:</strong> ${o.orderIp}</div>` : ""}</div>
+          <div style="margin-top:6px; background:#fff; padding:8px; border-radius:8px; border:1px solid var(--border);">${addrHtml}</div>
         </div>`);
     }
     box.innerHTML = cards.join("");
@@ -542,8 +565,25 @@
   }
   window.dismissFraud = async (id) => { await deleteDoc(doc(db, "suspicious_attempts", id)); };
 
-  // SHOPS
+  // SHOPS (with Banner Upload + Theme)
   let adminShops = [];
+  let currentShopBannerBase64 = "";
+
+  document.getElementById("shop-banner-file").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    currentShopBannerBase64 = await compressProdImage(file, 640, 0.65);
+    const kb = Math.round((currentShopBannerBase64.length * 3) / 4 / 1024);
+    document.getElementById("shop-banner-preview").src = currentShopBannerBase64;
+    document.getElementById("shop-banner-size").textContent = `Ready (~${kb} KB)`;
+    document.getElementById("shop-banner-preview-wrap").classList.remove("hidden");
+  });
+  document.getElementById("btn-clear-shop-banner").onclick = () => {
+    currentShopBannerBase64 = "";
+    document.getElementById("shop-banner-file").value = "";
+    document.getElementById("shop-banner-preview-wrap").classList.add("hidden");
+  };
+
   async function loadShops() {
     const snap = await getDocs(collection(db, "shops"));
     adminShops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -560,10 +600,13 @@
       return `
         <div class="item-row">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
-            <div>
-              <strong>🏪 ${s.name}</strong> <span class="badge ${isOpen ? "badge-green" : "badge-red"}">${isOpen ? "OPEN" : "CLOSED"}</span>
-              ${s.description ? `<div style="font-size:12px; color:#374151; margin-top:4px; white-space:pre-line;">${s.description}</div>` : ""}
-              <div style="font-size:12px; color:var(--muted); margin-top:4px;">${s.location ? `📍 ${s.location}` : ""} ${s.timing ? ` • 🕒 ${s.timing}` : ""}</div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              ${s.bannerBase64 ? `<img src="${s.bannerBase64}" style="width:76px; height:44px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" />` : ""}
+              <div>
+                <strong>🏪 ${s.name}</strong> <span class="badge ${isOpen ? "badge-green" : "badge-red"}">${isOpen ? "OPEN" : "CLOSED"}</span>
+                ${s.description ? `<div style="font-size:12px; color:#374151; margin-top:4px; white-space:pre-line;">${s.description}</div>` : ""}
+                <div style="font-size:12px; color:var(--muted); margin-top:4px;">${s.location ? `📍 ${s.location}` : ""} ${s.timing ? ` • 🕒 ${s.timing}` : ""}</div>
+              </div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="btn btn-sm ${isOpen ? "btn-amber" : "btn-green"}" onclick="window.toggleShopOpen('${s.id}', ${isOpen})">${isOpen ? "Set Closed" : "Set Open"}</button>
@@ -584,8 +627,14 @@
     const timing = document.getElementById("new-shop-timing").value.trim();
     const description = document.getElementById("new-shop-desc").value.trim();
     const isOpen = document.getElementById("new-shop-status").value === "open";
+    const bannerTheme = document.getElementById("new-shop-theme").value || "auto";
     if (!name) return;
-    const payload = { name, location, timing, description, isOpen, updatedAt: serverTimestamp() };
+    const payload = {
+      name, location, timing, description, isOpen,
+      bannerTheme,
+      bannerBase64: currentShopBannerBase64 || null,
+      updatedAt: serverTimestamp()
+    };
     if (editId) await updateDoc(doc(db, "shops", editId), payload);
     else await addDoc(collection(db, "shops"), { ...payload, createdAt: serverTimestamp() });
     document.getElementById("shop-msg").innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">✔ "${name}" सेव हो गई!</span>`;
@@ -598,6 +647,10 @@
     document.getElementById("new-shop-timing").value = "";
     document.getElementById("new-shop-desc").value = "";
     document.getElementById("new-shop-status").value = "open";
+    document.getElementById("new-shop-theme").value = "auto";
+    currentShopBannerBase64 = "";
+    document.getElementById("shop-banner-file").value = "";
+    document.getElementById("shop-banner-preview-wrap").classList.add("hidden");
     document.getElementById("btn-save-shop").textContent = "+ Create Shop";
     document.getElementById("btn-cancel-shop-edit").classList.add("hidden");
   }
@@ -611,6 +664,15 @@
     document.getElementById("new-shop-timing").value = s.timing || "";
     document.getElementById("new-shop-desc").value = s.description || "";
     document.getElementById("new-shop-status").value = s.isOpen === false ? "closed" : "open";
+    document.getElementById("new-shop-theme").value = s.bannerTheme || "auto";
+    currentShopBannerBase64 = s.bannerBase64 || "";
+    if (currentShopBannerBase64) {
+      document.getElementById("shop-banner-preview").src = currentShopBannerBase64;
+      document.getElementById("shop-banner-size").textContent = "Saved Banner";
+      document.getElementById("shop-banner-preview-wrap").classList.remove("hidden");
+    } else {
+      document.getElementById("shop-banner-preview-wrap").classList.add("hidden");
+    }
     document.getElementById("btn-save-shop").textContent = "Update Shop";
     document.getElementById("btn-cancel-shop-edit").classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });

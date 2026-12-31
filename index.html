@@ -404,6 +404,27 @@
     .account-row-btn .arrow { color: var(--muted); font-size: 18px; font-weight: 700; }
 
   
+    /* v17 Split Email Input (Username + Domain Dropdown) */
+    .email-split {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+      width: 100%;
+    }
+    .email-split input {
+      flex: 1;
+      min-width: 0;
+    }
+    .email-split select {
+      width: auto;
+      min-width: 138px;
+      flex-shrink: 0;
+      background: #f9fafb;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 6px;
+    }
+
     /* v11 Password Eye Toggle */
     .pwd-wrap {
       position: relative;
@@ -487,7 +508,18 @@
       <div class="section-title">अपने अकाउंट में Login करें</div>
       <p class="hint">ईमेल वेरीफाई होने के बाद ही Login बटन काम करेगा।</p>
       <label>ईमेल आईडी (Email ID)</label>
-      <input type="email" id="login-email" placeholder="example@gmail.com" autocomplete="email" />
+      <div class="email-split">
+        <input type="text" id="login-email-user" placeholder="raju.420" autocomplete="off" inputmode="email" />
+        <select id="login-email-domain">
+          <option value="gmail.com">@gmail.com</option>
+          <option value="yahoo.com">@yahoo.com</option>
+          <option value="yahoo.in">@yahoo.in</option>
+          <option value="outlook.com">@outlook.com</option>
+          <option value="hotmail.com">@hotmail.com</option>
+          <option value="rediffmail.com">@rediffmail.com</option>
+          <option value="icloud.com">@icloud.com</option>
+        </select>
+      </div>
       <label>पासवर्ड (Password)</label>
       <div class="pwd-wrap">
         <input type="password" id="login-password" placeholder="अपना पासवर्ड डालें" autocomplete="current-password" />
@@ -519,7 +551,18 @@
       <div id="signup-phone-hint" class="hint">सिर्फ़ अंक (0–9), पहला अंक 6, 7, 8 या 9 होना चाहिए।</div>
 
       <label>ईमेल आईडी (Email ID — प्रॉपर डोमेन के साथ) *</label>
-      <input type="email" id="signup-email" placeholder="example@gmail.com" autocomplete="email" />
+      <div class="email-split">
+        <input type="text" id="signup-email-user" placeholder="raju.420" autocomplete="off" inputmode="email" />
+        <select id="signup-email-domain">
+          <option value="gmail.com">@gmail.com</option>
+          <option value="yahoo.com">@yahoo.com</option>
+          <option value="yahoo.in">@yahoo.in</option>
+          <option value="outlook.com">@outlook.com</option>
+          <option value="hotmail.com">@hotmail.com</option>
+          <option value="rediffmail.com">@rediffmail.com</option>
+          <option value="icloud.com">@icloud.com</option>
+        </select>
+      </div>
       <div id="signup-email-status" class="hint"></div>
 
       <label>क्रिएट पासवर्ड (Create Password) *</label>
@@ -679,21 +722,43 @@
     </div>
   </section>
 
-  <!-- TAB 3: MY ACCOUNT -->
+  <!-- TAB 3: MY ACCOUNT (v18: Row-wise Menu + No Default Open + Read-only Profile) -->
   <section id="tab-account" class="hidden">
-    <div class="account-menu">
-      <button class="acc-btn active" data-acc="profile">यूज़र प्रोफाइल</button>
-      <button class="acc-btn" data-acc="orders">माय ऑर्डर्स</button>
-      <button class="acc-btn" data-acc="addresses">माय सेव्ड एड्रेसेस</button>
-      <button class="acc-btn" data-acc="support">कॉन्टैक्ट फॉर सपोर्ट</button>
+    <div id="account-menu-view" class="account-menu-row">
+      <button type="button" class="account-row-btn" data-acc="orders">
+        <span>📦 माय ऑर्डर्स (My Orders)</span>
+        <span class="arrow">›</span>
+      </button>
+      <button type="button" class="account-row-btn" data-acc="addresses">
+        <span>📍 माय सेव्ड एड्रेसेस (Saved Addresses)</span>
+        <span class="arrow">›</span>
+      </button>
+      <button type="button" class="account-row-btn" data-acc="profile">
+        <span>✏️ एडिट प्रोफाइल (Edit Profile)</span>
+        <span class="arrow">›</span>
+      </button>
+      <button type="button" class="account-row-btn" data-acc="support">
+        <span>📞 कॉन्टैक्ट फॉर सपोर्ट (Support)</span>
+        <span class="arrow">›</span>
+      </button>
+      <button type="button" class="account-row-btn" id="btn-logout" style="background:#fef2f2; border-color:#fca5a5; color:#b91c1c;">
+        <span>🚪 लॉग आउट / साइन आउट (Logout)</span>
+        <span class="arrow" style="color:#b91c1c;">›</span>
+      </button>
     </div>
 
-    <div id="acc-profile" class="card">
-      <div class="section-title">यूज़र प्रोफाइल (User Profile)</div>
-      <label>पूरा नाम (अनिवार्य) *</label>
-      <input type="text" id="prof-name" placeholder="फर्स्ट नेम और लास्ट नेम" />
-      <label>प्राइमरी मोबाइल नंबर (अनिवार्य) *</label>
-      <input type="tel" id="prof-phone1" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" />
+    <div id="acc-back-bar" class="hidden" style="margin-bottom:10px;">
+      <button type="button" class="btn btn-outline btn-sm" id="btn-acc-back">← माय अकाउंट मेनू पर वापस जाएं</button>
+    </div>
+
+    <div id="acc-profile" class="card hidden">
+      <div class="section-title">एडिट प्रोफाइल (Edit Profile)</div>
+      <label>पूरा नाम (Read-Only)</label>
+      <input type="text" id="prof-name" readonly style="background:#f3f4f6; color:#4b5563; cursor:not-allowed;" />
+      <label>ईमेल आईडी (Read-Only)</label>
+      <input type="email" id="prof-email" readonly style="background:#f3f4f6; color:#4b5563; cursor:not-allowed;" />
+      <label>प्राइमरी मोबाइल नंबर (Read-Only)</label>
+      <input type="tel" id="prof-phone1" readonly style="background:#f3f4f6; color:#4b5563; cursor:not-allowed;" />
       <label>जन्मतिथि / DOB (वैकल्पिक)</label>
       <input type="date" id="prof-dob" />
       <label>दूसरा मोबाइल नंबर (वैकल्पिक)</label>
@@ -702,8 +767,9 @@
       <input type="tel" id="prof-phone3" maxlength="10" placeholder="वैकल्पिक तीसरा नंबर" />
       <button class="btn" id="btn-save-profile" style="margin-top:12px;">प्रोफाइल सेव करें</button>
       <div id="profile-msg"></div>
-      <div class="divider"></div>
-      <button class="btn btn-outline btn-sm" id="btn-logout">लॉगआउट करें</button>
+      <div class="alert alert-amber" style="margin-top:14px; font-size:12px;">
+        <strong>नोट:</strong> यदि आपको अपना <strong>नाम, ईमेल आईडी या प्राइमरी मोबाइल नंबर</strong> बदलवाना है, तो कृपया <strong>कॉन्टैक्ट फॉर सपोर्ट</strong> के माध्यम से एडमिन से संपर्क करें।
+      </div>
     </div>
 
     <div id="acc-orders" class="card hidden">
@@ -944,15 +1010,29 @@
     document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
     ["home", "cart", "account"].forEach(t => document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab));
     if (tab === "cart") { renderCart(); setTimeout(() => initOrderMap(), 180); }
-    if (tab === "account" && currentUser) { loadOrders(); loadSavedAddresses(); }
+    if (tab === "account") {
+      // v18: Show only row-wise menu by default, no sub-section open
+      document.getElementById("account-menu-view").classList.remove("hidden");
+      document.getElementById("acc-back-bar").classList.add("hidden");
+      ["profile", "orders", "addresses", "support"].forEach(s => document.getElementById(`acc-${s}`).classList.add("hidden"));
+      if (currentUser) { loadOrders(); loadSavedAddresses(); }
+    }
   }
 
-  document.querySelectorAll(".acc-btn").forEach(btn => btn.addEventListener("click", () => switchAccTab(btn.dataset.acc)));
+  document.querySelectorAll(".account-row-btn[data-acc]").forEach(btn => btn.addEventListener("click", () => switchAccTab(btn.dataset.acc)));
+  document.getElementById("btn-acc-back").addEventListener("click", () => {
+    document.getElementById("account-menu-view").classList.remove("hidden");
+    document.getElementById("acc-back-bar").classList.add("hidden");
+    ["profile", "orders", "addresses", "support"].forEach(s => document.getElementById(`acc-${s}`).classList.add("hidden"));
+  });
+
   function switchAccTab(sub) {
-    document.querySelectorAll(".acc-btn").forEach(b => b.classList.toggle("active", b.dataset.acc === sub));
+    document.getElementById("account-menu-view").classList.add("hidden");
+    document.getElementById("acc-back-bar").classList.remove("hidden");
     ["profile", "orders", "addresses", "support"].forEach(s => document.getElementById(`acc-${s}`).classList.toggle("hidden", s !== sub));
     if (sub === "addresses") setTimeout(() => initAddrMap(), 180);
     if (sub === "orders" && currentUser) loadOrders();
+    if (sub === "profile" && currentUser) loadProfile();
   }
 
   // Tag Dropdown ("Other" custom box)
@@ -1005,8 +1085,39 @@
   let resendCountdownInterval = null;
   let verifiedForEmail = "";
 
+  const ALLOWED_EMAIL_DOMAINS = [
+    "gmail.com", "yahoo.com", "yahoo.in",
+    "outlook.com", "hotmail.com", "rediffmail.com", "icloud.com"
+  ];
+
+  function sanitizeEmailUsername(raw) {
+    return (raw || "")
+      .replace(/[^a-zA-Z0-9._-]/g, "")
+      .replace(/^\.+/, "")
+      .replace(/\.{2,}/g, ".");
+  }
+
+  function isValidEmailUsername(u) {
+    return !!u && /^[a-zA-Z0-9][a-zA-Z0-9._-]*[a-zA-Z0-9]$|^[a-zA-Z0-9]$/.test(u) && !u.includes("..");
+  }
+
   function isValidEmailDomain(email) {
-    return /^[^\s@]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+    if (!email || !email.includes("@")) return false;
+    const parts = email.toLowerCase().trim().split("@");
+    if (parts.length !== 2) return false;
+    return isValidEmailUsername(parts[0]) && ALLOWED_EMAIL_DOMAINS.includes(parts[1]);
+  }
+
+  function getSignupEmail() {
+    const u = document.getElementById("signup-email-user").value.trim().toLowerCase();
+    const d = document.getElementById("signup-email-domain").value;
+    return u ? `${u}@${d}` : "";
+  }
+
+  function getLoginEmail() {
+    const u = document.getElementById("login-email-user").value.trim().toLowerCase();
+    const d = document.getElementById("login-email-domain").value;
+    return u ? `${u}@${d}` : "";
   }
 
   function getLastResendMs(email) {
@@ -1068,7 +1179,8 @@
   // Strict live input filters for Sign Up Name & Phone
   const signupNameInput = document.getElementById("signup-name");
   const signupPhoneInput = document.getElementById("signup-phone");
-  const signupEmailInput = document.getElementById("signup-email");
+  const signupEmailUser = document.getElementById("signup-email-user");
+  const signupEmailDomain = document.getElementById("signup-email-domain");
   const signupEmailStatus = document.getElementById("signup-email-status");
   const btnSignup = document.getElementById("btn-signup");
 
@@ -1089,14 +1201,24 @@
     signupPhoneInput.value = digits;
   });
 
-  // Real-time email duplicate check (prevents unnecessary button clicks / Firebase hits)
-  signupEmailInput.addEventListener("input", () => {
+  // Strict live username filter + real-time email duplicate check
+  function handleSignupEmailChange() {
+    const cleaned = sanitizeEmailUsername(signupEmailUser.value);
+    if (signupEmailUser.value !== cleaned) signupEmailUser.value = cleaned;
+
     clearTimeout(signupEmailTimer);
     signupEmailBlocked = false;
     btnSignup.disabled = false;
-    const email = signupEmailInput.value.trim();
+    const email = getSignupEmail();
     signupEmailStatus.innerHTML = "";
-    if (!email || !isValidEmailDomain(email)) return;
+    if (!cleaned) return;
+
+    if (!isValidEmailUsername(cleaned)) {
+      signupEmailBlocked = true;
+      btnSignup.disabled = true;
+      signupEmailStatus.innerHTML = `<span style="color:#dc2626; font-weight:600;">✖ यूज़रनेम के अंत में डॉट (.) नहीं हो सकता।</span>`;
+      return;
+    }
 
     signupEmailTimer = setTimeout(async () => {
       try {
@@ -1112,15 +1234,18 @@
             btnSignup.disabled = true;
             signupEmailStatus.innerHTML = `<div class="alert alert-red" style="margin:6px 0 0;">यह ईमेल आईडी पहले से रजिस्टर्ड है! कृपया <strong>Login</strong> टैब में जाकर लॉगिन करें।</div>`;
           } else {
-            signupEmailStatus.innerHTML = `<span style="color:#15803d; font-weight:600;">✔ यह ईमेल आईडी उपलब्ध है।</span>`;
+            signupEmailStatus.innerHTML = `<span style="color:#15803d; font-weight:600;">✔ ${email} उपलब्ध है।</span>`;
           }
         }
       } catch (e) {}
     }, 550);
-  });
+  }
+  signupEmailUser.addEventListener("input", handleSignupEmailChange);
+  signupEmailDomain.addEventListener("change", handleSignupEmailChange);
 
   // Login Verification Gate & Lock
-  const loginEmailInput = document.getElementById("login-email");
+  const loginEmailUser = document.getElementById("login-email-user");
+  const loginEmailDomain = document.getElementById("login-email-domain");
   const loginPassInput = document.getElementById("login-password");
   const loginVerifyStatus = document.getElementById("login-verify-status");
   const btnCheckVerified = document.getElementById("btn-check-verified");
@@ -1134,13 +1259,18 @@
     btnResendVerify.classList.add("hidden");
     document.getElementById("resend-timer-hint").textContent = "";
   }
-  loginEmailInput.addEventListener("input", resetLoginLock);
+  loginEmailUser.addEventListener("input", () => {
+    const cleaned = sanitizeEmailUsername(loginEmailUser.value);
+    if (loginEmailUser.value !== cleaned) loginEmailUser.value = cleaned;
+    resetLoginLock();
+  });
+  loginEmailDomain.addEventListener("change", resetLoginLock);
   loginPassInput.addEventListener("input", () => {
-    if (loginEmailInput.value.trim() !== verifiedForEmail) btnLogin.disabled = true;
+    if (getLoginEmail() !== verifiedForEmail) btnLogin.disabled = true;
   });
 
   btnCheckVerified.onclick = async () => {
-    const email = loginEmailInput.value.trim();
+    const email = getLoginEmail();
     const pass = loginPassInput.value;
     const msg = document.getElementById("login-msg");
     msg.innerHTML = "";
@@ -1187,7 +1317,7 @@
   };
 
   btnResendVerify.onclick = async () => {
-    const email = loginEmailInput.value.trim();
+    const email = getLoginEmail();
     const pass = loginPassInput.value;
     if (!email || !pass) return;
     const last = getLastResendMs(email);
@@ -1221,7 +1351,7 @@
 
   // Strict Login Handler (only runs when emailVerified check unlocked it)
   btnLogin.onclick = async () => {
-    const email = loginEmailInput.value.trim();
+    const email = getLoginEmail();
     const pass = loginPassInput.value;
     const msg = document.getElementById("login-msg");
     msg.innerHTML = "";
@@ -1257,7 +1387,7 @@
     }
     const fullName = signupNameInput.value.trim();
     const phone = signupPhoneInput.value.trim();
-    const email = signupEmailInput.value.trim();
+    const email = getSignupEmail();
     const pass = document.getElementById("signup-password").value;
 
     if (!fullName || !/^[A-Za-z ]{1,15}$/.test(fullName)) {
@@ -1384,24 +1514,42 @@
       box.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">अभी कोई शॉप उपलब्ध नहीं है। एडमिन पैनल के Create Shop टैब से शॉप जोड़ें।</div>`;
       return;
     }
+    const THEME_GRADIENTS = {
+      momo: { bg: "linear-gradient(135deg,#b91c1c,#f97316)", icon: "🥟" },
+      farm: { bg: "linear-gradient(135deg,#065f46,#10b981)", icon: "🐓" },
+      grocery: { bg: "linear-gradient(135deg,#1d4ed8,#0ea5e9)", icon: "🛒" },
+      sweet: { bg: "linear-gradient(135deg,#6d28d9,#ec4899)", icon: "🍬" }
+    };
     box.innerHTML = allShops.map(s => {
       const isOpen = s.isOpen !== false;
+      const autoKey = /farm|egg|chicken|desi/i.test(s.name) ? "farm" : "momo";
+      const tKey = (s.bannerTheme && THEME_GRADIENTS[s.bannerTheme]) ? s.bannerTheme : autoKey;
+      const theme = THEME_GRADIENTS[tKey];
       return `
-        <div class="shop-card-v7 ${isOpen ? "" : "shop-card-closed"}" onclick="window.openShop('${s.id}')" style="${isOpen ? "" : "opacity:0.75; filter:grayscale(0.25);"}">
+        <div class="shop-card-v7 ${isOpen ? "" : "shop-card-closed"}" onclick="window.openShop('${s.id}')" style="${isOpen ? "" : "opacity:0.78; filter:grayscale(0.25);"}">
           ${s.bannerBase64
-            ? `<div style="position:relative;"><img src="${s.bannerBase64}" class="shop-banner-img" alt="${s.name}" /><span class="shop-status-badge ${isOpen ? "status-open" : "status-closed"}" style="position:absolute; top:10px; right:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">${isOpen ? "● OPEN" : "CLOSED"}</span></div>`
-            : `<div class="shop-banner-fallback" style="background:${/farm|egg|chicken|desi/i.test(s.name) ? "linear-gradient(135deg,#065f46,#10b981)" : "linear-gradient(135deg,#b91c1c,#f97316)"}; position:relative;">
-                <div style="font-size:20px; text-shadow:0 1px 3px rgba(0,0,0,0.25);">${s.name}</div>
-                <div style="font-size:44px; opacity:0.95;">${/farm|egg|chicken|desi/i.test(s.name) ? "🐓" : "🥟"}</div>
+            ? `<div style="position:relative;">
+                <img src="${s.bannerBase64}" class="shop-banner-img" alt="${s.name}" />
+                <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.62), rgba(0,0,0,0.1)); display:flex; align-items:flex-end; padding:10px 14px;">
+                  <div style="color:#fff; font-weight:900; font-size:19px; text-shadow:0 2px 6px rgba(0,0,0,0.45);">${s.name}</div>
+                </div>
+                <span class="shop-status-badge ${isOpen ? "status-open" : "status-closed"}" style="position:absolute; top:10px; right:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">${isOpen ? "● OPEN" : "CLOSED"}</span>
+               </div>`
+            : `<div class="shop-banner-fallback" style="background:${theme.bg}; position:relative;">
+                <div>
+                  <div style="font-size:21px; font-weight:900; text-shadow:0 2px 6px rgba(0,0,0,0.28);">${s.name}</div>
+                  ${s.timing ? `<div style="font-size:11.5px; opacity:0.92; margin-top:4px;">🕒 ${s.timing}</div>` : ""}
+                </div>
+                <div style="font-size:48px; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.25));">${theme.icon}</div>
                 <span class="shop-status-badge ${isOpen ? "status-open" : "status-closed"}" style="position:absolute; top:10px; right:10px;">${isOpen ? "● OPEN" : "CLOSED"}</span>
                </div>`
           }
           <div class="shop-banner-body">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="font-weight:800; font-size:16px; color:var(--text);">${s.name}</div>
-              <span style="font-size:12px; font-weight:700; color:var(--primary);">मेनू देखें →</span>
+              <span style="font-size:11.5px; font-weight:700; color:#fff; background:var(--primary); padding:4px 10px; border-radius:20px;">मेनू देखें →</span>
             </div>
-            ${s.description ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">${s.description}</div>` : ""}
+            ${s.description ? `<div style="font-size:12px; color:var(--muted); margin-top:5px;">${s.description}</div>` : ""}
             <div style="font-size:11.5px; color:#4b5563; margin-top:6px; display:flex; gap:10px; flex-wrap:wrap;">
               ${s.location ? `<span>📍 ${s.location}</span>` : ""}
               ${s.timing ? `<span>🕒 ${s.timing}</span>` : ""}
@@ -1514,9 +1662,13 @@
   function getGroupedCart() {
     const groups = {};
     let grandTotal = 0;
+    let cleaned = false;
     Object.entries(cart).forEach(([id, qty]) => {
       const p = allProducts.find(x => x.id === id);
-      if (!p) return;
+      if (!p) {
+        if (allProducts.length > 0) { delete cart[id]; cleaned = true; }
+        return;
+      }
       const sId = p.shopId || "unknown";
       const shopObj = allShops.find(s => s.id === sId);
       const sName = shopObj ? shopObj.name : (p.shopName || "Other Shop");
@@ -1526,6 +1678,7 @@
       groups[sId].subtotal += lineTotal;
       grandTotal += lineTotal;
     });
+    if (cleaned) localStorage.setItem("momo_adda_cart", JSON.stringify(cart));
     return { groups: Object.values(groups), grandTotal };
   }
 
@@ -1615,11 +1768,14 @@
   // Profile
   async function loadProfile() {
     if (!currentUser) return;
+    const emailEl = document.getElementById("prof-email");
+    if (emailEl) emailEl.value = currentUser.email || "";
     const pDoc = await getDoc(doc(db, "users", currentUser.uid));
     if (pDoc.exists()) {
       const d = pDoc.data();
       document.getElementById("prof-name").value = d.fullName || "";
       document.getElementById("prof-phone1").value = d.primaryPhone || "";
+      if (emailEl && d.email) emailEl.value = d.email;
       document.getElementById("prof-dob").value = d.dob || "";
       document.getElementById("prof-phone2").value = d.phone2 || "";
       document.getElementById("prof-phone3").value = d.phone3 || "";
@@ -1627,14 +1783,7 @@
   }
   document.getElementById("btn-save-profile").onclick = async () => {
     if (!currentUser) return alert("पहले लॉगिन करें।");
-    const fullName = document.getElementById("prof-name").value.trim();
-    const primaryPhone = document.getElementById("prof-phone1").value.trim();
-    if (!fullName || !/^\d{10}$/.test(primaryPhone)) {
-      document.getElementById("profile-msg").innerHTML = `<div class="alert alert-red">कृपया पूरा नाम और 10 अंकों का प्राइमरी मोबाइल नंबर भरें।</div>`;
-      return;
-    }
     await setDoc(doc(db, "users", currentUser.uid), {
-      fullName, primaryPhone, email: currentUser.email,
       dob: document.getElementById("prof-dob").value || "",
       phone2: document.getElementById("prof-phone2").value.trim() || "",
       phone3: document.getElementById("prof-phone3").value.trim() || "",
@@ -2119,6 +2268,7 @@
       }
 
       const liveLoc = await captureDeviceLocationOnce() || lastKnownDeviceLoc || null;
+      const orderIp = await getOrderPublicIp();
       let distanceKm = null, isRemoteOrder = false;
       if (liveLoc && orderLat && orderLng) {
         distanceKm = Number(calcDistanceKm(orderLat, orderLng, liveLoc.lat, liveLoc.lng).toFixed(2));
@@ -2158,6 +2308,7 @@
         orderMapPin: { lat: orderLat, lng: orderLng },
         orderVoiceNoteBase64: orderVoiceBase64 || null,
         liveDeviceLocation: liveLoc,
+        orderIp: orderIp || null,
         distanceKm, isRemoteOrder,
         ocrVerificationFlag, ocrVerificationNote,
         payment: selectedPaymentMethod === "Pay Now" ? {
