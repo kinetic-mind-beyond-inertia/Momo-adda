@@ -38,6 +38,37 @@
     .switch-toggle { width: auto; transform: scale(1.3); cursor: pointer; }
     .shot-thumb { max-width: 220px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; display: block; }
     .prod-thumb-sm { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+  
+    /* v11 Password Eye Toggle */
+    .pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .pwd-wrap input {
+      width: 100%;
+      padding-right: 42px !important;
+      margin-bottom: 0 !important;
+    }
+    .pwd-toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 4px;
+      line-height: 1;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pwd-toggle-btn:focus { outline: none; }
+
   </style>
 </head>
 <body>
@@ -59,7 +90,10 @@
     <label>Admin Email</label>
     <input type="email" id="admin-email" placeholder="nadeem786akhter@gmail.com" />
     <label>Password</label>
-    <input type="password" id="admin-pass" placeholder="Password" />
+    <div class="pwd-wrap">
+        <input type="password" id="admin-pass" placeholder="Password" />
+        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('admin-pass', this)" aria-label="Show password">👁️</button>
+      </div>
     <button class="btn" id="btn-admin-login" style="width:100%; margin-top:12px;">Login to Admin Panel</button>
     <div id="admin-login-msg" style="margin-top:8px;"></div>
   </div>
@@ -738,6 +772,22 @@
     });
   }
   window.closeTicket = async (id) => { await deleteDoc(doc(db, "support_tickets", id)); };
+</script>
+<script>
+  // v11 Password Show/Hide Toggle helper
+  function togglePasswordVisibility(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    if (inp.type === "password") {
+      inp.type = "text";
+      btn.textContent = "🙈";
+      btn.setAttribute("aria-label", "Hide password");
+    } else {
+      inp.type = "password";
+      btn.textContent = "👁️";
+      btn.setAttribute("aria-label", "Show password");
+    }
+  }
 </script>
 </body>
 </html>

@@ -19,14 +19,14 @@ export const ADMIN_EMAILS = [
 export const DEFAULT_STORE_SETTINGS = {
   upiId: "chacha.g@ybl",
   upiPayeeName: "na",
-  remoteOrderThresholdKm: 7,
+  remoteOrderThresholdKm: 2,
   enablePayNow: true,
   enableCOD: true
 };
 
-// Local Area Map Center: Parsathua Chowk, Rohtas, Bihar
+// Local Area Map Center: Madhuban Sweets, Parsathua, Rohtas, Bihar
 export const LOCAL_CENTER = {
-  lat: 25.08878,
-  lng: 83.75683,
-  deliveryRadiusKm: 8
+  lat: 25.2104936,
+  lng: 83.8092923,
+  deliveryRadiusKm: 2
 };

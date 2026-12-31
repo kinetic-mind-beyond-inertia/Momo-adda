@@ -285,9 +285,165 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     }
 
+  
+    /* v7 Splash Screen to prevent Login page flash on refresh */
+    #app-splash {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #d62828 0%, #9b1c1c 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    #app-splash .splash-emoji { font-size: 54px; margin-bottom: 8px; }
+    #app-splash h2 { font-size: 30px; font-weight: 900; letter-spacing: 1.5px; margin-bottom: 6px; }
+    #app-splash p { font-size: 13px; opacity: 0.9; }
+    .splash-spinner {
+      width: 28px; height: 28px;
+      border: 3px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: momoSpin 0.8s linear infinite;
+      margin-top: 16px;
+    }
+    @keyframes momoSpin { to { transform: rotate(360deg); } }
+
+    /* v7 Colorful Shop Banner Cards */
+    .shop-card-v7 {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .shop-card-v7:active { transform: scale(0.99); }
+    .shop-banner-img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+    }
+    .shop-banner-fallback {
+      width: 100%;
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      color: #fff;
+      font-weight: 900;
+    }
+    .shop-banner-body {
+      padding: 12px 14px;
+    }
+
+    /* v7 2x2 Product Grid (Matrix) */
+    .product-grid-v7 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .product-card-v7 {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-card-v7 .prod-img-wrap {
+      width: 100%;
+      height: 125px;
+      background: #f3f4f6;
+      overflow: hidden;
+    }
+    .product-card-v7 .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .product-card-v7 .prod-body {
+      padding: 8px 9px 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    /* v7 My Account Row-wise Menu */
+    .account-menu-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .account-row-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .account-row-btn:active { background: #fff5f5; border-color: var(--primary); }
+    .account-row-btn .arrow { color: var(--muted); font-size: 18px; font-weight: 700; }
+
+  
+    /* v11 Password Eye Toggle */
+    .pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .pwd-wrap input {
+      width: 100%;
+      padding-right: 42px !important;
+      margin-bottom: 0 !important;
+    }
+    .pwd-toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 4px;
+      line-height: 1;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pwd-toggle-btn:focus { outline: none; }
+
   </style>
 </head>
 <body>
+  <div id="app-splash">
+    <div class="splash-emoji">🥟</div>
+    <h2>MOMO ADDA</h2>
+    <p>परसथुआ, रोहतास, बिहार</p>
+    <div class="splash-spinner"></div>
+  </div>
+
 
 <header>
   <div>
@@ -314,7 +470,7 @@
 
 <div class="container">
   <!-- AUTH GATE (v5: Big Banner + Separate Login & Sign Up Tabs/Windows) -->
-  <div id="auth-box">
+  <div id="auth-box" class="hidden">
     <div class="welcome-banner">
       <div style="font-size:40px; margin-bottom:4px;">🥟</div>
       <h2>MOMO ADDA</h2>
@@ -333,7 +489,10 @@
       <label>ईमेल आईडी (Email ID)</label>
       <input type="email" id="login-email" placeholder="example@gmail.com" autocomplete="email" />
       <label>पासवर्ड (Password)</label>
-      <input type="password" id="login-password" placeholder="अपना पासवर्ड डालें" autocomplete="current-password" />
+      <div class="pwd-wrap">
+        <input type="password" id="login-password" placeholder="अपना पासवर्ड डालें" autocomplete="current-password" />
+        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('login-password', this)" aria-label="Show password">👁️</button>
+      </div>
 
       <div id="login-verify-status" style="margin-top:10px;"></div>
 
@@ -364,7 +523,10 @@
       <div id="signup-email-status" class="hint"></div>
 
       <label>क्रिएट पासवर्ड (Create Password) *</label>
-      <input type="password" id="signup-password" placeholder="कम से कम 6 अक्षरों का पासवर्ड" autocomplete="new-password" />
+      <div class="pwd-wrap">
+        <input type="password" id="signup-password" placeholder="कम से कम 6 अक्षरों का पासवर्ड" autocomplete="new-password" />
+        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('signup-password', this)" aria-label="Show password">👁️</button>
+      </div>
 
       <button class="btn btn-green" id="btn-signup" style="margin-top:14px;">Sign Up करें</button>
       <div id="signup-msg"></div>
@@ -680,15 +842,18 @@
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  // Local area constants (Parsathua Chowk, Rohtas, Bihar)
-  const CENTER_LAT = LOCAL_CENTER.lat || 25.08878;
-  const CENTER_LNG = LOCAL_CENTER.lng || 83.75683;
-  const DELIVERY_RADIUS_KM = LOCAL_CENTER.deliveryRadiusKm || 8;
+  // Local area constants (Madhuban Sweets, Parsathua, Rohtas, Bihar — strict 2 km lock)
+  const CENTER_LAT = LOCAL_CENTER.lat || 25.2104936;
+  const CENTER_LNG = LOCAL_CENTER.lng || 83.8092923;
+  const DELIVERY_RADIUS_KM = LOCAL_CENTER.deliveryRadiusKm || 2;
+  // Exact ~2 km bounding box around center so map & pin cannot slide outside the circle
+  const LAT_DELTA_2KM = 0.018;
+  const LNG_DELTA_2KM = 0.020;
   const LOCAL_BOUNDS = [
-    [CENTER_LAT - 0.14, CENTER_LNG - 0.16],
-    [CENTER_LAT + 0.14, CENTER_LNG + 0.16]
+    [CENTER_LAT - LAT_DELTA_2KM, CENTER_LNG - LNG_DELTA_2KM],
+    [CENTER_LAT + LAT_DELTA_2KM, CENTER_LNG + LNG_DELTA_2KM]
   ];
-  const VIEWBOX = `${CENTER_LNG - 0.18},${CENTER_LAT + 0.16},${CENTER_LNG + 0.18},${CENTER_LAT - 0.16}`;
+  const VIEWBOX = `${CENTER_LNG - LNG_DELTA_2KM},${CENTER_LAT + LAT_DELTA_2KM},${CENTER_LNG + LNG_DELTA_2KM},${CENTER_LAT - LAT_DELTA_2KM}`;
 
   // Free modern tile layers
   const TILE_VOYAGER = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
@@ -803,6 +968,7 @@
     const authBox = document.getElementById("auth-box");
     const userPill = document.getElementById("user-pill");
     const bottomNav = document.getElementById("bottom-nav");
+    const _sp = document.getElementById('app-splash'); if (_sp) _sp.style.display = 'none';
     if (user) {
       if (justSignedUp || checkingVerify) return;
       if (!user.emailVerified) {
@@ -818,6 +984,7 @@
       loadOrders();
       setTimeout(() => checkAndPokeLocation(), 800);
     } else {
+      const _sp2 = document.getElementById('app-splash'); if (_sp2) _sp2.style.display = 'none';
       authBox.classList.remove("hidden");
       bottomNav.classList.add("hidden");
       ["home", "cart", "account"].forEach(t => document.getElementById(`tab-${t}`).classList.add("hidden"));
@@ -1552,10 +1719,10 @@
     addrMap = L.map("addr-map", {
       center: [selectedLat, selectedLng],
       zoom: 14,
-      minZoom: 12,
+      minZoom: 14,
       maxZoom: 19,
       maxBounds: LOCAL_BOUNDS,
-      maxBoundsViscosity: 0.9
+      maxBoundsViscosity: 1.0
     });
     addrTileLayer = L.tileLayer(TILE_VOYAGER, { attribution: "© CartoDB / OSM" }).addTo(addrMap);
     L.circle([CENTER_LAT, CENTER_LNG], {
@@ -1566,7 +1733,7 @@
       weight: 1.5,
       dashArray: "6 6"
     }).addTo(addrMap);
-    L.marker([CENTER_LAT, CENTER_LNG]).addTo(addrMap).bindPopup("<strong>परसथुआ चौराहा (Momo Adda Hub)</strong>");
+    L.marker([CENTER_LAT, CENTER_LNG]).addTo(addrMap).bindPopup("<strong>Madhuban Sweets, परसथुआ (Momo Adda Hub)</strong>");
 
     const pinEl = document.getElementById("addr-center-pin");
     addrMap.on("movestart", () => pinEl.classList.add("moving"));
@@ -1619,10 +1786,10 @@
     orderMap = L.map("order-map", {
       center: [orderLat, orderLng],
       zoom: 14,
-      minZoom: 12,
+      minZoom: 14,
       maxZoom: 19,
       maxBounds: LOCAL_BOUNDS,
-      maxBoundsViscosity: 0.9
+      maxBoundsViscosity: 1.0
     });
     orderTileLayer = L.tileLayer(TILE_VOYAGER, { attribution: "© CartoDB / OSM" }).addTo(orderMap);
     L.circle([CENTER_LAT, CENTER_LNG], {
@@ -1633,7 +1800,7 @@
       weight: 1.5,
       dashArray: "6 6"
     }).addTo(orderMap);
-    L.marker([CENTER_LAT, CENTER_LNG]).addTo(orderMap).bindPopup("<strong>परसथुआ चौराहा (Momo Adda Hub)</strong>");
+    L.marker([CENTER_LAT, CENTER_LNG]).addTo(orderMap).bindPopup("<strong>Madhuban Sweets, परसथुआ (Momo Adda Hub)</strong>");
 
     const pinEl = document.getElementById("order-center-pin");
     orderMap.on("movestart", () => pinEl.classList.add("moving"));
@@ -2068,6 +2235,32 @@
   };
 
   loadAppConfig();
+</script>
+
+<script>
+  // Safety fallback: never leave splash stuck longer than 4s
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      const sp = document.getElementById("app-splash");
+      if (sp) sp.style.display = "none";
+    }, 4000);
+  });
+</script>
+<script>
+  // v11 Password Show/Hide Toggle helper
+  function togglePasswordVisibility(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    if (inp.type === "password") {
+      inp.type = "text";
+      btn.textContent = "🙈";
+      btn.setAttribute("aria-label", "Hide password");
+    } else {
+      inp.type = "password";
+      btn.textContent = "👁️";
+      btn.setAttribute("aria-label", "Show password");
+    }
+  }
 </script>
 </body>
 </html>
