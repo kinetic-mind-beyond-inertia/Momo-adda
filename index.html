@@ -1557,15 +1557,7 @@
 
     btnSignup.disabled = true;
     btnSignup.textContent = "अकाउंट बन रहा है...";
-    try {
-      // v20: Check duplicate primaryPhone before creating Auth account
-      const phoneDupSnap = await getDocs(query(collection(db, "users"), where("primaryPhone", "==", phone)));
-      if (!phoneDupSnap.empty) {
-        btnSignup.disabled = false;
-        btnSignup.textContent = "Sign Up करें";
-        msg.innerHTML = `<div class="alert alert-red">यह मोबाइल नंबर (${phone}) पहले से किसी अन्य अकाउंट में रजिस्टर्ड है! कृपया <strong>Login</strong> टैब से लॉगिन करें।</div>`;
-        return;
-      }
+    
       justSignedUp = true;
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await setDoc(doc(db, "users", cred.user.uid), {
