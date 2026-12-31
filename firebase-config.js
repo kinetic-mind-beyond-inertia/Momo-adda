@@ -1,9 +1,5 @@
-// Momo Adda v18 - Firebase Configuration (ES Module)
-// बस नीचे अपनी असली Firebase keys पेस्ट कर दें — बाकी सब तैयार है।
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+// Firebase Configuration for Momo Adda
+// Replace the placeholder values below with your actual Firebase Project Config
 export const firebaseConfig = {
   apiKey: "AIzaSyDu1Hr6rAdEZpjvUYIY34LjOVYXLU6cBE8",
   authDomain: "momo-adda-a2890.firebaseapp.com",
@@ -14,16 +10,23 @@ export const firebaseConfig = {
   measurementId: "G-6MYEV7D298"
 };
 
-export const APP_CONFIG = {
-  appName: "MOMO ADDA",
-  defaultUpi: "chacha.g@ybl",
-  shopCenterLat: 25.2104936,
-  shopCenterLng: 83.8092923,
-  maxDeliveryRadiusKm: 3.0,
-  deliveryCharge: 20,
-  freeDeliveryAbove: 299
+// Admin Email List (only these emails can log in to admin.html)
+export const ADMIN_EMAILS = [
+  "nadeem786akhter@gmail.com"
+];
+
+// Default Store Settings (overridden by Firestore settings/store if present)
+export const DEFAULT_STORE_SETTINGS = {
+  upiId: "chacha.g@ybl",
+  upiPayeeName: "na",
+  remoteOrderThresholdKm: 2,
+  enablePayNow: true,
+  enableCOD: true
 };
 
-export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+// Local Area Map Center: Madhuban Sweets, Parsathua, Rohtas, Bihar
+export const LOCAL_CENTER = {
+  lat: 25.2104936,
+  lng: 83.8092923,
+  deliveryRadiusKm: 2
+};

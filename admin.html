@@ -3,39 +3,791 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Momo Adda v18 — Admin Panel (Firebase)</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Momo Adda - Admin Panel</title>
+  <style>
+    :root { --primary: #b91c1c; --bg: #f3f4f6; --card: #fff; --border: #e5e7eb; --text: #111827; --muted: #6b7280; --green: #15803d; --amber: #b45309; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+    header { background: #111827; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .tab-btn { white-space: nowrap; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; }
+    .btn-green { background: var(--green); }
+    .btn-gray { background: #4b5563; }
+    .btn-amber { background: var(--amber); }
+    label { display: block; font-size: 12px; font-weight: 600; margin: 8px 0 4px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .hidden { display: none !important; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .alert-box { background: #fee2e2; border: 1px solid #f87171; color: #991b1b; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; }
+    .reminder-box { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 12px; border-radius: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+    .item-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
+    .shop-group-box { border: 1px solid #e5e7eb; background: #fff; border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
+    .shop-group-title { font-weight: 800; font-size: 12px; color: #b91c1c; margin-bottom: 3px; display: flex; justify-content: space-between; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: #f9fafb; }
+    .switch-toggle { width: auto; transform: scale(1.3); cursor: pointer; }
+    .shot-thumb { max-width: 220px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; display: block; }
+    .prod-thumb-sm { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+  
+    /* v11 Password Eye Toggle */
+    .pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .pwd-wrap input {
+      width: 100%;
+      padding-right: 42px !important;
+      margin-bottom: 0 !important;
+    }
+    .pwd-toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 4px;
+      line-height: 1;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pwd-toggle-btn:focus { outline: none; }
+
+  </style>
 </head>
 <body>
-  <div class="app-container">
-    <header class="app-header">
-      <div class="header-top">
+
+<header>
+  <div>
+    <strong>MOMO ADDA — Admin Panel</strong>
+    <div style="font-size:11px; opacity:0.8;">परसथुआ, रोहतास</div>
+  </div>
+  <div>
+    <span id="admin-email-label" style="font-size:12px; margin-right:8px;"></span>
+    <button class="btn btn-sm btn-gray hidden" id="btn-admin-logout">Logout</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="admin-login-card" class="card" style="max-width:400px; margin:40px auto;">
+    <h3 style="margin-bottom:8px;">Admin Login</h3>
+    <label>Admin Email</label>
+    <input type="email" id="admin-email" placeholder="nadeem786akhter@gmail.com" />
+    <label>Password</label>
+    <div class="pwd-wrap">
+        <input type="password" id="admin-pass" placeholder="Password" />
+        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('admin-pass', this)" aria-label="Show password">👁️</button>
+      </div>
+    <button class="btn" id="btn-admin-login" style="width:100%; margin-top:12px;">Login to Admin Panel</button>
+    <div id="admin-login-msg" style="margin-top:8px;"></div>
+  </div>
+
+  <div id="admin-app" class="hidden">
+    <div id="cleanup-reminder-banner" class="reminder-box hidden">
+      <div>
+        <strong>⚠️ Storage Cleanup Reminder:</strong>
+        <span id="cleanup-reminder-text">आखिरी क्लीनअप को 10 दिन हो चुके हैं!</span>
+      </div>
+      <button class="btn btn-sm" id="btn-banner-cleanup">Clean Now</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="orders">📦 Orders</button>
+      <button class="tab-btn" data-tab="customers">👥 Customers (<span id="cust-count-badge">0</span>)</button>
+      <button class="tab-btn" data-tab="fraud">🚨 Fraud Alerts (<span id="fraud-count">0</span>)</button>
+      <button class="tab-btn" data-tab="shops">🏪 Create Shop</button>
+      <button class="tab-btn" data-tab="products">🥟 Products & Menu</button>
+      <button class="tab-btn" data-tab="roads">🛣 Roads & Pincodes</button>
+      <button class="tab-btn" data-tab="settings">⚙ Payment & UPI Switches</button>
+      <button class="tab-btn" data-tab="support">📞 Support Tickets</button>
+    </div>
+
+    <!-- 1. ORDERS -->
+    <div id="tab-orders" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <div>
-          <div class="brand-title">MOMO ADDA — ADMIN</div>
-          <div class="brand-sub">v18 Firebase Live Panel</div>
+          <h3>All Orders</h3>
+          <div style="font-size:12px; color:var(--muted);" id="last-cleanup-label">आखिरी क्लीनअप: अभी तक नहीं हुआ</div>
         </div>
-        <span class="status-pill">ADMIN</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btn-cleanup-media">🧹 Clean Voice Notes & Screenshots</button>
+          <button class="btn btn-sm btn-gray" id="btn-refresh-orders">Refresh</button>
+        </div>
       </div>
-    </header>
+      <div id="cleanup-msg" style="margin-bottom:8px;"></div>
+      <div id="admin-orders-list">Loading orders...</div>
+    </div>
 
-    <div class="card">
-      <h3>⚙️ मुख्य सेटिंग्स</h3>
-      <p style="font-size:13px;color:var(--muted);margin:6px 0 8px;">Default UPI: <strong>chacha.g@ybl</strong> | Geo-fence: <strong>2 km</strong></p>
-      <div style="display:flex;gap:8px;margin-top:8px;">
-        <button class="btn btn-primary btn-sm" onclick="loadAdminData()">🔄 डेटा रिफ्रेश करें</button>
+    <!-- 2. CUSTOMERS -->
+    <div id="tab-customers" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>कुल कस्टमर्स (Total Customers: <span id="total-customers-num">0</span>)</h3>
+        <button class="btn btn-sm btn-gray" id="btn-refresh-customers">Refresh</button>
+      </div>
+      <div id="admin-customers-list">Loading customers...</div>
+    </div>
+
+    <!-- 3. FRAUD -->
+    <div id="tab-fraud" class="card hidden">
+      <h3 style="margin-bottom:8px;">Fraud & Verification Alerts</h3>
+      <div id="admin-fraud-list"></div>
+    </div>
+
+    <!-- 3B. CREATE SHOP -->
+    <div id="tab-shops" class="card hidden">
+      <h3 style="margin-bottom:8px;">🏪 Create / Edit / Manage Shops</h3>
+      <input type="hidden" id="edit-shop-id" />
+      <div class="row-2">
+        <div>
+          <label>Shop Name *</label>
+          <input type="text" id="new-shop-name" placeholder="उदाहरण: Momo Adda Shop 1" />
+        </div>
+        <div>
+          <label>Shop Location / Landmark</label>
+          <input type="text" id="new-shop-location" placeholder="उदाहरण: परसथुआ मेन बाजार" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label>Shop Timing</label>
+          <input type="text" id="new-shop-timing" placeholder="उदाहरण: शाम 4:00 से रात 10:00 बजे तक" />
+        </div>
+        <div>
+          <label>Status</label>
+          <select id="new-shop-status">
+            <option value="open">OPEN (ऑर्डर चालू)</option>
+            <option value="closed">CLOSED (ऑर्डर बंद)</option>
+          </select>
+        </div>
+      </div>
+      <label>Shop Description (2–3 लाइन — क्या मिलता है / खासियत)</label>
+      <textarea id="new-shop-desc" rows="2" placeholder="स्पेशल स्टीम, फ्राइड और कुरकुरे मोमोज़ • प्योर वेज व नॉन-वेज उपलब्ध"></textarea>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn btn-green" id="btn-save-shop">+ Create Shop</button>
+        <button class="btn btn-gray hidden" id="btn-cancel-shop-edit">Cancel Edit</button>
+      </div>
+      <div id="shop-msg" style="margin-top:8px;"></div>
+      <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+      <h4 style="font-size:14px; margin-bottom:8px;">All Created Shops</h4>
+      <div id="admin-shops-list">Loading shops...</div>
+    </div>
+
+    <!-- 4. PRODUCTS (Shop-wise + Description + Image Base64 + Edit + Stock Toggle) -->
+    <div id="tab-products" class="card hidden">
+      <h3 style="margin-bottom:8px;">Add / Edit Products (Shop-wise)</h3>
+      <label>1. Select Shop *</label>
+      <select id="prod-shop-select" style="margin-bottom:10px;">
+        <option value="">-- पहले शॉप चुनें --</option>
+      </select>
+      <input type="hidden" id="edit-prod-id" />
+      <div class="row-3">
+        <input type="text" id="prod-name" placeholder="Product Name" />
+        <input type="number" id="prod-price" placeholder="Price (₹)" />
+        <select id="prod-cat">
+          <option value="veg">Pure Veg</option>
+          <option value="nonveg">Pure Non-Veg</option>
+          <option value="egg">Veg + Egg</option>
+        </select>
+      </div>
+      <label>Product Description (वैकल्पिक — कितना पीस, वजन आदि)</label>
+      <input type="text" id="prod-desc" placeholder="उदाहरण: 8 पीस, लगभग 200 ग्राम • तीखी लाल चटनी और मेयोनीज़ के साथ" />
+      <label>Product Image (वैकल्पिक — ऑटो-कंप्रेस होकर ~30–50 KB Base64 में सेव होगी)</label>
+      <input type="file" id="prod-image-file" accept="image/*" />
+      <div id="prod-image-preview-wrap" class="hidden" style="margin-top:6px; display:flex; align-items:center; gap:8px;">
+        <img id="prod-image-preview" class="prod-thumb-sm" alt="Preview" />
+        <span id="prod-image-size" style="font-size:11px; color:var(--muted);"></span>
+        <button type="button" class="btn btn-sm btn-gray" id="btn-clear-prod-img">हटाएं</button>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn btn-green" id="btn-add-prod">+ Add Product to Selected Shop</button>
+        <button class="btn btn-gray hidden" id="btn-cancel-prod-edit">Cancel Edit</button>
+      </div>
+      <div id="prod-msg" style="margin-top:8px;"></div>
+      <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+      <h4 style="font-size:14px; margin-bottom:8px;" id="selected-shop-products-title">Products in Selected Shop</h4>
+      <div id="admin-products-list"><p style="color:var(--muted);">प्रोडक्ट्स देखने और जोड़ने के लिए ऊपर ड्रॉपडाउन से शॉप चुनें।</p></div>
+    </div>
+
+    <!-- 5. ROADS & PINCODES -->
+    <div id="tab-roads" class="card hidden">
+      <div class="row-2">
+        <div>
+          <h3>Dynamic Roads</h3>
+          <div style="display:flex; gap:6px; margin-top:6px;">
+            <input type="text" id="new-road-name" placeholder="उदाहरण: सलथुआ रोड" />
+            <button class="btn btn-sm btn-green" id="btn-add-road">Add</button>
+          </div>
+          <div id="admin-roads-list" style="margin-top:10px;"></div>
+        </div>
+        <div>
+          <h3>Serviceable Pincodes</h3>
+          <div style="display:flex; gap:6px; margin-top:6px;">
+            <input type="text" id="new-pin" maxlength="6" placeholder="उदाहरण: 821108" />
+            <button class="btn btn-sm btn-green" id="btn-add-pin">Add</button>
+          </div>
+          <div id="admin-pins-list" style="margin-top:10px;"></div>
+        </div>
       </div>
     </div>
 
-    <div class="card">
-      <h3>👥 रजिस्टर्ड यूज़र्स (Firestore)</h3>
-      <div id="admin-users-list" style="margin-top:10px;font-size:13px;color:var(--muted);">लोड हो रहा है...</div>
+    <!-- 6. SETTINGS -->
+    <div id="tab-settings" class="card hidden">
+      <h3 style="margin-bottom:10px;">पेमेंट स्विच (Pay Now & COD Control)</h3>
+      <div class="switch-row">
+        <div><strong>Pay Now (Online UPI / QR)</strong><div style="font-size:12px; color:var(--muted);">चालू रखने पर कस्टमर ऑनलाइन पेमेंट कर सकेंगे।</div></div>
+        <input type="checkbox" id="toggle-paynow" class="switch-toggle" checked />
+      </div>
+      <div class="switch-row">
+        <div><strong>COD (Cash on Delivery)</strong><div style="font-size:12px; color:var(--muted);">चालू रखने पर कस्टमर कैश ऑन डिलीवरी चुन सकेंगे।</div></div>
+        <input type="checkbox" id="toggle-cod" class="switch-toggle" checked />
+      </div>
+      <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+      <h3 style="margin-bottom:8px;">UPI Settings</h3>
+      <label>UPI ID</label>
+      <input type="text" id="set-upi-id" placeholder="example@okaxis" />
+      <label>Payee Name</label>
+      <input type="text" id="set-upi-name" placeholder="Momo Adda" />
+      <label>Remote Order Distance Threshold (km)</label>
+      <input type="number" id="set-remote-km" value="7" />
+      <button class="btn btn-green" id="btn-save-settings" style="margin-top:12px;">Save All Settings</button>
+      <div id="settings-msg" style="margin-top:8px;"></div>
     </div>
 
-    <div class="card">
-      <h3>📦 हाल के ऑर्डर्स (Firestore)</h3>
-      <div id="admin-orders-list" style="margin-top:10px;font-size:13px;color:var(--muted);">लोड हो रहा है...</div>
+    <!-- 7. SUPPORT -->
+    <div id="tab-support" class="card hidden">
+      <h3 style="margin-bottom:8px;">Customer Support / Call-back Tickets</h3>
+      <div id="admin-tickets-list"></div>
     </div>
   </div>
-  <script type="module" src="admin.js"></script>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
+    updateDoc, deleteDoc, serverTimestamp, onSnapshot, writeBatch
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000;
+  const ORDER_STAGES = [
+    "Payment Confirmation", "Order Accepted", "Order Preparing",
+    "Order Prepared", "Out for Delivery", "Delivered"
+  ];
+
+  // Compress product image thumbnail to Base64 (~30-50 KB)
+  let currentProdImgBase64 = "";
+  function compressProdImage(file, maxW = 320, quality = 0.65) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById("prod-image-file").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    currentProdImgBase64 = await compressProdImage(file, 320, 0.65);
+    const kb = Math.round((currentProdImgBase64.length * 3) / 4 / 1024);
+    document.getElementById("prod-image-preview").src = currentProdImgBase64;
+    document.getElementById("prod-image-size").textContent = `Ready (~${kb} KB Base64)`;
+    document.getElementById("prod-image-preview-wrap").classList.remove("hidden");
+  });
+  document.getElementById("btn-clear-prod-img").onclick = () => {
+    currentProdImgBase64 = "";
+    document.getElementById("prod-image-file").value = "";
+    document.getElementById("prod-image-preview-wrap").classList.add("hidden");
+  };
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["orders", "customers", "fraud", "shops", "products", "roads", "settings", "support"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== btn.dataset.tab);
+      });
+    });
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user && ADMIN_EMAILS.includes(user.email)) {
+      document.getElementById("admin-login-card").classList.add("hidden");
+      document.getElementById("admin-app").classList.remove("hidden");
+      document.getElementById("btn-admin-logout").classList.remove("hidden");
+      document.getElementById("admin-email-label").textContent = user.email;
+      initAdminData();
+    } else {
+      document.getElementById("admin-login-card").classList.remove("hidden");
+      document.getElementById("admin-app").classList.add("hidden");
+      document.getElementById("btn-admin-logout").classList.add("hidden");
+      if (user) document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">यह ईमेल एडमिन लिस्ट में नहीं है।</div>`;
+    }
+  });
+
+  document.getElementById("btn-admin-login").onclick = async () => {
+    try { await signInWithEmailAndPassword(auth, document.getElementById("admin-email").value.trim(), document.getElementById("admin-pass").value); }
+    catch (e) { document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">${e.message}</div>`; }
+  };
+  document.getElementById("btn-admin-logout").onclick = () => signOut(auth);
+
+  function initAdminData() {
+    loadOrders(); loadCustomers(); loadFraud(); loadShops();
+    loadProducts(); loadRoadsAndPins(); loadSettings(); loadTickets(); checkCleanupReminder();
+  }
+
+  async function checkCleanupReminder() {
+    const labelEl = document.getElementById("last-cleanup-label");
+    const banner = document.getElementById("cleanup-reminder-banner");
+    try {
+      const sDoc = await getDoc(doc(db, "settings", "storage_cleanup"));
+      if (!sDoc.exists() || !sDoc.data().lastCleanupMs) {
+        labelEl.textContent = "आखिरी क्लीनअप: अभी तक नहीं हुआ";
+        banner.classList.add("hidden");
+        return;
+      }
+      const lastMs = sDoc.data().lastCleanupMs;
+      labelEl.textContent = `आखिरी क्लीनअप: ${new Date(lastMs).toLocaleDateString("en-GB")}`;
+      const diffMs = Date.now() - lastMs;
+      const diffDays = Math.floor(diffMs / (24 * 60 * 60 * 1000));
+      if (diffMs >= TEN_DAYS_MS) {
+        document.getElementById("cleanup-reminder-text").textContent =
+          `आखिरी क्लीनअप को ${diffDays} दिन हो चुके हैं! कृपया पुराने वॉइस नोट्स और स्क्रीनशॉट्स साफ़ कर दें।`;
+        banner.classList.remove("hidden");
+      } else banner.classList.add("hidden");
+    } catch (e) {}
+  }
+
+  async function runMediaCleanup() {
+    if (!confirm("क्या आप सभी ऑर्डर्स के वॉइस नोट्स और पेमेंट स्क्रीनशॉट्स डिलीट करना चाहते हैं? (टेक्स्ट डेटा सुरक्षित रहेगा।)")) return;
+    const msgEl = document.getElementById("cleanup-msg");
+    msgEl.innerHTML = `<span style="color:var(--muted); font-size:12px;">क्लीनअप चल रहा है...</span>`;
+    try {
+      const snap = await getDocs(collection(db, "orders"));
+      const batch = writeBatch(db);
+      let cleanedCount = 0;
+      snap.forEach(d => {
+        const data = d.data();
+        if (data.orderVoiceNoteBase64 || data.payment?.screenshotBase64) {
+          const upd = { orderVoiceNoteBase64: null };
+          if (data.payment) { upd["payment.screenshotBase64"] = null; upd["payment.screenshotDeleted"] = true; }
+          batch.update(d.ref, upd);
+          cleanedCount++;
+        }
+      });
+      await batch.commit();
+      await setDoc(doc(db, "settings", "storage_cleanup"), { lastCleanupMs: Date.now(), lastCleanupAt: serverTimestamp() }, { merge: true });
+      msgEl.innerHTML = `<div style="color:var(--green); font-weight:700; font-size:13px;">✔ क्लीनअप पूरा हुआ! ${cleanedCount} ऑर्डर्स साफ़ किए गए।</div>`;
+      checkCleanupReminder();
+    } catch (e) { msgEl.innerHTML = `<div class="alert-box">त्रुटि: ${e.message}</div>`; }
+  }
+  document.getElementById("btn-cleanup-media").onclick = runMediaCleanup;
+  document.getElementById("btn-banner-cleanup").onclick = runMediaCleanup;
+
+  function loadOrders() {
+    onSnapshot(collection(db, "orders"), (snap) => {
+      const box = document.getElementById("admin-orders-list");
+      const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.serverCreatedAt?.seconds || 0) - (a.serverCreatedAt?.seconds || 0));
+      if (!orders.length) { box.innerHTML = `<p style="color:var(--muted);">कोई ऑर्डर नहीं है।</p>`; return; }
+      box.innerHTML = orders.map(o => {
+        const stage = o.stageIndex || 0;
+        const mismatchTag = o.ocrVerificationFlag
+          ? `<div class="alert-box" style="margin-top:6px;">⚠ वेरीफाई करना होगा: ${o.ocrVerificationNote || "स्क्रीनशॉट मिसमैच"}</div>` : "";
+        const pinMismatchTag = o.address?.mapPinMismatchStatus === "minor"
+          ? `<span class="badge badge-amber">Minor Pin Mismatch (${o.address.mapDetectedPincode || ""})</span>` : "";
+        const payBadge = o.paymentMethod === "COD"
+          ? `<span class="badge badge-amber">COD</span>` : `<span class="badge badge-blue">Pay Now</span>`;
+
+        const pinLat = o.orderMapPin?.lat ?? o.address?.lat;
+        const pinLng = o.orderMapPin?.lng ?? o.address?.lng;
+        const deliveryMapLink = (pinLat != null && pinLng != null)
+          ? `<a href="https://www.google.com/maps?q=${pinLat},${pinLng}" target="_blank" style="font-size:12px; color:#1d4ed8; font-weight:600;">🗺 डिलीवरी मैप पिन</a>`
+          : `<span style="font-size:12px; color:var(--muted);">Delivery Map Pin: Not available</span>`;
+
+        const gmapsSharedLink = o.address?.gmapsLink
+          ? `<a href="${o.address.gmapsLink}" target="_blank" style="font-size:12px; color:#7c3aed; font-weight:600;">🔗 Google Maps Shared Link</a>` : "";
+
+        const devLoc = o.liveDeviceLocation;
+        const deviceLocHtml = (devLoc && devLoc.lat != null && devLoc.lng != null)
+          ? `<a href="https://www.google.com/maps?q=${devLoc.lat},${devLoc.lng}" target="_blank" style="font-size:12px; color:#15803d; font-weight:600;">📱 Device Location (at order time)</a>`
+          : `<span style="font-size:12px; color:var(--muted);">📱 Device Location: Not available</span>`;
+
+        const shopGroupsHtml = (o.shopGroups && o.shopGroups.length)
+          ? o.shopGroups.map(g => `
+              <div class="shop-group-box">
+                <div class="shop-group-title"><span>🏪 ${g.shopName}</span><span>Subtotal: ₹${g.subtotal}</span></div>
+                <div style="font-size:12px;">${(g.items || []).map(i => `${i.name} × ${i.qty} (₹${i.price * i.qty})`).join(" &nbsp;|&nbsp; ")}</div>
+              </div>`).join("")
+          : `<div style="font-size:12px; margin:4px 0;">${(o.items || []).map(i => `${i.name} × ${i.qty}`).join(", ")}</div>`;
+
+        return `
+          <div class="item-row">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+              <div>
+                <strong>#${o.id.slice(-6).toUpperCase()}</strong> • ${o.customerName || ""} (${o.customerPhone || ""})
+                ${payBadge} ${pinMismatchTag}
+                ${o.isRemoteOrder ? `<span class="badge badge-red">Remote Order (${o.distanceKm} km)</span>` : ""}
+              </div>
+              <strong>Grand Total: ₹${o.total}</strong>
+            </div>
+            ${shopGroupsHtml}
+            <div style="font-size:12px; color:var(--muted); margin-top:6px;">
+              📍 <strong>${o.address?.tag || "Home"}:</strong> ${o.address?.road || ""}, ${o.address?.area || ""}, ${o.address?.district || ""} (${o.address?.pincode || ""}) — ${o.address?.detail || ""}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:6px;">
+              ${deliveryMapLink} ${gmapsSharedLink} ${deviceLocHtml}
+            </div>
+            ${o.orderVoiceNoteBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">🎙️ ऑर्डर वॉइस नोट:</strong><br/><audio controls src="${o.orderVoiceNoteBase64}" style="width:100%; max-width:340px; height:34px; margin-top:4px;"></audio></div>` : ""}
+            ${o.payment?.utr ? `<div style="font-size:12px; margin-top:4px;">UTR: <strong>${o.payment.utr}</strong> | Date: ${o.payment.ocrPaymentDate || "-"} | Time: ${o.payment.ocrPaymentTime || "-"}</div>` : ""}
+            ${o.payment?.screenshotBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">💳 पेमेंट स्क्रीनशॉट:</strong><img src="${o.payment.screenshotBase64}" class="shot-thumb" alt="Screenshot" /></div>` : ""}
+            ${mismatchTag}
+            <div style="display:flex; gap:6px; margin-top:8px; align-items:center;">
+              <select onchange="window.updateOrderStage('${o.id}', this.value)" style="max-width:240px;">
+                ${ORDER_STAGES.map((name, idx) => `<option value="${idx}" ${idx === stage ? "selected" : ""}>${idx + 1}. ${name}</option>`).join("")}
+              </select>
+              <button class="btn btn-sm btn-gray" onclick="window.deleteOrder('${o.id}')">Delete</button>
+            </div>
+          </div>`;
+      }).join("");
+    });
+  }
+  document.getElementById("btn-refresh-orders").onclick = loadOrders;
+  window.updateOrderStage = async (id, idx) => { const i = parseInt(idx, 10); await updateDoc(doc(db, "orders", id), { stageIndex: i, stageName: ORDER_STAGES[i] }); };
+  window.deleteOrder = async (id) => { if (!confirm("ऑर्डर डिलीट करें?")) return; await deleteDoc(doc(db, "orders", id)); };
+
+  async function loadCustomers() {
+    const box = document.getElementById("admin-customers-list");
+    const snap = await getDocs(collection(db, "users"));
+    document.getElementById("cust-count-badge").textContent = snap.size;
+    document.getElementById("total-customers-num").textContent = snap.size;
+    if (!snap.size) { box.innerHTML = `<p style="color:var(--muted);">अभी कोई कस्टमर नहीं है।</p>`; return; }
+    const cards = [];
+    for (const d of snap.docs) {
+      const u = d.data();
+      let addrHtml = `<span style="color:var(--muted); font-size:12px;">कोई सेव्ड एड्रेस नहीं</span>`;
+      try {
+        const aSnap = await getDocs(collection(db, "users", d.id, "addresses"));
+        if (!aSnap.empty) {
+          addrHtml = aSnap.docs.map(ad => {
+            const a = ad.data();
+            return `<div style="font-size:12px; margin-top:3px;">• <strong>${a.tag || "Home"}:</strong> ${a.area || ""}, ${a.road || ""}, ${a.district || ""} (${a.pincode || ""})</div>`;
+          }).join("");
+        }
+      } catch (e) {}
+      cards.push(`
+        <div class="item-row">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div><strong>${u.fullName || "(नाम नहीं भरा)"}</strong> <span class="badge badge-blue">${u.email || d.id}</span></div>
+            <button class="btn btn-sm" onclick="window.deleteCustomerAccount('${d.id}')">Delete Account</button>
+          </div>
+          <div style="font-size:13px; margin-top:6px;">📞 ${u.primaryPhone || "-"} | 2: ${u.phone2 || "-"} | 3: ${u.phone3 || "-"} | DOB: ${u.dob || "-"}</div>
+          <div style="margin-top:6px; background:#fff; padding:8px; border-radius:8px; border:1px solid var(--border);">${addrHtml}${o.orderIp ? `<div style="margin-top:6px; font-size:11.5px; color:#4b5563; background:#f3f4f6; padding:5px 8px; border-radius:6px;">🌐 <strong>Order IP:</strong> ${o.orderIp}</div>` : ""}</div>
+        </div>`);
+    }
+    box.innerHTML = cards.join("");
+  }
+  document.getElementById("btn-refresh-customers").onclick = loadCustomers;
+  window.deleteCustomerAccount = async (uid) => { if (!confirm("डिलीट करें?")) return; await deleteDoc(doc(db, "users", uid)); loadCustomers(); };
+
+  function loadFraud() {
+    onSnapshot(collection(db, "suspicious_attempts"), (snap) => {
+      document.getElementById("fraud-count").textContent = snap.size;
+      const box = document.getElementById("admin-fraud-list");
+      const items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      if (!items.length) { box.innerHTML = `<p style="color:var(--muted);">कोई फ्रॉड अलर्ट नहीं है।</p>`; return; }
+      box.innerHTML = items.map(f => `
+        <div class="alert-box">
+          <strong>${f.type || "ALERT"}</strong> — ${f.customerName || ""} (${f.customerPhone || ""})
+          <div>UTR: <strong>${f.attemptedUtr || "-"}</strong> ${f.note ? `| ${f.note}` : ""}</div>
+          <button class="btn btn-sm btn-gray" style="margin-top:6px;" onclick="window.dismissFraud('${f.id}')">Dismiss</button>
+        </div>`).join("");
+    });
+  }
+  window.dismissFraud = async (id) => { await deleteDoc(doc(db, "suspicious_attempts", id)); };
+
+  // SHOPS
+  let adminShops = [];
+  async function loadShops() {
+    const snap = await getDocs(collection(db, "shops"));
+    adminShops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const listBox = document.getElementById("admin-shops-list");
+    const dropSel = document.getElementById("prod-shop-select");
+    const prevVal = dropSel.value;
+    if (!adminShops.length) {
+      listBox.innerHTML = `<p style="color:var(--muted);">अभी कोई शॉप नहीं बनाई गई है।</p>`;
+      dropSel.innerHTML = `<option value="">-- पहले शॉप बनाएं --</option>`;
+      return;
+    }
+    listBox.innerHTML = adminShops.map(s => {
+      const isOpen = s.isOpen !== false;
+      return `
+        <div class="item-row">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>🏪 ${s.name}</strong> <span class="badge ${isOpen ? "badge-green" : "badge-red"}">${isOpen ? "OPEN" : "CLOSED"}</span>
+              ${s.description ? `<div style="font-size:12px; color:#374151; margin-top:4px; white-space:pre-line;">${s.description}</div>` : ""}
+              <div style="font-size:12px; color:var(--muted); margin-top:4px;">${s.location ? `📍 ${s.location}` : ""} ${s.timing ? ` • 🕒 ${s.timing}` : ""}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm ${isOpen ? "btn-amber" : "btn-green"}" onclick="window.toggleShopOpen('${s.id}', ${isOpen})">${isOpen ? "Set Closed" : "Set Open"}</button>
+              <button class="btn btn-sm btn-gray" onclick="window.editShop('${s.id}')">Edit</button>
+              <button class="btn btn-sm" onclick="window.delShop('${s.id}')">Delete</button>
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+    dropSel.innerHTML = `<option value="">-- शॉप चुनें (Select Shop) --</option>` + adminShops.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+    if (prevVal && adminShops.some(s => s.id === prevVal)) dropSel.value = prevVal;
+  }
+
+  document.getElementById("btn-save-shop").onclick = async () => {
+    const editId = document.getElementById("edit-shop-id").value;
+    const name = document.getElementById("new-shop-name").value.trim();
+    const location = document.getElementById("new-shop-location").value.trim();
+    const timing = document.getElementById("new-shop-timing").value.trim();
+    const description = document.getElementById("new-shop-desc").value.trim();
+    const isOpen = document.getElementById("new-shop-status").value === "open";
+    if (!name) return;
+    const payload = { name, location, timing, description, isOpen, updatedAt: serverTimestamp() };
+    if (editId) await updateDoc(doc(db, "shops", editId), payload);
+    else await addDoc(collection(db, "shops"), { ...payload, createdAt: serverTimestamp() });
+    document.getElementById("shop-msg").innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">✔ "${name}" सेव हो गई!</span>`;
+    resetShopForm(); await loadShops();
+  };
+  function resetShopForm() {
+    document.getElementById("edit-shop-id").value = "";
+    document.getElementById("new-shop-name").value = "";
+    document.getElementById("new-shop-location").value = "";
+    document.getElementById("new-shop-timing").value = "";
+    document.getElementById("new-shop-desc").value = "";
+    document.getElementById("new-shop-status").value = "open";
+    document.getElementById("btn-save-shop").textContent = "+ Create Shop";
+    document.getElementById("btn-cancel-shop-edit").classList.add("hidden");
+  }
+  document.getElementById("btn-cancel-shop-edit").onclick = resetShopForm;
+  window.editShop = (id) => {
+    const s = adminShops.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById("edit-shop-id").value = s.id;
+    document.getElementById("new-shop-name").value = s.name || "";
+    document.getElementById("new-shop-location").value = s.location || "";
+    document.getElementById("new-shop-timing").value = s.timing || "";
+    document.getElementById("new-shop-desc").value = s.description || "";
+    document.getElementById("new-shop-status").value = s.isOpen === false ? "closed" : "open";
+    document.getElementById("btn-save-shop").textContent = "Update Shop";
+    document.getElementById("btn-cancel-shop-edit").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  window.toggleShopOpen = async (id, cur) => { await updateDoc(doc(db, "shops", id), { isOpen: !cur }); await loadShops(); };
+  window.delShop = async (id) => {
+    const pSnap = await getDocs(collection(db, "products"));
+    const count = pSnap.docs.filter(d => d.data().shopId === id).length;
+    if (!confirm(count > 0 ? `इस शॉप में ${count} प्रोडक्ट्स मौजूद हैं! क्या आप वाकई डिलीट करना चाहते हैं?` : "शॉप डिलीट करें?")) return;
+    await deleteDoc(doc(db, "shops", id)); await loadShops(); await loadProducts();
+  };
+
+  // PRODUCTS
+  let currentShopProducts = [];
+  document.getElementById("prod-shop-select").addEventListener("change", () => { resetProdForm(); loadProducts(); });
+  async function loadProducts() {
+    const selectedShopId = document.getElementById("prod-shop-select").value;
+    const box = document.getElementById("admin-products-list");
+    const titleEl = document.getElementById("selected-shop-products-title");
+    const selectedShop = adminShops.find(s => s.id === selectedShopId);
+    if (!selectedShopId) {
+      titleEl.textContent = "Products in Selected Shop";
+      box.innerHTML = `<p style="color:var(--muted);">ऊपर ड्रॉपडाउन से शॉप चुनें।</p>`;
+      return;
+    }
+    titleEl.textContent = `Products in: ${selectedShop ? selectedShop.name : ""}`;
+    const snap = await getDocs(collection(db, "products"));
+    currentShopProducts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.shopId === selectedShopId);
+    if (!currentShopProducts.length) { box.innerHTML = `<p style="color:var(--muted);">इस शॉप में अभी कोई प्रोडक्ट नहीं है।</p>`; return; }
+    box.innerHTML = currentShopProducts.map(p => {
+      const inStock = p.available !== false;
+      return `
+        <div class="item-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; gap:10px; align-items:center;">
+            ${p.imageBase64 ? `<img src="${p.imageBase64}" class="prod-thumb-sm" />` : ""}
+            <div>
+              <strong>${p.name}</strong> — ₹${p.price}
+              <span class="badge badge-blue">${p.category}</span>
+              <span class="badge ${inStock ? "badge-green" : "badge-red"}">${inStock ? "In Stock" : "Out of Stock"}</span>
+              ${p.description ? `<div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${p.description}</div>` : ""}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm ${inStock ? "btn-amber" : "btn-green"}" onclick="window.toggleProdStock('${p.id}', ${inStock})">${inStock ? "Mark Out of Stock" : "Mark In Stock"}</button>
+            <button class="btn btn-sm btn-gray" onclick="window.editProd('${p.id}')">Edit</button>
+            <button class="btn btn-sm" onclick="window.delProd('${p.id}')">Delete</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  document.getElementById("btn-add-prod").onclick = async () => {
+    const selectedShopId = document.getElementById("prod-shop-select").value;
+    const msg = document.getElementById("prod-msg");
+    if (!selectedShopId) { msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">पहले शॉप चुनें।</span>`; return; }
+    const editId = document.getElementById("edit-prod-id").value;
+    const name = document.getElementById("prod-name").value.trim();
+    const price = Number(document.getElementById("prod-price").value);
+    const category = document.getElementById("prod-cat").value;
+    const description = document.getElementById("prod-desc").value.trim();
+    if (!name || !price) { msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">नाम और कीमत लिखें।</span>`; return; }
+    const shopObj = adminShops.find(s => s.id === selectedShopId);
+    const payload = { name, price, category, description, imageBase64: currentProdImgBase64 || null };
+    if (editId) await updateDoc(doc(db, "products", editId), payload);
+    else await addDoc(collection(db, "products"), { ...payload, available: true, shopId: selectedShopId, shopName: shopObj ? shopObj.name : "" });
+    msg.innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">✔ प्रोडक्ट "${name}" सेव हो गया!</span>`;
+    resetProdForm(); loadProducts();
+  };
+  function resetProdForm() {
+    document.getElementById("edit-prod-id").value = "";
+    document.getElementById("prod-name").value = "";
+    document.getElementById("prod-price").value = "";
+    document.getElementById("prod-desc").value = "";
+    currentProdImgBase64 = "";
+    document.getElementById("prod-image-file").value = "";
+    document.getElementById("prod-image-preview-wrap").classList.add("hidden");
+    document.getElementById("btn-add-prod").textContent = "+ Add Product to Selected Shop";
+    document.getElementById("btn-cancel-prod-edit").classList.add("hidden");
+  }
+  document.getElementById("btn-cancel-prod-edit").onclick = resetProdForm;
+  window.editProd = (id) => {
+    const p = currentShopProducts.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById("edit-prod-id").value = p.id;
+    document.getElementById("prod-name").value = p.name;
+    document.getElementById("prod-price").value = p.price;
+    document.getElementById("prod-cat").value = p.category;
+    document.getElementById("prod-desc").value = p.description || "";
+    currentProdImgBase64 = p.imageBase64 || "";
+    if (currentProdImgBase64) {
+      document.getElementById("prod-image-preview").src = currentProdImgBase64;
+      document.getElementById("prod-image-size").textContent = "Saved Image";
+      document.getElementById("prod-image-preview-wrap").classList.remove("hidden");
+    } else document.getElementById("prod-image-preview-wrap").classList.add("hidden");
+    document.getElementById("btn-add-prod").textContent = "Update Product";
+    document.getElementById("btn-cancel-prod-edit").classList.remove("hidden");
+  };
+  window.toggleProdStock = async (id, cur) => { await updateDoc(doc(db, "products", id), { available: !cur }); loadProducts(); };
+  window.delProd = async (id) => { await deleteDoc(doc(db, "products", id)); loadProducts(); };
+
+  // ROADS & PINS
+  async function loadRoadsAndPins() {
+    const rSnap = await getDocs(collection(db, "roads"));
+    document.getElementById("admin-roads-list").innerHTML = rSnap.docs.map(d =>
+      `<div class="item-row" style="display:flex; justify-content:space-between; padding:6px 10px;"><span>${d.data().name}</span><button class="btn btn-sm" onclick="window.delRoad('${d.id}')">×</button></div>`).join("");
+    const pSnap = await getDocs(collection(db, "serviceable_pincodes"));
+    document.getElementById("admin-pins-list").innerHTML = pSnap.docs.map(d =>
+      `<div class="item-row" style="display:flex; justify-content:space-between; padding:6px 10px;"><span>${d.id}</span><button class="btn btn-sm" onclick="window.delPin('${d.id}')">×</button></div>`).join("");
+  }
+  document.getElementById("btn-add-road").onclick = async () => {
+    const name = document.getElementById("new-road-name").value.trim();
+    if (!name) return; await addDoc(collection(db, "roads"), { name }); document.getElementById("new-road-name").value = ""; loadRoadsAndPins();
+  };
+  document.getElementById("btn-add-pin").onclick = async () => {
+    const pin = document.getElementById("new-pin").value.trim();
+    if (!/^\d{6}$/.test(pin)) return alert("6 अंकों का पिन कोड डालें।");
+    await setDoc(doc(db, "serviceable_pincodes", pin), { active: true }); document.getElementById("new-pin").value = ""; loadRoadsAndPins();
+  };
+  window.delRoad = async (id) => { await deleteDoc(doc(db, "roads", id)); loadRoadsAndPins(); };
+  window.delPin = async (pin) => { await deleteDoc(doc(db, "serviceable_pincodes", pin)); loadRoadsAndPins(); };
+
+  // SETTINGS
+  async function loadSettings() {
+    const sDoc = await getDoc(doc(db, "settings", "store"));
+    if (sDoc.exists()) {
+      const d = sDoc.data();
+      document.getElementById("toggle-paynow").checked = d.enablePayNow !== false;
+      document.getElementById("toggle-cod").checked = d.enableCOD !== false;
+      document.getElementById("set-upi-id").value = d.upiId || "";
+      document.getElementById("set-upi-name").value = d.upiPayeeName || "Momo Adda";
+      document.getElementById("set-remote-km").value = d.remoteOrderThresholdKm || 7;
+    }
+  }
+  document.getElementById("btn-save-settings").onclick = async () => {
+    await setDoc(doc(db, "settings", "store"), {
+      enablePayNow: document.getElementById("toggle-paynow").checked,
+      enableCOD: document.getElementById("toggle-cod").checked,
+      upiId: document.getElementById("set-upi-id").value.trim(),
+      upiPayeeName: document.getElementById("set-upi-name").value.trim() || "Momo Adda",
+      remoteOrderThresholdKm: Number(document.getElementById("set-remote-km").value) || 7,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    document.getElementById("settings-msg").innerHTML = `<span style="color:var(--green); font-weight:700;">✔ सेटिंग्स सेव हो गईं!</span>`;
+  };
+
+  // SUPPORT
+  function loadTickets() {
+    onSnapshot(collection(db, "support_tickets"), (snap) => {
+      const box = document.getElementById("admin-tickets-list");
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      if (!list.length) { box.innerHTML = `<p style="color:var(--muted);">कोई सपोर्ट टिकट नहीं है।</p>`; return; }
+      box.innerHTML = list.map(t => `
+        <div class="item-row">
+          <strong>${t.subject || "Help"}</strong> — ${t.customerName || ""} (${t.customerPhone || ""})
+          <div style="font-size:13px; margin-top:4px;">${t.message || ""}</div>
+          <button class="btn btn-sm btn-green" style="margin-top:6px;" onclick="window.closeTicket('${t.id}')">Mark Resolved</button>
+        </div>`).join("");
+    });
+  }
+  window.closeTicket = async (id) => { await deleteDoc(doc(db, "support_tickets", id)); };
+</script>
+<script>
+  // v11 Password Show/Hide Toggle helper
+  function togglePasswordVisibility(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    if (inp.type === "password") {
+      inp.type = "text";
+      btn.textContent = "🙈";
+      btn.setAttribute("aria-label", "Hide password");
+    } else {
+      inp.type = "password";
+      btn.textContent = "👁️";
+      btn.setAttribute("aria-label", "Show password");
+    }
+  }
+</script>
 </body>
 </html>
