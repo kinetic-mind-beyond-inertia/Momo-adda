@@ -517,7 +517,7 @@
             <button class="btn btn-sm" onclick="window.deleteCustomerAccount('${d.id}')">Delete Account</button>
           </div>
           <div style="font-size:13px; margin-top:6px;">📞 ${u.primaryPhone || "-"} | 2: ${u.phone2 || "-"} | 3: ${u.phone3 || "-"} | DOB: ${u.dob || "-"}</div>
-          <div style="margin-top:6px; background:#fff; padding:8px; border-radius:8px; border:1px solid var(--border);">${addrHtml}</div>
+          <div style="margin-top:6px; background:#fff; padding:8px; border-radius:8px; border:1px solid var(--border);">${addrHtml}${o.orderIp ? `<div style="margin-top:6px; font-size:11.5px; color:#4b5563; background:#f3f4f6; padding:5px 8px; border-radius:6px;">🌐 <strong>Order IP:</strong> ${o.orderIp}</div>` : ""}</div>
         </div>`);
     }
     box.innerHTML = cards.join("");
