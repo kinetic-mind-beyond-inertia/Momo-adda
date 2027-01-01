@@ -107,7 +107,7 @@
       <button class="btn btn-sm" id="btn-banner-cleanup">Clean Now</button>
     </div>
 
-    <div style="font-size:11px; color:#6b7280;">Version v20</div>
+    <div style="font-size:11px; color:#6b7280;">Version v21</div>
     <div class="tabs">
       <button class="tab-btn active" data-tab="orders">📦 Orders</button>
       <button class="tab-btn" data-tab="maintenance">🛠 Maintenance</button>
@@ -332,7 +332,7 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
   import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
 
-  const app = initializeApp(firebaseConfig);
+  const app = initializeApp(firebaseConfig, "momo-admin")  /* own login session, separate from customer app */;
   const auth = getAuth(app);
   const db = getFirestore(app);
 
@@ -404,6 +404,7 @@
   onAuthStateChanged(auth, (user) => {
     if (user && ADMIN_EMAILS.includes(user.email)) {
       document.getElementById("admin-login-card").classList.add("hidden");
+      document.getElementById("admin-login-msg").innerHTML = "";
       document.getElementById("admin-app").classList.remove("hidden");
       document.getElementById("btn-admin-logout").classList.remove("hidden");
       document.getElementById("admin-email-label").textContent = user.email;
