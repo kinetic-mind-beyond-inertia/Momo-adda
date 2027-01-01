@@ -107,8 +107,10 @@
       <button class="btn btn-sm" id="btn-banner-cleanup">Clean Now</button>
     </div>
 
+    <div style="font-size:11px; color:#6b7280;">Version v20</div>
     <div class="tabs">
       <button class="tab-btn active" data-tab="orders">📦 Orders</button>
+      <button class="tab-btn" data-tab="maintenance">🛠 Maintenance</button>
       <button class="tab-btn" data-tab="customers">👥 Customers (<span id="cust-count-badge">0</span>)</button>
       <button class="tab-btn" data-tab="fraud">🚨 Fraud Alerts (<span id="fraud-count">0</span>)</button>
       <button class="tab-btn" data-tab="shops">🏪 Create Shop</button>
@@ -131,6 +133,16 @@
         </div>
       </div>
       <div id="cleanup-msg" style="margin-bottom:8px;"></div>
+      <div id="storage-meter" style="margin-bottom:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:#fff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:13px;">💾 स्टोरेज मीटर (Firestore, फ्री लिमिट 1 GB)</strong>
+          <span id="storage-meter-text" style="font-size:12px; color:var(--muted);">गिनती हो रही है...</span>
+        </div>
+        <div style="height:10px; background:#e5e7eb; border-radius:6px; margin-top:8px; overflow:hidden;">
+          <div id="storage-meter-bar" style="height:100%; width:0%; background:#16a34a; transition:width .4s;"></div>
+        </div>
+        <div id="storage-meter-note" style="font-size:11.5px; color:var(--muted); margin-top:6px;"></div>
+      </div>
       <div id="admin-orders-list">Loading orders...</div>
     </div>
 
@@ -269,6 +281,18 @@
     </div>
 
     <!-- 6. SETTINGS -->
+    <div id="tab-maintenance" class="card hidden">
+      <h3 style="margin-bottom:10px;">🛠 मेंटेनेंस मोड (Maintenance Switch)</h3>
+      <div class="switch-row">
+        <div><strong>ऐप को मेंटेनेंस मोड में डालें</strong><div style="font-size:12px; color:var(--muted);">चालू करते ही customers को "मेंटेनेंस चल रहा है" वाली स्क्रीन दिखेगी और कोई ऑर्डर नहीं कर पाएगा। बड़े बदलाव करते वक़्त चालू करें, काम खत्म होने पर बंद करें।</div></div>
+        <input type="checkbox" id="toggle-maintenance" class="switch-toggle" />
+      </div>
+      <label>मेंटेनेंस का मैसेज (customer को दिखेगा)</label>
+      <input type="text" id="set-maintenance-msg" placeholder="थोड़ी देर में वापस आते हैं!" />
+      <button class="btn" id="btn-save-maintenance" style="margin-top:10px;">सेव करें</button>
+      <div id="maintenance-msg" style="margin-top:8px; font-weight:700;"></div>
+    </div>
+
     <div id="tab-settings" class="card hidden">
       <h3 style="margin-bottom:10px;">पेमेंट स्विच (Pay Now & COD Control)</h3>
       <div class="switch-row">
@@ -285,8 +309,8 @@
       <input type="text" id="set-upi-id" placeholder="example@okaxis" />
       <label>Payee Name</label>
       <input type="text" id="set-upi-name" placeholder="Momo Adda" />
-      <label>Remote Order Distance Threshold (km)</label>
-      <input type="number" id="set-remote-km" value="7" />
+      <label>Remote Order: Madhuban Sweets से कितने km बाहर</label>
+      <input type="number" id="set-remote-km" value="3" />
       <button class="btn btn-green" id="btn-save-settings" style="margin-top:12px;">Save All Settings</button>
       <div id="settings-msg" style="margin-top:8px;"></div>
     </div>
@@ -311,6 +335,17 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+
+  // Security: escape any customer-entered text before putting it into HTML
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  // Only allow http/https links (blocks javascript: links)
+  function safeUrl(u) {
+    return /^https?:\/\//i.test(String(u || "")) ? esc(u) : "#";
+  }
 
   const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000;
   const ORDER_STAGES = [
@@ -360,7 +395,7 @@
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      ["orders", "customers", "fraud", "shops", "products", "roads", "settings", "support"].forEach(t => {
+      ["orders", "customers", "fraud", "shops", "products", "roads", "settings", "support", "maintenance"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== btn.dataset.tab);
       });
     });
@@ -441,18 +476,62 @@
   document.getElementById("btn-cleanup-media").onclick = runMediaCleanup;
   document.getElementById("btn-banner-cleanup").onclick = runMediaCleanup;
 
+
+  // ---- Storage meter: estimates how much space order media (voice notes + screenshots) uses ----
+  const FREE_LIMIT_BYTES = 1024 * 1024 * 1024;   // 1 GiB Firestore free quota
+  const WARN_BYTES = 500 * 1024 * 1024;          // yellow from 500 MB
+  const DANGER_BYTES = 800 * 1024 * 1024;        // red from 800 MB
+  function approxBytes(v) { return typeof v === "string" ? v.length : 0; }  // Base64 text: 1 char ~ 1 byte
+  function updateStorageMeter(orders) {
+    let mediaBytes = 0, otherBytes = 0, withMedia = 0;
+    orders.forEach(o => {
+      const v = approxBytes(o.orderVoiceNoteBase64);
+      const s = approxBytes(o.payment && o.payment.screenshotBase64);
+      mediaBytes += v + s;
+      if (v + s > 0) withMedia++;
+      otherBytes += 3000;   // rough size of the text part of one order
+    });
+    const total = mediaBytes + otherBytes;
+    const mb = n => (n / (1024 * 1024)).toFixed(1);
+    const pct = Math.min(100, (total / FREE_LIMIT_BYTES) * 100);
+    const bar = document.getElementById("storage-meter-bar");
+    const txt = document.getElementById("storage-meter-text");
+    const note = document.getElementById("storage-meter-note");
+    if (!bar) return;
+    bar.style.width = pct.toFixed(1) + "%";
+    bar.style.background = total >= DANGER_BYTES ? "#dc2626" : (total >= WARN_BYTES ? "#f59e0b" : "#16a34a");
+    txt.textContent = `ऑर्डर्स करीब ${mb(total)} MB / 1024 MB (${pct.toFixed(1)}%)`;
+    let msg = `${withMedia} ऑर्डर्स में वॉइस नोट/स्क्रीनशॉट पड़ा है (करीब ${mb(mediaBytes)} MB)।`;
+    if (total >= DANGER_BYTES) msg = "🚨 खतरा! स्टोरेज लगभग भर गया है। अभी Clean Voice Notes & Screenshots दबाएं। " + msg;
+    else if (total >= WARN_BYTES) msg = "⚠️ आधे से ज़्यादा भर चुका है, जल्दी क्लीनअप करें। " + msg;
+    note.textContent = msg + " (यह सिर्फ ऑर्डर्स का अंदाज़ा है; पूरा आँकड़ा Firebase Console के Usage टैब में देखें।)";
+    // also push a red banner at the top if dangerous
+    const banner = document.getElementById("cleanup-reminder-banner");
+    if (total >= WARN_BYTES && banner) {
+      document.getElementById("cleanup-reminder-text").textContent = total >= DANGER_BYTES
+        ? "स्टोरेज 800 MB पार कर गया है! तुरंत क्लीनअप करें, वरना ऐप रुक सकता है।"
+        : "स्टोरेज 500 MB पार कर गया है, कृपया क्लीनअप करें।";
+      banner.classList.remove("hidden");
+    }
+  }
+  let ordersUnsubAdmin = null;
   function loadOrders() {
-    onSnapshot(collection(db, "orders"), (snap) => {
+    if (ordersUnsubAdmin) ordersUnsubAdmin();
+    ordersUnsubAdmin = onSnapshot(collection(db, "orders"), (snap) => {
       const box = document.getElementById("admin-orders-list");
       const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (b.serverCreatedAt?.seconds || 0) - (a.serverCreatedAt?.seconds || 0));
+      updateStorageMeter(orders);
       if (!orders.length) { box.innerHTML = `<p style="color:var(--muted);">कोई ऑर्डर नहीं है।</p>`; return; }
-      box.innerHTML = orders.map(o => {
+      const hiddenCount = Math.max(0, orders.length - 100);
+      box.innerHTML = (hiddenCount ? `<p style="color:var(--muted); font-size:12px;">सिर्फ़ ताज़े 100 ऑर्डर दिख रहे हैं (${hiddenCount} पुराने छिपे हैं)।</p>` : "") + orders.slice(0, 100).map(o => {
         const stage = o.stageIndex || 0;
         const mismatchTag = o.ocrVerificationFlag
-          ? `<div class="alert-box" style="margin-top:6px;">⚠ वेरीफाई करना होगा: ${o.ocrVerificationNote || "स्क्रीनशॉट मिसमैच"}</div>` : "";
+          ? `<div class="alert-box" style="margin-top:6px;">⚠ वेरीफाई करना होगा: ${esc(o.ocrVerificationNote || "स्क्रीनशॉट मिसमैच")}</div>` : "";
         const pinMismatchTag = o.address?.mapPinMismatchStatus === "minor"
-          ? `<span class="badge badge-amber">Minor Pin Mismatch (${o.address.mapDetectedPincode || ""})</span>` : "";
+          ? `<span class="badge badge-amber">Minor Pin Mismatch (${esc(o.address.mapDetectedPincode || "")})</span>` : "";
+        const dupTag = o.duplicateUtr
+          ? `<div style="margin-top:6px; background:#fee2e2; border:2px solid #dc2626; color:#991b1b; padding:8px 10px; border-radius:8px; font-weight:700; font-size:13px;">🚨 DUPLICATE UTR! यह पेमेंट नंबर पहले भी इस्तेमाल हो चुका है। ${o.duplicateOfOrderId ? `पुराना ऑर्डर: #${esc(String(o.duplicateOfOrderId).slice(-6).toUpperCase())}` : ""}<br/><span style="font-weight:600;">इस ऑर्डर को आगे मत बढ़ाइए, पहले बैंक में पेमेंट जाँचें।</span></div>` : "";
         const payBadge = o.paymentMethod === "COD"
           ? `<span class="badge badge-amber">COD</span>` : `<span class="badge badge-blue">Pay Now</span>`;
 
@@ -463,42 +542,43 @@
           : `<span style="font-size:12px; color:var(--muted);">Delivery Map Pin: Not available</span>`;
 
         const gmapsSharedLink = o.address?.gmapsLink
-          ? `<a href="${o.address.gmapsLink}" target="_blank" style="font-size:12px; color:#7c3aed; font-weight:600;">🔗 Google Maps Shared Link</a>` : "";
+          ? `<a href="${safeUrl(o.address.gmapsLink)}" target="_blank" style="font-size:12px; color:#7c3aed; font-weight:600;">🔗 Google Maps Shared Link</a>` : "";
 
         const devLoc = o.liveDeviceLocation;
         const deviceLocHtml = (devLoc && devLoc.lat != null && devLoc.lng != null)
-          ? `<a href="https://www.google.com/maps?q=${devLoc.lat},${devLoc.lng}" target="_blank" style="font-size:12px; color:#15803d; font-weight:600;">📱 Device Location (at order time)</a>`
+          ? `<a href="https://www.google.com/maps?q=${esc(devLoc.lat)},${esc(devLoc.lng)}" target="_blank" style="font-size:12px; color:#15803d; font-weight:600;">📱 Device Location (at order time)</a>`
           : `<span style="font-size:12px; color:var(--muted);">📱 Device Location: Not available</span>`;
 
         const shopGroupsHtml = (o.shopGroups && o.shopGroups.length)
           ? o.shopGroups.map(g => `
               <div class="shop-group-box">
-                <div class="shop-group-title"><span>🏪 ${g.shopName}</span><span>Subtotal: ₹${g.subtotal}</span></div>
-                <div style="font-size:12px;">${(g.items || []).map(i => `${i.name} × ${i.qty} (₹${i.price * i.qty})`).join(" &nbsp;|&nbsp; ")}</div>
+                <div class="shop-group-title"><span>🏪 ${esc(g.shopName)}</span><span>Subtotal: ₹${esc(g.subtotal)}</span></div>
+                <div style="font-size:12px;">${(g.items || []).map(i => `${esc(i.name)} × ${esc(i.qty)} (₹${i.price * i.qty})`).join(" &nbsp;|&nbsp; ")}</div>
               </div>`).join("")
-          : `<div style="font-size:12px; margin:4px 0;">${(o.items || []).map(i => `${i.name} × ${i.qty}`).join(", ")}</div>`;
+          : `<div style="font-size:12px; margin:4px 0;">${(o.items || []).map(i => `${esc(i.name)} × ${esc(i.qty)}`).join(", ")}</div>`;
 
         return `
           <div class="item-row">
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
               <div>
-                <strong>#${o.id.slice(-6).toUpperCase()}</strong> • ${o.customerName || ""} (${o.customerPhone || ""})
+                <strong>#${o.id.slice(-6).toUpperCase()}</strong> • ${esc(o.customerName || "")} (${esc(o.customerPhone || "")})
                 ${payBadge} ${pinMismatchTag}
-                ${o.isRemoteOrder ? `<span class="badge badge-red">Remote Order (${o.distanceKm} km)</span>` : ""}
+                ${o.isRemoteOrder ? `<span class="badge badge-red">Remote Order (${esc(o.distanceKm)} km)</span>` : ""}${o.deviceDistanceKm > 2 ? ` <span class="badge badge-red">फ़ोन पिन से ${esc(o.deviceDistanceKm)} km दूर</span>` : ""}
               </div>
-              <strong>Grand Total: ₹${o.total}</strong>
+              <strong>Grand Total: ₹${esc(o.total)}</strong>
             </div>
+            ${dupTag}
             ${shopGroupsHtml}
             <div style="font-size:12px; color:var(--muted); margin-top:6px;">
-              📍 <strong>${o.address?.tag || "Home"}:</strong> ${o.address?.road || ""}, ${o.address?.area || ""}, ${o.address?.district || ""} (${o.address?.pincode || ""}) — ${o.address?.detail || ""}
+              📍 <strong>${esc(o.address?.tag || "Home")}:</strong> ${esc(o.address?.road || "")}, ${esc(o.address?.area || "")}, ${esc(o.address?.district || "")} (${esc(o.address?.pincode || "")}) — ${esc(o.address?.detail || "")}
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:6px;">
               ${deliveryMapLink} ${gmapsSharedLink} ${deviceLocHtml}
             </div>
-            ${o.orderIp ? `<div style="margin-top:6px; font-size:11.5px; color:#4b5563; background:#f3f4f6; padding:5px 8px; border-radius:6px;">🌐 <strong>Order IP:</strong> ${o.orderIp}</div>` : ""}
-            ${o.orderVoiceNoteBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">🎙️ ऑर्डर वॉइस नोट:</strong><br/><audio controls src="${o.orderVoiceNoteBase64}" style="width:100%; max-width:340px; height:34px; margin-top:4px;"></audio></div>` : ""}
-            ${o.payment?.utr ? `<div style="font-size:12px; margin-top:4px;">UTR: <strong>${o.payment.utr}</strong> | Date: ${o.payment.ocrPaymentDate || "-"} | Time: ${o.payment.ocrPaymentTime || "-"}</div>` : ""}
-            ${o.payment?.screenshotBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">💳 पेमेंट स्क्रीनशॉट:</strong><img src="${o.payment.screenshotBase64}" class="shot-thumb" alt="Screenshot" /></div>` : ""}
+            ${o.orderIp ? `<div style="margin-top:6px; font-size:11.5px; color:#4b5563; background:#f3f4f6; padding:5px 8px; border-radius:6px;">🌐 <strong>Order IP:</strong> ${esc(o.orderIp)}</div>` : ""}
+            ${o.orderVoiceNoteBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">🎙️ ऑर्डर वॉइस नोट:</strong><br/><audio controls src="${esc(o.orderVoiceNoteBase64)}" style="width:100%; max-width:340px; height:34px; margin-top:4px;"></audio></div>` : ""}
+            ${o.payment?.utr ? `<div style="font-size:12px; margin-top:4px;">UTR: <strong>${o.payment.utr}</strong> | Date: ${esc(o.payment.ocrPaymentDate || "-")} | Time: ${esc(o.payment.ocrPaymentTime || "-")}</div>` : ""}
+            ${o.payment?.screenshotBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">💳 पेमेंट स्क्रीनशॉट:</strong><img src="${esc(o.payment.screenshotBase64)}" class="shot-thumb" alt="Screenshot" /></div>` : ""}
             ${mismatchTag}
             <div style="display:flex; gap:6px; margin-top:8px; align-items:center;">
               <select onchange="window.updateOrderStage('${o.id}', this.value)" style="max-width:240px;">
@@ -529,17 +609,17 @@
         if (!aSnap.empty) {
           addrHtml = aSnap.docs.map(ad => {
             const a = ad.data();
-            return `<div style="font-size:12px; margin-top:3px;">• <strong>${a.tag || "Home"}:</strong> ${a.area || ""}, ${a.road || ""}, ${a.district || ""} (${a.pincode || ""})</div>`;
+            return `<div style="font-size:12px; margin-top:3px;">• <strong>${esc(a.tag || "Home")}:</strong> ${esc(a.area || "")}, ${esc(a.road || "")}, ${esc(a.district || "")} (${esc(a.pincode || "")})</div>`;
           }).join("");
         }
       } catch (e) {}
       cards.push(`
         <div class="item-row">
           <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-            <div><strong>${u.fullName || "(नाम नहीं भरा)"}</strong> <span class="badge badge-blue">${u.email || d.id}</span></div>
+            <div><strong>${esc(u.fullName || "(नाम नहीं भरा)")}</strong> <span class="badge badge-blue">${esc(u.email || d.id)}</span></div>
             <button class="btn btn-sm" onclick="window.deleteCustomerAccount('${d.id}')">Delete Account</button>
           </div>
-          <div style="font-size:13px; margin-top:6px;">📞 ${u.primaryPhone || "-"} | 2: ${u.phone2 || "-"} | 3: ${u.phone3 || "-"} | DOB: ${u.dob || "-"}</div>
+          <div style="font-size:13px; margin-top:6px;">📞 ${esc(u.primaryPhone || "-")} | 2: ${esc(u.phone2 || "-")} | 3: ${esc(u.phone3 || "-")} | DOB: ${esc(u.dob || "-")}</div>
           <div style="margin-top:6px; background:#fff; padding:8px; border-radius:8px; border:1px solid var(--border);">${addrHtml}</div>
         </div>`);
     }
@@ -556,9 +636,13 @@
         .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       if (!items.length) { box.innerHTML = `<p style="color:var(--muted);">कोई फ्रॉड अलर्ट नहीं है।</p>`; return; }
       box.innerHTML = items.map(f => `
-        <div class="alert-box">
-          <strong>${f.type || "ALERT"}</strong> — ${f.customerName || ""} (${f.customerPhone || ""})
-          <div>UTR: <strong>${f.attemptedUtr || "-"}</strong> ${f.note ? `| ${f.note}` : ""}</div>
+        <div class="alert-box" ${f.type === "DUPLICATE_UTR" ? 'style="background:#fee2e2; border:2px solid #dc2626;"' : ""}>
+          <strong>${f.type === "DUPLICATE_UTR" ? "🚨 " : ""}${esc(f.type || "ALERT")}</strong> — ${esc(f.customerName || "")} (${esc(f.customerPhone || "")})
+          ${f.customerEmail ? `<div>📧 ${esc(f.customerEmail)}</div>` : ""}
+          ${f.userId ? `<div style="font-size:11.5px;">User ID: ${esc(f.userId)}</div>` : ""}
+          <div>UTR: <strong>${esc(f.attemptedUtr || "-")}</strong> ${f.note ? `| ${esc(f.note)}` : ""}</div>
+          ${f.orderId ? `<div style="font-size:12px;">यह ऑर्डर: #${esc(String(f.orderId).slice(-6).toUpperCase())}</div>` : ""}
+          ${f.previousOrderId ? `<div style="font-size:12px;">यही UTR पहले इस ऑर्डर में: #${esc(String(f.previousOrderId).slice(-6).toUpperCase())}</div>` : ""}
           <button class="btn btn-sm btn-gray" style="margin-top:6px;" onclick="window.dismissFraud('${f.id}')">Dismiss</button>
         </div>`).join("");
     });
@@ -603,9 +687,9 @@
             <div style="display:flex; gap:10px; align-items:center;">
               ${s.bannerBase64 ? `<img src="${s.bannerBase64}" style="width:76px; height:44px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" />` : ""}
               <div>
-                <strong>🏪 ${s.name}</strong> <span class="badge ${isOpen ? "badge-green" : "badge-red"}">${isOpen ? "OPEN" : "CLOSED"}</span>
-                ${s.description ? `<div style="font-size:12px; color:#374151; margin-top:4px; white-space:pre-line;">${s.description}</div>` : ""}
-                <div style="font-size:12px; color:var(--muted); margin-top:4px;">${s.location ? `📍 ${s.location}` : ""} ${s.timing ? ` • 🕒 ${s.timing}` : ""}</div>
+                <strong>🏪 ${esc(s.name)}</strong> <span class="badge ${isOpen ? "badge-green" : "badge-red"}">${isOpen ? "OPEN" : "CLOSED"}</span>
+                ${s.description ? `<div style="font-size:12px; color:#374151; margin-top:4px; white-space:pre-line;">${esc(s.description)}</div>` : ""}
+                <div style="font-size:12px; color:var(--muted); margin-top:4px;">${s.location ? `📍 ${esc(s.location)}` : ""} ${s.timing ? ` • 🕒 ${esc(s.timing)}` : ""}</div>
               </div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -616,7 +700,7 @@
           </div>
         </div>`;
     }).join("");
-    dropSel.innerHTML = `<option value="">-- शॉप चुनें (Select Shop) --</option>` + adminShops.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+    dropSel.innerHTML = `<option value="">-- शॉप चुनें (Select Shop) --</option>` + adminShops.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
     if (prevVal && adminShops.some(s => s.id === prevVal)) dropSel.value = prevVal;
   }
 
@@ -709,10 +793,10 @@
           <div style="display:flex; gap:10px; align-items:center;">
             ${p.imageBase64 ? `<img src="${p.imageBase64}" class="prod-thumb-sm" />` : ""}
             <div>
-              <strong>${p.name}</strong> — ₹${p.price}
-              <span class="badge badge-blue">${p.category}</span>
+              <strong>${esc(p.name)}</strong> — ₹${p.price}
+              <span class="badge badge-blue">${esc(p.category)}</span>
               <span class="badge ${inStock ? "badge-green" : "badge-red"}">${inStock ? "In Stock" : "Out of Stock"}</span>
-              ${p.description ? `<div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${p.description}</div>` : ""}
+              ${p.description ? `<div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${esc(p.description)}</div>` : ""}
             </div>
           </div>
           <div style="display:flex; gap:6px;">
@@ -801,22 +885,41 @@
       const d = sDoc.data();
       document.getElementById("toggle-paynow").checked = d.enablePayNow !== false;
       document.getElementById("toggle-cod").checked = d.enableCOD !== false;
+      document.getElementById("toggle-maintenance").checked = d.maintenanceMode === true;
+      document.getElementById("set-maintenance-msg").value = d.maintenanceMessage || "";
       document.getElementById("set-upi-id").value = d.upiId || "";
       document.getElementById("set-upi-name").value = d.upiPayeeName || "Momo Adda";
-      document.getElementById("set-remote-km").value = d.remoteOrderThresholdKm || 7;
+      document.getElementById("set-remote-km").value = d.remoteOrderThresholdKm || 3;
     }
   }
   document.getElementById("btn-save-settings").onclick = async () => {
     await setDoc(doc(db, "settings", "store"), {
       enablePayNow: document.getElementById("toggle-paynow").checked,
       enableCOD: document.getElementById("toggle-cod").checked,
+      maintenanceMode: document.getElementById("toggle-maintenance").checked,
+      maintenanceMessage: document.getElementById("set-maintenance-msg").value.trim(),
       upiId: document.getElementById("set-upi-id").value.trim(),
       upiPayeeName: document.getElementById("set-upi-name").value.trim() || "Momo Adda",
-      remoteOrderThresholdKm: Number(document.getElementById("set-remote-km").value) || 7,
+      remoteOrderThresholdKm: Number(document.getElementById("set-remote-km").value) || 3,
       updatedAt: serverTimestamp()
     }, { merge: true });
     document.getElementById("settings-msg").innerHTML = `<span style="color:var(--green); font-weight:700;">✔ सेटिंग्स सेव हो गईं!</span>`;
   };
+
+  // MAINTENANCE: switch saves immediately
+  async function saveMaintenance() {
+    const on = document.getElementById("toggle-maintenance").checked;
+    const msg = document.getElementById("maintenance-msg");
+    try {
+      await setDoc(doc(db, "settings", "store"), {
+        maintenanceMode: on,
+        maintenanceMessage: document.getElementById("set-maintenance-msg").value.trim()
+      }, { merge: true });
+      msg.textContent = on ? "🔴 मेंटेनेंस चालू है, customer ऐप बंद है।" : "🟢 मेंटेनेंस बंद है, ऐप चालू है।";
+    } catch (e) { msg.textContent = "सेव नहीं हुआ: " + e.message; }
+  }
+  document.getElementById("toggle-maintenance").onchange = saveMaintenance;
+  document.getElementById("btn-save-maintenance").onclick = saveMaintenance;
 
   // SUPPORT
   function loadTickets() {
@@ -827,8 +930,8 @@
       if (!list.length) { box.innerHTML = `<p style="color:var(--muted);">कोई सपोर्ट टिकट नहीं है।</p>`; return; }
       box.innerHTML = list.map(t => `
         <div class="item-row">
-          <strong>${t.subject || "Help"}</strong> — ${t.customerName || ""} (${t.customerPhone || ""})
-          <div style="font-size:13px; margin-top:4px;">${t.message || ""}</div>
+          <strong>${esc(t.subject || "Help")}</strong> — ${esc(t.customerName || "")} (${esc(t.customerPhone || "")})
+          <div style="font-size:13px; margin-top:4px;">${esc(t.message || "")}</div>
           <button class="btn btn-sm btn-green" style="margin-top:6px;" onclick="window.closeTicket('${t.id}')">Mark Resolved</button>
         </div>`).join("");
     });

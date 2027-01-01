@@ -18,8 +18,8 @@ export const ADMIN_EMAILS = [
 // Default Store Settings (overridden by Firestore settings/store if present)
 export const DEFAULT_STORE_SETTINGS = {
   upiId: "chacha.g@ybl",
-  upiPayeeName: "na",
-  remoteOrderThresholdKm: 2,
+  upiPayeeName: "Momo Adda",
+  remoteOrderThresholdKm: 3,
   enablePayNow: true,
   enableCOD: true
 };
@@ -28,5 +28,5 @@ export const DEFAULT_STORE_SETTINGS = {
 export const LOCAL_CENTER = {
   lat: 25.2104936,
   lng: 83.8092923,
-  deliveryRadiusKm: 2
+  deliveryRadiusKm: 4
 };

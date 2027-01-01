@@ -1,3 +1,21 @@
+v17 CHANGES (review fixes)
+==========================
+- FIXED: missing "try" in Sign Up (index.html would not load at all).
+- Voice note auto-stops at 25 seconds (shows seconds left).
+- Security: customer-entered text is escaped in admin + customer pages (XSS fix); only http/https map links allowed.
+- Firestore rules: stricter order create check + UTR must be 12 digits and belong to the user.
+  (PUBLISH the new firestore.rules in Firebase Console -> Firestore -> Rules.)
+- FIXED: admin saving any setting no longer resets the customer from COD back to Pay Now.
+- NEW: Maintenance switch in Admin -> Settings (customers see a maintenance screen, orders blocked).
+- NEW: Live price - cart total updates instantly when admin changes a price, with a notice.
+- Payment Date/Time from screenshot are now info only (no longer raise the "verify" flag).
+- NEW: Storage meter in Admin -> Orders (green/yellow/red + top banner at 500 MB / 800 MB).
+- Default UPI payee name changed from "na" to "Momo Adda".
+- Duplicate UTR: order is accepted, admin gets a red alert with name, phone, email, user ID.
+- Admin order list shows latest 100 orders.
+- Delivery radius 4 km around Madhuban Sweets; remote order = pin more than 3 km from there.
+- storage.rules and lifecycle.json kept for future use (app does not use Firebase Storage yet).
+
 MOMO ADDA - COMPLETE FINAL PACKAGE (v16)
 =========================================
 Includes ALL 7 files required to run Momo Adda independently:

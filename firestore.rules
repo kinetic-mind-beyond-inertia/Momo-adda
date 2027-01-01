@@ -39,6 +39,7 @@ service cloud.firestore {
       allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
       allow create: if isSignedIn() && request.auth.uid == userId;
       allow update: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      // (users can only touch their own document; admin can read/update/delete)
       allow delete: if isAdmin();
 
       match /addresses/{addrId} {
@@ -52,14 +53,21 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.stageIndex == 0
-        && request.resource.data.total > 0;
+        && request.resource.data.status == "active"
+        && request.resource.data.total is number
+        && request.resource.data.total > 0
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.paymentMethod in ["Pay Now", "COD"];
       allow update: if isAdmin();
       allow delete: if isAdmin();
     }
 
     match /used_utrs/{utr} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn() && !exists(/databases/$(database)/documents/used_utrs/$(utr));
+      allow create: if isSignedIn()
+        && utr.matches("^[0-9]{12}$")
+        && request.resource.data.userId == request.auth.uid;
       allow update, delete: if isAdmin();
     }
 
