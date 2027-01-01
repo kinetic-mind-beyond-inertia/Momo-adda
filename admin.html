@@ -69,14 +69,23 @@
     }
     .pwd-toggle-btn:focus { outline: none; }
 
+
+    /* v24 Reviews & Product Stats Styles */
+    .stat-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .stat-card { background: #f9fafb; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--text); }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .fb-chip-ro { display: inline-block; background: #fff; border: 1px solid #d1d5db; border-radius: 14px; padding: 2px 8px; font-size: 11px; font-weight: 600; margin: 2px 3px 2px 0; color: #374151; }
+    .rating-override-bar { margin-top: 8px; padding: 8px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+    .rating-override-bar input { width: 88px; padding: 5px 7px; font-size: 12px; }
   </style>
 </head>
 <body>
 
 <header>
   <div>
-    <strong>MOMO ADDA — Admin Panel</strong>
-    <div style="font-size:11px; opacity:0.8;">परसथुआ, रोहतास</div>
+    <strong>MOMO ADDA &#x2014; Admin Panel</strong>
+    <div style="font-size:11px; opacity:0.8;">&#x92A;&#x930;&#x938;&#x925;&#x941;&#x906;, &#x930;&#x94B;&#x939;&#x924;&#x93E;&#x938;</div>
   </div>
   <div>
     <span id="admin-email-label" style="font-size:12px; margin-right:8px;"></span>
@@ -92,7 +101,7 @@
     <label>Password</label>
     <div class="pwd-wrap">
         <input type="password" id="admin-pass" placeholder="Password" />
-        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('admin-pass', this)" aria-label="Show password">👁️</button>
+        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('admin-pass', this)" aria-label="Show password">&#x1F441;&#xFE0F;</button>
       </div>
     <button class="btn" id="btn-admin-login" style="width:100%; margin-top:12px;">Login to Admin Panel</button>
     <div id="admin-login-msg" style="margin-top:8px;"></div>
@@ -101,23 +110,25 @@
   <div id="admin-app" class="hidden">
     <div id="cleanup-reminder-banner" class="reminder-box hidden">
       <div>
-        <strong>⚠️ Storage Cleanup Reminder:</strong>
-        <span id="cleanup-reminder-text">आखिरी क्लीनअप को 10 दिन हो चुके हैं!</span>
+        <strong>&#x26A0;&#xFE0F; Storage Cleanup Reminder:</strong>
+        <span id="cleanup-reminder-text">&#x906;&#x916;&#x93F;&#x930;&#x940; &#x915;&#x94D;&#x932;&#x940;&#x928;&#x905;&#x92A; &#x915;&#x94B; 10 &#x926;&#x93F;&#x928; &#x939;&#x94B; &#x91A;&#x941;&#x915;&#x947; &#x939;&#x948;&#x902;!</span>
       </div>
       <button class="btn btn-sm" id="btn-banner-cleanup">Clean Now</button>
     </div>
 
-    <div style="font-size:11px; color:#6b7280;">Version v21</div>
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="orders">📦 Orders</button>
-      <button class="tab-btn" data-tab="maintenance">🛠 Maintenance</button>
-      <button class="tab-btn" data-tab="customers">👥 Customers (<span id="cust-count-badge">0</span>)</button>
-      <button class="tab-btn" data-tab="fraud">🚨 Fraud Alerts (<span id="fraud-count">0</span>)</button>
-      <button class="tab-btn" data-tab="shops">🏪 Create Shop</button>
-      <button class="tab-btn" data-tab="products">🥟 Products & Menu</button>
-      <button class="tab-btn" data-tab="roads">🛣 Roads & Pincodes</button>
-      <button class="tab-btn" data-tab="settings">⚙ Payment & UPI Switches</button>
-      <button class="tab-btn" data-tab="support">📞 Support Tickets</button>
+    <div style="font-size:11px; color:#6b7280;">Version v26</div>
+    <div class="tabs" id="admin-main-tabs">
+      <button class="tab-btn active" data-tab="orders">&#x1F4E6; Orders</button>
+      <button class="tab-btn" data-tab="offers">&#x1F3F7;&#xFE0F; Create Offers</button>
+      <button class="tab-btn" data-tab="reviews">&#x2B50; Reviews (<span id="reviews-count-badge">0</span>)</button>
+      <button class="tab-btn" data-tab="maintenance">&#x1F6E0; Maintenance</button>
+      <button class="tab-btn" data-tab="customers">&#x1F465; Customers (<span id="cust-count-badge">0</span>)</button>
+      <button class="tab-btn" data-tab="fraud">&#x1F6A8; Fraud Alerts (<span id="fraud-count">0</span>)</button>
+      <button class="tab-btn" data-tab="shops">&#x1F3EA; Create Shop</button>
+      <button class="tab-btn" data-tab="products">&#x1F95F; Products & Menu</button>
+      <button class="tab-btn" data-tab="roads">&#x1F6E3; Roads & Pincodes</button>
+      <button class="tab-btn" data-tab="settings">&#x2699; Payment & UPI Switches</button>
+      <button class="tab-btn" data-tab="support">&#x1F4DE; Support Tickets</button>
     </div>
 
     <!-- 1. ORDERS -->
@@ -125,18 +136,18 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <div>
           <h3>All Orders</h3>
-          <div style="font-size:12px; color:var(--muted);" id="last-cleanup-label">आखिरी क्लीनअप: अभी तक नहीं हुआ</div>
+          <div style="font-size:12px; color:var(--muted);" id="last-cleanup-label">&#x906;&#x916;&#x93F;&#x930;&#x940; &#x915;&#x94D;&#x932;&#x940;&#x928;&#x905;&#x92A;: &#x905;&#x92D;&#x940; &#x924;&#x915; &#x928;&#x939;&#x940;&#x902; &#x939;&#x941;&#x906;</div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-sm" id="btn-cleanup-media">🧹 Clean Voice Notes & Screenshots</button>
+          <button class="btn btn-sm" id="btn-cleanup-media">&#x1F9F9; Clean Voice Notes & Screenshots</button>
           <button class="btn btn-sm btn-gray" id="btn-refresh-orders">Refresh</button>
         </div>
       </div>
       <div id="cleanup-msg" style="margin-bottom:8px;"></div>
       <div id="storage-meter" style="margin-bottom:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:#fff;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong style="font-size:13px;">💾 स्टोरेज मीटर (Firestore, फ्री लिमिट 1 GB)</strong>
-          <span id="storage-meter-text" style="font-size:12px; color:var(--muted);">गिनती हो रही है...</span>
+          <strong style="font-size:13px;">&#x1F4BE; &#x938;&#x94D;&#x91F;&#x94B;&#x930;&#x947;&#x91C; &#x92E;&#x940;&#x91F;&#x930; (Firestore, &#x92B;&#x94D;&#x930;&#x940; &#x932;&#x93F;&#x92E;&#x93F;&#x91F; 1 GB)</strong>
+          <span id="storage-meter-text" style="font-size:12px; color:var(--muted);">&#x917;&#x93F;&#x928;&#x924;&#x940; &#x939;&#x94B; &#x930;&#x939;&#x940; &#x939;&#x948;...</span>
         </div>
         <div style="height:10px; background:#e5e7eb; border-radius:6px; margin-top:8px; overflow:hidden;">
           <div id="storage-meter-bar" style="height:100%; width:0%; background:#16a34a; transition:width .4s;"></div>
@@ -148,10 +159,14 @@
 
     <!-- 2. CUSTOMERS -->
     <div id="tab-customers" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3>कुल कस्टमर्स (Total Customers: <span id="total-customers-num">0</span>)</h3>
-        <button class="btn btn-sm btn-gray" id="btn-refresh-customers">Refresh</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h3>&#x915;&#x941;&#x932; &#x915;&#x938;&#x94D;&#x91F;&#x92E;&#x930;&#x94D;&#x938; (Total Customers: <span id="total-customers-num">0</span>)</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-green" id="btn-sync-phone-login">&#x1F504; Sync Phone Login</button>
+          <button class="btn btn-sm btn-gray" id="btn-refresh-customers">Refresh</button>
+        </div>
       </div>
+      <div id="cust-sync-msg" style="margin-bottom:8px;"></div>
       <div id="admin-customers-list">Loading customers...</div>
     </div>
 
@@ -163,47 +178,47 @@
 
     <!-- 3B. CREATE SHOP -->
     <div id="tab-shops" class="card hidden">
-      <h3 style="margin-bottom:8px;">🏪 Create / Edit / Manage Shops</h3>
+      <h3 style="margin-bottom:8px;">&#x1F3EA; Create / Edit / Manage Shops</h3>
       <input type="hidden" id="edit-shop-id" />
       <div class="row-2">
         <div>
           <label>Shop Name *</label>
-          <input type="text" id="new-shop-name" placeholder="उदाहरण: Momo Adda Shop 1" />
+          <input type="text" id="new-shop-name" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: Momo Adda Shop 1" />
         </div>
         <div>
           <label>Shop Location / Landmark</label>
-          <input type="text" id="new-shop-location" placeholder="उदाहरण: परसथुआ मेन बाजार" />
+          <input type="text" id="new-shop-location" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: &#x92A;&#x930;&#x938;&#x925;&#x941;&#x906; &#x92E;&#x947;&#x928; &#x92C;&#x93E;&#x91C;&#x93E;&#x930;" />
         </div>
       </div>
       <div class="row-2">
         <div>
           <label>Shop Timing</label>
-          <input type="text" id="new-shop-timing" placeholder="उदाहरण: शाम 4:00 से रात 10:00 बजे तक" />
+          <input type="text" id="new-shop-timing" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: &#x936;&#x93E;&#x92E; 4:00 &#x938;&#x947; &#x930;&#x93E;&#x924; 10:00 &#x92C;&#x91C;&#x947; &#x924;&#x915;" />
         </div>
         <div>
           <label>Status</label>
           <select id="new-shop-status">
-            <option value="open">OPEN (ऑर्डर चालू)</option>
-            <option value="closed">CLOSED (ऑर्डर बंद)</option>
+            <option value="open">OPEN (&#x911;&#x930;&#x94D;&#x921;&#x930; &#x91A;&#x93E;&#x932;&#x942;)</option>
+            <option value="closed">CLOSED (&#x911;&#x930;&#x94D;&#x921;&#x930; &#x92C;&#x902;&#x926;)</option>
           </select>
         </div>
       </div>
-      <label>Shop Description (2–3 लाइन — क्या मिलता है / खासियत)</label>
-      <textarea id="new-shop-desc" rows="2" placeholder="स्पेशल स्टीम, फ्राइड और कुरकुरे मोमोज़ • प्योर वेज व नॉन-वेज उपलब्ध"></textarea>
+      <label>Shop Description (2&#x2013;3 &#x932;&#x93E;&#x907;&#x928; &#x2014; &#x915;&#x94D;&#x92F;&#x93E; &#x92E;&#x93F;&#x932;&#x924;&#x93E; &#x939;&#x948; / &#x916;&#x93E;&#x938;&#x93F;&#x92F;&#x924;)</label>
+      <textarea id="new-shop-desc" rows="2" placeholder="&#x938;&#x94D;&#x92A;&#x947;&#x936;&#x932; &#x938;&#x94D;&#x91F;&#x940;&#x92E;, &#x92B;&#x94D;&#x930;&#x93E;&#x907;&#x921; &#x914;&#x930; &#x915;&#x941;&#x930;&#x915;&#x941;&#x930;&#x947; &#x92E;&#x94B;&#x92E;&#x94B;&#x91C;&#x93C; &#x2022; &#x92A;&#x94D;&#x92F;&#x94B;&#x930; &#x935;&#x947;&#x91C; &#x935; &#x928;&#x949;&#x928;-&#x935;&#x947;&#x91C; &#x909;&#x92A;&#x932;&#x92C;&#x94D;&#x927;"></textarea>
       <div class="row-2">
         <div>
-          <label>Shop Banner Image (वैकल्पिक — चौड़ी फ़ोटो, ऑटो-कंप्रेस)</label>
+          <label>Shop Banner Image (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x2014; &#x91A;&#x94C;&#x921;&#x93C;&#x940; &#x92B;&#x93C;&#x94B;&#x91F;&#x94B;, &#x911;&#x91F;&#x94B;-&#x915;&#x902;&#x92A;&#x94D;&#x930;&#x947;&#x938;)</label>
           <input type="file" id="shop-banner-file" accept="image/*" />
           <div id="shop-banner-preview-wrap" class="hidden" style="margin-top:6px; display:flex; align-items:center; gap:8px;">
             <img id="shop-banner-preview" style="width:110px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" alt="Banner Preview" />
             <span id="shop-banner-size" style="font-size:11px; color:var(--muted);"></span>
-            <button type="button" class="btn btn-sm btn-gray" id="btn-clear-shop-banner">हटाएं</button>
+            <button type="button" class="btn btn-sm btn-gray" id="btn-clear-shop-banner">&#x939;&#x91F;&#x93E;&#x90F;&#x902;</button>
           </div>
         </div>
         <div>
-          <label>Banner Theme (अगर फ़ोटो न लगाएं)</label>
+          <label>Banner Theme (&#x905;&#x917;&#x930; &#x92B;&#x93C;&#x94B;&#x91F;&#x94B; &#x928; &#x932;&#x917;&#x93E;&#x90F;&#x902;)</label>
           <select id="new-shop-theme">
-            <option value="auto">Auto (नाम के हिसाब से)</option>
+            <option value="auto">Auto (&#x928;&#x93E;&#x92E; &#x915;&#x947; &#x939;&#x93F;&#x938;&#x93E;&#x92C; &#x938;&#x947;)</option>
             <option value="momo">Red-Orange (Momo / Fast Food)</option>
             <option value="farm">Green-Gold (Poultry / Egg / Farm)</option>
             <option value="grocery">Blue (Kirana / Grocery)</option>
@@ -223,29 +238,33 @@
 
     <!-- 4. PRODUCTS (Shop-wise + Description + Image Base64 + Edit + Stock Toggle) -->
     <div id="tab-products" class="card hidden">
-      <h3 style="margin-bottom:8px;">Add / Edit Products (Shop-wise)</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h3>Add / Edit Products (Shop-wise)</h3>
+        <button class="btn btn-sm btn-green" id="btn-sync-stats-prods">&#x1F504; Sync Order Counts &amp; Ratings</button>
+      </div>
+      <div id="prod-sync-msg" style="margin-bottom:6px;"></div>
       <label>1. Select Shop *</label>
       <select id="prod-shop-select" style="margin-bottom:10px;">
-        <option value="">-- पहले शॉप चुनें --</option>
+        <option value="">-- &#x92A;&#x939;&#x932;&#x947; &#x936;&#x949;&#x92A; &#x91A;&#x941;&#x928;&#x947;&#x902; --</option>
       </select>
       <input type="hidden" id="edit-prod-id" />
       <div class="row-3">
         <input type="text" id="prod-name" placeholder="Product Name" />
-        <input type="number" id="prod-price" placeholder="Price (₹)" />
+        <input type="number" id="prod-price" placeholder="MRP / Price (&#x20B9;)" />
         <select id="prod-cat">
           <option value="veg">Pure Veg</option>
           <option value="nonveg">Pure Non-Veg</option>
           <option value="egg">Veg + Egg</option>
         </select>
       </div>
-      <label>Product Description (वैकल्पिक — कितना पीस, वजन आदि)</label>
-      <input type="text" id="prod-desc" placeholder="उदाहरण: 8 पीस, लगभग 200 ग्राम • तीखी लाल चटनी और मेयोनीज़ के साथ" />
-      <label>Product Image (वैकल्पिक — ऑटो-कंप्रेस होकर ~30–50 KB Base64 में सेव होगी)</label>
+      <label>Product Description (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x2014; &#x915;&#x93F;&#x924;&#x928;&#x93E; &#x92A;&#x940;&#x938;, &#x935;&#x91C;&#x928; &#x906;&#x926;&#x93F;)</label>
+      <input type="text" id="prod-desc" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: 8 &#x92A;&#x940;&#x938;, &#x932;&#x917;&#x92D;&#x917; 200 &#x917;&#x94D;&#x930;&#x93E;&#x92E; &#x2022; &#x924;&#x940;&#x916;&#x940; &#x932;&#x93E;&#x932; &#x91A;&#x91F;&#x928;&#x940; &#x914;&#x930; &#x92E;&#x947;&#x92F;&#x94B;&#x928;&#x940;&#x91C;&#x93C; &#x915;&#x947; &#x938;&#x93E;&#x925;" />
+      <label>Product Image (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x2014; &#x911;&#x91F;&#x94B;-&#x915;&#x902;&#x92A;&#x94D;&#x930;&#x947;&#x938; &#x939;&#x94B;&#x915;&#x930; ~30&#x2013;50 KB Base64 &#x92E;&#x947;&#x902; &#x938;&#x947;&#x935; &#x939;&#x94B;&#x917;&#x940;)</label>
       <input type="file" id="prod-image-file" accept="image/*" />
       <div id="prod-image-preview-wrap" class="hidden" style="margin-top:6px; display:flex; align-items:center; gap:8px;">
         <img id="prod-image-preview" class="prod-thumb-sm" alt="Preview" />
         <span id="prod-image-size" style="font-size:11px; color:var(--muted);"></span>
-        <button type="button" class="btn btn-sm btn-gray" id="btn-clear-prod-img">हटाएं</button>
+        <button type="button" class="btn btn-sm btn-gray" id="btn-clear-prod-img">&#x939;&#x91F;&#x93E;&#x90F;&#x902;</button>
       </div>
 
       <div style="display:flex; gap:8px; margin-top:10px;">
@@ -255,7 +274,7 @@
       <div id="prod-msg" style="margin-top:8px;"></div>
       <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
       <h4 style="font-size:14px; margin-bottom:8px;" id="selected-shop-products-title">Products in Selected Shop</h4>
-      <div id="admin-products-list"><p style="color:var(--muted);">प्रोडक्ट्स देखने और जोड़ने के लिए ऊपर ड्रॉपडाउन से शॉप चुनें।</p></div>
+      <div id="admin-products-list"><p style="color:var(--muted);">&#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F;&#x94D;&#x938; &#x926;&#x947;&#x916;&#x928;&#x947; &#x914;&#x930; &#x91C;&#x94B;&#x921;&#x93C;&#x928;&#x947; &#x915;&#x947; &#x932;&#x93F;&#x90F; &#x90A;&#x92A;&#x930; &#x921;&#x94D;&#x930;&#x949;&#x92A;&#x921;&#x93E;&#x909;&#x928; &#x938;&#x947; &#x936;&#x949;&#x92A; &#x91A;&#x941;&#x928;&#x947;&#x902;&#x964;</p></div>
     </div>
 
     <!-- 5. ROADS & PINCODES -->
@@ -264,7 +283,7 @@
         <div>
           <h3>Dynamic Roads</h3>
           <div style="display:flex; gap:6px; margin-top:6px;">
-            <input type="text" id="new-road-name" placeholder="उदाहरण: सलथुआ रोड" />
+            <input type="text" id="new-road-name" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: &#x938;&#x932;&#x925;&#x941;&#x906; &#x930;&#x94B;&#x921;" />
             <button class="btn btn-sm btn-green" id="btn-add-road">Add</button>
           </div>
           <div id="admin-roads-list" style="margin-top:10px;"></div>
@@ -272,7 +291,7 @@
         <div>
           <h3>Serviceable Pincodes</h3>
           <div style="display:flex; gap:6px; margin-top:6px;">
-            <input type="text" id="new-pin" maxlength="6" placeholder="उदाहरण: 821108" />
+            <input type="text" id="new-pin" maxlength="6" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: 821108" />
             <button class="btn btn-sm btn-green" id="btn-add-pin">Add</button>
           </div>
           <div id="admin-pins-list" style="margin-top:10px;"></div>
@@ -282,25 +301,25 @@
 
     <!-- 6. SETTINGS -->
     <div id="tab-maintenance" class="card hidden">
-      <h3 style="margin-bottom:10px;">🛠 मेंटेनेंस मोड (Maintenance Switch)</h3>
+      <h3 style="margin-bottom:10px;">&#x1F6E0; &#x92E;&#x947;&#x902;&#x91F;&#x947;&#x928;&#x947;&#x902;&#x938; &#x92E;&#x94B;&#x921; (Maintenance Switch)</h3>
       <div class="switch-row">
-        <div><strong>ऐप को मेंटेनेंस मोड में डालें</strong><div style="font-size:12px; color:var(--muted);">चालू करते ही customers को "मेंटेनेंस चल रहा है" वाली स्क्रीन दिखेगी और कोई ऑर्डर नहीं कर पाएगा। बड़े बदलाव करते वक़्त चालू करें, काम खत्म होने पर बंद करें।</div></div>
+        <div><strong>&#x910;&#x92A; &#x915;&#x94B; &#x92E;&#x947;&#x902;&#x91F;&#x947;&#x928;&#x947;&#x902;&#x938; &#x92E;&#x94B;&#x921; &#x92E;&#x947;&#x902; &#x921;&#x93E;&#x932;&#x947;&#x902;</strong><div style="font-size:12px; color:var(--muted);">&#x91A;&#x93E;&#x932;&#x942; &#x915;&#x930;&#x924;&#x947; &#x939;&#x940; customers &#x915;&#x94B; "&#x92E;&#x947;&#x902;&#x91F;&#x947;&#x928;&#x947;&#x902;&#x938; &#x91A;&#x932; &#x930;&#x939;&#x93E; &#x939;&#x948;" &#x935;&#x93E;&#x932;&#x940; &#x938;&#x94D;&#x915;&#x94D;&#x930;&#x940;&#x928; &#x926;&#x93F;&#x916;&#x947;&#x917;&#x940; &#x914;&#x930; &#x915;&#x94B;&#x908; &#x911;&#x930;&#x94D;&#x921;&#x930; &#x928;&#x939;&#x940;&#x902; &#x915;&#x930; &#x92A;&#x93E;&#x90F;&#x917;&#x93E;&#x964; &#x92C;&#x921;&#x93C;&#x947; &#x92C;&#x926;&#x932;&#x93E;&#x935; &#x915;&#x930;&#x924;&#x947; &#x935;&#x915;&#x93C;&#x94D;&#x924; &#x91A;&#x93E;&#x932;&#x942; &#x915;&#x930;&#x947;&#x902;, &#x915;&#x93E;&#x92E; &#x916;&#x924;&#x94D;&#x92E; &#x939;&#x94B;&#x928;&#x947; &#x92A;&#x930; &#x92C;&#x902;&#x926; &#x915;&#x930;&#x947;&#x902;&#x964;</div></div>
         <input type="checkbox" id="toggle-maintenance" class="switch-toggle" />
       </div>
-      <label>मेंटेनेंस का मैसेज (customer को दिखेगा)</label>
-      <input type="text" id="set-maintenance-msg" placeholder="थोड़ी देर में वापस आते हैं!" />
-      <button class="btn" id="btn-save-maintenance" style="margin-top:10px;">सेव करें</button>
+      <label>&#x92E;&#x947;&#x902;&#x91F;&#x947;&#x928;&#x947;&#x902;&#x938; &#x915;&#x93E; &#x92E;&#x948;&#x938;&#x947;&#x91C; (customer &#x915;&#x94B; &#x926;&#x93F;&#x916;&#x947;&#x917;&#x93E;)</label>
+      <input type="text" id="set-maintenance-msg" placeholder="&#x925;&#x94B;&#x921;&#x93C;&#x940; &#x926;&#x947;&#x930; &#x92E;&#x947;&#x902; &#x935;&#x93E;&#x92A;&#x938; &#x906;&#x924;&#x947; &#x939;&#x948;&#x902;!" />
+      <button class="btn" id="btn-save-maintenance" style="margin-top:10px;">&#x938;&#x947;&#x935; &#x915;&#x930;&#x947;&#x902;</button>
       <div id="maintenance-msg" style="margin-top:8px; font-weight:700;"></div>
     </div>
 
     <div id="tab-settings" class="card hidden">
-      <h3 style="margin-bottom:10px;">पेमेंट स्विच (Pay Now & COD Control)</h3>
+      <h3 style="margin-bottom:10px;">&#x92A;&#x947;&#x92E;&#x947;&#x902;&#x91F; &#x938;&#x94D;&#x935;&#x93F;&#x91A; (Pay Now & COD Control)</h3>
       <div class="switch-row">
-        <div><strong>Pay Now (Online UPI / QR)</strong><div style="font-size:12px; color:var(--muted);">चालू रखने पर कस्टमर ऑनलाइन पेमेंट कर सकेंगे।</div></div>
+        <div><strong>Pay Now (Online UPI / QR)</strong><div style="font-size:12px; color:var(--muted);">&#x91A;&#x93E;&#x932;&#x942; &#x930;&#x916;&#x928;&#x947; &#x92A;&#x930; &#x915;&#x938;&#x94D;&#x91F;&#x92E;&#x930; &#x911;&#x928;&#x932;&#x93E;&#x907;&#x928; &#x92A;&#x947;&#x92E;&#x947;&#x902;&#x91F; &#x915;&#x930; &#x938;&#x915;&#x947;&#x902;&#x917;&#x947;&#x964;</div></div>
         <input type="checkbox" id="toggle-paynow" class="switch-toggle" checked />
       </div>
       <div class="switch-row">
-        <div><strong>COD (Cash on Delivery)</strong><div style="font-size:12px; color:var(--muted);">चालू रखने पर कस्टमर कैश ऑन डिलीवरी चुन सकेंगे।</div></div>
+        <div><strong>COD (Cash on Delivery)</strong><div style="font-size:12px; color:var(--muted);">&#x91A;&#x93E;&#x932;&#x942; &#x930;&#x916;&#x928;&#x947; &#x92A;&#x930; &#x915;&#x938;&#x94D;&#x91F;&#x92E;&#x930; &#x915;&#x948;&#x936; &#x911;&#x928; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x91A;&#x941;&#x928; &#x938;&#x915;&#x947;&#x902;&#x917;&#x947;&#x964;</div></div>
         <input type="checkbox" id="toggle-cod" class="switch-toggle" checked />
       </div>
       <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
@@ -309,7 +328,7 @@
       <input type="text" id="set-upi-id" placeholder="example@okaxis" />
       <label>Payee Name</label>
       <input type="text" id="set-upi-name" placeholder="Momo Adda" />
-      <label>Remote Order: Madhuban Sweets से कितने km बाहर</label>
+      <label>Remote Order: Madhuban Sweets &#x938;&#x947; &#x915;&#x93F;&#x924;&#x928;&#x947; km &#x92C;&#x93E;&#x939;&#x930;</label>
       <input type="number" id="set-remote-km" value="3" />
       <button class="btn btn-green" id="btn-save-settings" style="margin-top:12px;">Save All Settings</button>
       <div id="settings-msg" style="margin-top:8px;"></div>
@@ -320,6 +339,44 @@
       <h3 style="margin-bottom:8px;">Customer Support / Call-back Tickets</h3>
       <div id="admin-tickets-list"></div>
     </div>
+
+    <!-- 8. CREATE OFFERS (5% to 80%, step 5%, Shop Filter, Fast Local Refresh) -->
+    <div id="tab-offers" class="card hidden">
+      <h3 style="margin-bottom:6px;">&#x1F3F7;&#xFE0F; Create Offers (5% &#x938;&#x947; 80% &#x924;&#x915;)</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        &#x936;&#x949;&#x92A; &#x914;&#x930; &#x911;&#x92B;&#x930; &#x915;&#x948;&#x91F;&#x947;&#x917;&#x930;&#x940; &#x91A;&#x941;&#x928;&#x915;&#x930; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F;&#x94D;&#x938; &#x92A;&#x930; &#x90F;&#x915; &#x915;&#x94D;&#x932;&#x93F;&#x915; &#x92E;&#x947;&#x902; &#x921;&#x93F;&#x938;&#x94D;&#x915;&#x93E;&#x909;&#x902;&#x91F; &#x932;&#x917;&#x93E;&#x90F;&#x901; &#x92F;&#x93E; &#x939;&#x91F;&#x93E;&#x90F;&#x901;&#x964; &#x91C;&#x94B; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F; &#x915;&#x93F;&#x938;&#x940; &#x92D;&#x940; &#x911;&#x92B;&#x930; &#x915;&#x948;&#x91F;&#x947;&#x917;&#x930;&#x940; &#x92E;&#x947;&#x902; &#x928;&#x939;&#x940;&#x902; &#x939;&#x948;, &#x935;&#x939; &#x905;&#x92A;&#x928;&#x940; &#x905;&#x938;&#x932;&#x940; MRP &#x92A;&#x930; &#x939;&#x940; &#x930;&#x939;&#x947;&#x917;&#x93E;&#x964;
+      </p>
+      <label style="margin-top:0;">&#x936;&#x949;&#x92A; &#x92B;&#x93C;&#x93F;&#x932;&#x94D;&#x91F;&#x930; (Shop Filter)</label>
+      <select id="offer-shop-filter" style="margin-bottom:10px; max-width:340px;">
+        <option value="all">-- &#x938;&#x92D;&#x940; &#x936;&#x949;&#x92A;&#x94D;&#x938; (All Shops) --</option>
+      </select>
+      <div class="tabs" id="offer-sub-tabs" style="margin-bottom:12px;"></div>
+      <div id="admin-offers-list">&#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x93E; &#x939;&#x948;...</div>
+    </div>
+
+    <!-- 9. REVIEWS & RATINGS (v24) -->
+    <div id="tab-reviews" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <h3>&#x2B50; &#x915;&#x938;&#x94D;&#x91F;&#x92E;&#x930; &#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942; &#x914;&#x930; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917;&#x94D;&#x938; (Customer Reviews)</h3>
+          <div style="font-size:12px; color:var(--muted);">&#x938;&#x92D;&#x940; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930; &#x911;&#x930;&#x94D;&#x921;&#x930;&#x94D;&#x938; &#x915;&#x940; &#x905;&#x938;&#x932;&#x940; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x914;&#x930; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; &#x92F;&#x939;&#x93E;&#x901; &#x930;&#x93F;&#x92F;&#x932;-&#x91F;&#x93E;&#x907;&#x92E; &#x92E;&#x947;&#x902; &#x926;&#x93F;&#x916;&#x924;&#x940; &#x939;&#x948;&#x964;</div>
+        </div>
+        <button class="btn btn-sm btn-green" id="btn-sync-stats-reviews">&#x1F504; Sync Order Counts &amp; Ratings</button>
+      </div>
+      <div id="sync-stats-msg" style="margin-bottom:8px;"></div>
+      <div class="stat-grid-4">
+        <div class="stat-card"><div class="stat-val" id="rev-stat-total">0</div><div class="stat-lbl">&#x915;&#x941;&#x932; &#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942;</div></div>
+        <div class="stat-card"><div class="stat-val" id="rev-stat-del" style="color:#1d4ed8;">-</div><div class="stat-lbl">&#x914;&#x938;&#x924; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x2605;</div></div>
+        <div class="stat-card"><div class="stat-val" id="rev-stat-food" style="color:#15803d;">-</div><div class="stat-lbl">&#x914;&#x938;&#x924; &#x916;&#x93E;&#x928;&#x93E; &#x2605;</div></div>
+        <div class="stat-card"><div class="stat-val" id="rev-stat-low" style="color:#b91c1c;">0</div><div class="stat-lbl">&#x915;&#x92E; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; &#x905;&#x932;&#x930;&#x94D;&#x91F; (1&#x2605;&#x2013;2&#x2605;)</div></div>
+      </div>
+      <div class="tabs" id="review-filter-tabs" style="margin-bottom:10px;">
+        <button type="button" class="tab-btn active" data-rf="all">&#x938;&#x92D;&#x940; &#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942; (All)</button>
+        <button type="button" class="tab-btn" data-rf="low">&#x26A0;&#xFE0F; &#x915;&#x92E; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; (1&#x2605;&#x2013;2&#x2605;)</button>
+        <button type="button" class="tab-btn" data-rf="high">&#x1F31F; &#x905;&#x91A;&#x94D;&#x91B;&#x940; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; (4&#x2605;&#x2013;5&#x2605;)</button>
+      </div>
+      <div id="admin-reviews-list">&#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942; &#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x947; &#x939;&#x948;&#x902;...</div>
+    </div>
   </div>
 </div>
 
@@ -328,7 +385,7 @@
   import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
-    updateDoc, deleteDoc, serverTimestamp, onSnapshot, writeBatch
+    updateDoc, deleteDoc, serverTimestamp, onSnapshot, writeBatch, increment
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
   import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
 
@@ -391,11 +448,11 @@
     document.getElementById("prod-image-preview-wrap").classList.add("hidden");
   };
 
-  document.querySelectorAll(".tab-btn").forEach(btn => {
+  document.querySelectorAll("#admin-main-tabs .tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#admin-main-tabs .tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      ["orders", "customers", "fraud", "shops", "products", "roads", "settings", "support", "maintenance"].forEach(t => {
+      ["orders", "offers", "reviews", "customers", "fraud", "shops", "products", "roads", "settings", "support", "maintenance"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== btn.dataset.tab);
       });
     });
@@ -410,23 +467,26 @@
       document.getElementById("admin-email-label").textContent = user.email;
       initAdminData();
     } else {
+      if (ordersUnsubAdmin) { ordersUnsubAdmin(); ordersUnsubAdmin = null; }
+      if (fraudUnsubAdmin) { fraudUnsubAdmin(); fraudUnsubAdmin = null; }
+      if (ticketsUnsubAdmin) { ticketsUnsubAdmin(); ticketsUnsubAdmin = null; }
       document.getElementById("admin-login-card").classList.remove("hidden");
       document.getElementById("admin-app").classList.add("hidden");
       document.getElementById("btn-admin-logout").classList.add("hidden");
-      if (user) document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">यह ईमेल एडमिन लिस्ट में नहीं है।</div>`;
+      if (user) document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">\u092F\u0939 \u0908\u092E\u0947\u0932 \u090F\u0921\u092E\u093F\u0928 \u0932\u093F\u0938\u094D\u091F \u092E\u0947\u0902 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</div>`;
     }
   });
 
   document.getElementById("btn-admin-login").onclick = async () => {
     try { await signInWithEmailAndPassword(auth, document.getElementById("admin-email").value.trim(), document.getElementById("admin-pass").value); }
-    catch (e) { document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">${e.message}</div>`; }
+    catch (e) { document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">${esc(e.message)}</div>`; }
   };
   document.getElementById("btn-admin-logout").onclick = () => signOut(auth);
 
   async function initAdminData() {
     loadOrders(); loadCustomers(); loadFraud();
     await loadShops();
-    loadProducts(); loadRoadsAndPins(); loadSettings(); loadTickets(); checkCleanupReminder();
+    loadProducts(); loadOffers(); loadRoadsAndPins(); loadSettings(); loadTickets(); checkCleanupReminder();
   }
 
   async function checkCleanupReminder() {
@@ -435,44 +495,48 @@
     try {
       const sDoc = await getDoc(doc(db, "settings", "storage_cleanup"));
       if (!sDoc.exists() || !sDoc.data().lastCleanupMs) {
-        labelEl.textContent = "आखिरी क्लीनअप: अभी तक नहीं हुआ";
+        labelEl.textContent = "\u0906\u0916\u093F\u0930\u0940 \u0915\u094D\u0932\u0940\u0928\u0905\u092A: \u0905\u092D\u0940 \u0924\u0915 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906";
         banner.classList.add("hidden");
         return;
       }
       const lastMs = sDoc.data().lastCleanupMs;
-      labelEl.textContent = `आखिरी क्लीनअप: ${new Date(lastMs).toLocaleDateString("en-GB")}`;
+      labelEl.textContent = `\u0906\u0916\u093F\u0930\u0940 \u0915\u094D\u0932\u0940\u0928\u0905\u092A: ${new Date(lastMs).toLocaleDateString("en-GB")}`;
       const diffMs = Date.now() - lastMs;
       const diffDays = Math.floor(diffMs / (24 * 60 * 60 * 1000));
       if (diffMs >= TEN_DAYS_MS) {
         document.getElementById("cleanup-reminder-text").textContent =
-          `आखिरी क्लीनअप को ${diffDays} दिन हो चुके हैं! कृपया पुराने वॉइस नोट्स और स्क्रीनशॉट्स साफ़ कर दें।`;
+          `\u0906\u0916\u093F\u0930\u0940 \u0915\u094D\u0932\u0940\u0928\u0905\u092A \u0915\u094B ${diffDays} \u0926\u093F\u0928 \u0939\u094B \u091A\u0941\u0915\u0947 \u0939\u0948\u0902! \u0915\u0943\u092A\u092F\u093E \u092A\u0941\u0930\u093E\u0928\u0947 \u0935\u0949\u0907\u0938 \u0928\u094B\u091F\u094D\u0938 \u0914\u0930 \u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F\u094D\u0938 \u0938\u093E\u092B\u093C \u0915\u0930 \u0926\u0947\u0902\u0964`;
         banner.classList.remove("hidden");
       } else banner.classList.add("hidden");
     } catch (e) {}
   }
 
   async function runMediaCleanup() {
-    if (!confirm("क्या आप सभी ऑर्डर्स के वॉइस नोट्स और पेमेंट स्क्रीनशॉट्स डिलीट करना चाहते हैं? (टेक्स्ट डेटा सुरक्षित रहेगा।)")) return;
+    if (!confirm("\u0915\u094D\u092F\u093E \u0906\u092A \u0938\u092D\u0940 \u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0915\u0947 \u0935\u0949\u0907\u0938 \u0928\u094B\u091F\u094D\u0938 \u0914\u0930 \u092A\u0947\u092E\u0947\u0902\u091F \u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F\u094D\u0938 \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902? (\u091F\u0947\u0915\u094D\u0938\u094D\u091F \u0921\u0947\u091F\u093E \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u0930\u0939\u0947\u0917\u093E\u0964)")) return;
     const msgEl = document.getElementById("cleanup-msg");
-    msgEl.innerHTML = `<span style="color:var(--muted); font-size:12px;">क्लीनअप चल रहा है...</span>`;
+    msgEl.innerHTML = `<span style="color:var(--muted); font-size:12px;">\u0915\u094D\u0932\u0940\u0928\u0905\u092A \u091A\u0932 \u0930\u0939\u093E \u0939\u0948...</span>`;
     try {
       const snap = await getDocs(collection(db, "orders"));
-      const batch = writeBatch(db);
-      let cleanedCount = 0;
+      const toClean = [];
       snap.forEach(d => {
         const data = d.data();
         if (data.orderVoiceNoteBase64 || data.payment?.screenshotBase64) {
           const upd = { orderVoiceNoteBase64: null };
           if (data.payment) { upd["payment.screenshotBase64"] = null; upd["payment.screenshotDeleted"] = true; }
-          batch.update(d.ref, upd);
-          cleanedCount++;
+          toClean.push({ ref: d.ref, upd });
         }
       });
-      await batch.commit();
+      // Commit in safe chunks of 400 (Firestore max limit is 500 per batch)
+      for (let i = 0; i < toClean.length; i += 400) {
+        const batch = writeBatch(db);
+        toClean.slice(i, i + 400).forEach(item => batch.update(item.ref, item.upd));
+        await batch.commit();
+      }
+      const cleanedCount = toClean.length;
       await setDoc(doc(db, "settings", "storage_cleanup"), { lastCleanupMs: Date.now(), lastCleanupAt: serverTimestamp() }, { merge: true });
-      msgEl.innerHTML = `<div style="color:var(--green); font-weight:700; font-size:13px;">✔ क्लीनअप पूरा हुआ! ${cleanedCount} ऑर्डर्स साफ़ किए गए।</div>`;
+      msgEl.innerHTML = `<div style="color:var(--green); font-weight:700; font-size:13px;">\u2714 \u0915\u094D\u0932\u0940\u0928\u0905\u092A \u092A\u0942\u0930\u093E \u0939\u0941\u0906! ${cleanedCount} \u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0938\u093E\u092B\u093C \u0915\u093F\u090F \u0917\u090F\u0964</div>`;
       checkCleanupReminder();
-    } catch (e) { msgEl.innerHTML = `<div class="alert-box">त्रुटि: ${e.message}</div>`; }
+    } catch (e) { msgEl.innerHTML = `<div class="alert-box">\u0924\u094D\u0930\u0941\u091F\u093F: ${esc(e.message)}</div>`; }
   }
   document.getElementById("btn-cleanup-media").onclick = runMediaCleanup;
   document.getElementById("btn-banner-cleanup").onclick = runMediaCleanup;
@@ -501,88 +565,117 @@
     if (!bar) return;
     bar.style.width = pct.toFixed(1) + "%";
     bar.style.background = total >= DANGER_BYTES ? "#dc2626" : (total >= WARN_BYTES ? "#f59e0b" : "#16a34a");
-    txt.textContent = `ऑर्डर्स करीब ${mb(total)} MB / 1024 MB (${pct.toFixed(1)}%)`;
-    let msg = `${withMedia} ऑर्डर्स में वॉइस नोट/स्क्रीनशॉट पड़ा है (करीब ${mb(mediaBytes)} MB)।`;
-    if (total >= DANGER_BYTES) msg = "🚨 खतरा! स्टोरेज लगभग भर गया है। अभी Clean Voice Notes & Screenshots दबाएं। " + msg;
-    else if (total >= WARN_BYTES) msg = "⚠️ आधे से ज़्यादा भर चुका है, जल्दी क्लीनअप करें। " + msg;
-    note.textContent = msg + " (यह सिर्फ ऑर्डर्स का अंदाज़ा है; पूरा आँकड़ा Firebase Console के Usage टैब में देखें।)";
+    txt.textContent = `\u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0915\u0930\u0940\u092C ${mb(total)} MB / 1024 MB (${pct.toFixed(1)}%)`;
+    let msg = `${withMedia} \u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u092E\u0947\u0902 \u0935\u0949\u0907\u0938 \u0928\u094B\u091F/\u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F \u092A\u0921\u093C\u093E \u0939\u0948 (\u0915\u0930\u0940\u092C ${mb(mediaBytes)} MB)\u0964`;
+    if (total >= DANGER_BYTES) msg = "\uD83D\uDEA8 \u0916\u0924\u0930\u093E! \u0938\u094D\u091F\u094B\u0930\u0947\u091C \u0932\u0917\u092D\u0917 \u092D\u0930 \u0917\u092F\u093E \u0939\u0948\u0964 \u0905\u092D\u0940 Clean Voice Notes & Screenshots \u0926\u092C\u093E\u090F\u0902\u0964 " + msg;
+    else if (total >= WARN_BYTES) msg = "\u26A0\uFE0F \u0906\u0927\u0947 \u0938\u0947 \u091C\u093C\u094D\u092F\u093E\u0926\u093E \u092D\u0930 \u091A\u0941\u0915\u093E \u0939\u0948, \u091C\u0932\u094D\u0926\u0940 \u0915\u094D\u0932\u0940\u0928\u0905\u092A \u0915\u0930\u0947\u0902\u0964 " + msg;
+    note.textContent = msg + " (\u092F\u0939 \u0938\u093F\u0930\u094D\u092B \u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0915\u093E \u0905\u0902\u0926\u093E\u091C\u093C\u093E \u0939\u0948; \u092A\u0942\u0930\u093E \u0906\u0901\u0915\u0921\u093C\u093E Firebase Console \u0915\u0947 Usage \u091F\u0948\u092C \u092E\u0947\u0902 \u0926\u0947\u0916\u0947\u0902\u0964)";
     // also push a red banner at the top if dangerous
     const banner = document.getElementById("cleanup-reminder-banner");
     if (total >= WARN_BYTES && banner) {
       document.getElementById("cleanup-reminder-text").textContent = total >= DANGER_BYTES
-        ? "स्टोरेज 800 MB पार कर गया है! तुरंत क्लीनअप करें, वरना ऐप रुक सकता है।"
-        : "स्टोरेज 500 MB पार कर गया है, कृपया क्लीनअप करें।";
+        ? "\u0938\u094D\u091F\u094B\u0930\u0947\u091C 800 MB \u092A\u093E\u0930 \u0915\u0930 \u0917\u092F\u093E \u0939\u0948! \u0924\u0941\u0930\u0902\u0924 \u0915\u094D\u0932\u0940\u0928\u0905\u092A \u0915\u0930\u0947\u0902, \u0935\u0930\u0928\u093E \u0910\u092A \u0930\u0941\u0915 \u0938\u0915\u0924\u093E \u0939\u0948\u0964"
+        : "\u0938\u094D\u091F\u094B\u0930\u0947\u091C 500 MB \u092A\u093E\u0930 \u0915\u0930 \u0917\u092F\u093E \u0939\u0948, \u0915\u0943\u092A\u092F\u093E \u0915\u094D\u0932\u0940\u0928\u0905\u092A \u0915\u0930\u0947\u0902\u0964";
       banner.classList.remove("hidden");
     }
   }
   let ordersUnsubAdmin = null;
+  let allAdminOrders = [];
   function loadOrders() {
     if (ordersUnsubAdmin) ordersUnsubAdmin();
     ordersUnsubAdmin = onSnapshot(collection(db, "orders"), (snap) => {
       const box = document.getElementById("admin-orders-list");
       const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (b.serverCreatedAt?.seconds || 0) - (a.serverCreatedAt?.seconds || 0));
+      allAdminOrders = orders;
       updateStorageMeter(orders);
-      if (!orders.length) { box.innerHTML = `<p style="color:var(--muted);">कोई ऑर्डर नहीं है।</p>`; return; }
+      renderAdminReviews();
+      if (!orders.length) { box.innerHTML = `<p style="color:var(--muted);">\u0915\u094B\u0908 \u0911\u0930\u094D\u0921\u0930 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`; return; }
       const hiddenCount = Math.max(0, orders.length - 100);
-      box.innerHTML = (hiddenCount ? `<p style="color:var(--muted); font-size:12px;">सिर्फ़ ताज़े 100 ऑर्डर दिख रहे हैं (${hiddenCount} पुराने छिपे हैं)।</p>` : "") + orders.slice(0, 100).map(o => {
+      box.innerHTML = (hiddenCount ? `<p style="color:var(--muted); font-size:12px;">\u0938\u093F\u0930\u094D\u092B\u093C \u0924\u093E\u091C\u093C\u0947 100 \u0911\u0930\u094D\u0921\u0930 \u0926\u093F\u0916 \u0930\u0939\u0947 \u0939\u0948\u0902 (${hiddenCount} \u092A\u0941\u0930\u093E\u0928\u0947 \u091B\u093F\u092A\u0947 \u0939\u0948\u0902)\u0964</p>` : "") + orders.slice(0, 100).map(o => {
         const stage = o.stageIndex || 0;
         const mismatchTag = o.ocrVerificationFlag
-          ? `<div class="alert-box" style="margin-top:6px;">⚠ वेरीफाई करना होगा: ${esc(o.ocrVerificationNote || "स्क्रीनशॉट मिसमैच")}</div>` : "";
+          ? `<div class="alert-box" style="margin-top:6px;">\u26A0 \u0935\u0947\u0930\u0940\u092B\u093E\u0908 \u0915\u0930\u0928\u093E \u0939\u094B\u0917\u093E: ${esc(o.ocrVerificationNote || "\u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F \u092E\u093F\u0938\u092E\u0948\u091A")}</div>` : "";
         const pinMismatchTag = o.address?.mapPinMismatchStatus === "minor"
           ? `<span class="badge badge-amber">Minor Pin Mismatch (${esc(o.address.mapDetectedPincode || "")})</span>` : "";
         const dupTag = o.duplicateUtr
-          ? `<div style="margin-top:6px; background:#fee2e2; border:2px solid #dc2626; color:#991b1b; padding:8px 10px; border-radius:8px; font-weight:700; font-size:13px;">🚨 DUPLICATE UTR! यह पेमेंट नंबर पहले भी इस्तेमाल हो चुका है। ${o.duplicateOfOrderId ? `पुराना ऑर्डर: #${esc(String(o.duplicateOfOrderId).slice(-6).toUpperCase())}` : ""}<br/><span style="font-weight:600;">इस ऑर्डर को आगे मत बढ़ाइए, पहले बैंक में पेमेंट जाँचें।</span></div>` : "";
+          ? `<div style="margin-top:6px; background:#fee2e2; border:2px solid #dc2626; color:#991b1b; padding:8px 10px; border-radius:8px; font-weight:700; font-size:13px;">\uD83D\uDEA8 DUPLICATE UTR! \u092F\u0939 \u092A\u0947\u092E\u0947\u0902\u091F \u0928\u0902\u092C\u0930 \u092A\u0939\u0932\u0947 \u092D\u0940 \u0907\u0938\u094D\u0924\u0947\u092E\u093E\u0932 \u0939\u094B \u091A\u0941\u0915\u093E \u0939\u0948\u0964 ${o.duplicateOfOrderId ? `\u092A\u0941\u0930\u093E\u0928\u093E \u0911\u0930\u094D\u0921\u0930: #${esc(String(o.duplicateOfOrderId).slice(-6).toUpperCase())}` : ""}<br/><span style="font-weight:600;">\u0907\u0938 \u0911\u0930\u094D\u0921\u0930 \u0915\u094B \u0906\u0917\u0947 \u092E\u0924 \u092C\u0922\u093C\u093E\u0907\u090F, \u092A\u0939\u0932\u0947 \u092C\u0948\u0902\u0915 \u092E\u0947\u0902 \u092A\u0947\u092E\u0947\u0902\u091F \u091C\u093E\u0901\u091A\u0947\u0902\u0964</span></div>` : "";
         const payBadge = o.paymentMethod === "COD"
           ? `<span class="badge badge-amber">COD</span>` : `<span class="badge badge-blue">Pay Now</span>`;
 
         const pinLat = o.orderMapPin?.lat ?? o.address?.lat;
         const pinLng = o.orderMapPin?.lng ?? o.address?.lng;
         const deliveryMapLink = (pinLat != null && pinLng != null)
-          ? `<a href="https://www.google.com/maps?q=${pinLat},${pinLng}" target="_blank" style="font-size:12px; color:#1d4ed8; font-weight:600;">🗺 डिलीवरी मैप पिन</a>`
+          ? `<a href="https://www.google.com/maps?q=${pinLat},${pinLng}" target="_blank" style="font-size:12px; color:#1d4ed8; font-weight:600;">\uD83D\uDDFA \u0921\u093F\u0932\u0940\u0935\u0930\u0940 \u092E\u0948\u092A \u092A\u093F\u0928</a>`
           : `<span style="font-size:12px; color:var(--muted);">Delivery Map Pin: Not available</span>`;
 
         const gmapsSharedLink = o.address?.gmapsLink
-          ? `<a href="${safeUrl(o.address.gmapsLink)}" target="_blank" style="font-size:12px; color:#7c3aed; font-weight:600;">🔗 Google Maps Shared Link</a>` : "";
+          ? `<a href="${safeUrl(o.address.gmapsLink)}" target="_blank" style="font-size:12px; color:#7c3aed; font-weight:600;">\uD83D\uDD17 Google Maps Shared Link</a>` : "";
 
         const devLoc = o.liveDeviceLocation;
         const deviceLocHtml = (devLoc && devLoc.lat != null && devLoc.lng != null)
-          ? `<a href="https://www.google.com/maps?q=${esc(devLoc.lat)},${esc(devLoc.lng)}" target="_blank" style="font-size:12px; color:#15803d; font-weight:600;">📱 Device Location (at order time)</a>`
-          : `<span style="font-size:12px; color:var(--muted);">📱 Device Location: Not available</span>`;
+          ? `<a href="https://www.google.com/maps?q=${esc(devLoc.lat)},${esc(devLoc.lng)}" target="_blank" style="font-size:12px; color:#15803d; font-weight:600;">\uD83D\uDCF1 Device Location (at order time)</a>`
+          : `<span style="font-size:12px; color:var(--muted);">\uD83D\uDCF1 Device Location: Not available</span>`;
+
+        const isCancelled = o.status === "cancelled";
+        const cancelledTag = isCancelled
+          ? `<div style="margin-top:6px; background:#fee2e2; border:2px solid #dc2626; color:#991b1b; padding:7px 10px; border-radius:8px; font-weight:800; font-size:13px;">\u274C \u092F\u0939 \u0911\u0930\u094D\u0921\u0930 \u0915\u0938\u094D\u091F\u092E\u0930 \u0926\u094D\u0935\u093E\u0930\u093E \u0915\u0948\u0902\u0938\u093F\u0932 \u0915\u0930 \u0926\u093F\u092F\u093E \u0917\u092F\u093E \u0939\u0948!</div>`
+          : "";
 
         const shopGroupsHtml = (o.shopGroups && o.shopGroups.length)
           ? o.shopGroups.map(g => `
               <div class="shop-group-box">
-                <div class="shop-group-title"><span>🏪 ${esc(g.shopName)}</span><span>Subtotal: ₹${esc(g.subtotal)}</span></div>
-                <div style="font-size:12px;">${(g.items || []).map(i => `${esc(i.name)} × ${esc(i.qty)} (₹${i.price * i.qty})`).join(" &nbsp;|&nbsp; ")}</div>
+                <div class="shop-group-title"><span>\uD83C\uDFEA ${esc(g.shopName)}</span><span>Subtotal: \u20B9${esc(g.subtotal)}</span></div>
+                <div style="font-size:12px;">${(g.items || []).map(i => `${esc(i.name)} \u00D7 ${esc(i.qty)} (\u20B9${i.price * i.qty}${Number(i.offerPercent) > 0 ? `, <span style="color:#b91c1c;">${esc(i.offerPercent)}% OFF</span>` : ""})`).join(" &nbsp;|&nbsp; ")}</div>
               </div>`).join("")
-          : `<div style="font-size:12px; margin:4px 0;">${(o.items || []).map(i => `${esc(i.name)} × ${esc(i.qty)}`).join(", ")}</div>`;
+          : `<div style="font-size:12px; margin:4px 0;">${(o.items || []).map(i => `${esc(i.name)} \u00D7 ${esc(i.qty)}`).join(", ")}</div>`;
 
         return `
-          <div class="item-row">
+          <div class="item-row" style="${isCancelled ? 'background:#fef2f2; border:2px solid #ef4444; opacity:0.92;' : ''}">
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
               <div>
-                <strong>#${o.id.slice(-6).toUpperCase()}</strong> • ${esc(o.customerName || "")} (${esc(o.customerPhone || "")})
+                <strong>#${o.id.slice(-6).toUpperCase()}</strong> \u2022 ${esc(o.customerName || "")} (${esc(o.customerPhone || "")})
+                ${isCancelled ? `<span class="badge badge-red">CANCELLED</span>` : ""}
                 ${payBadge} ${pinMismatchTag}
-                ${o.isRemoteOrder ? `<span class="badge badge-red">Remote Order (${esc(o.distanceKm)} km)</span>` : ""}${o.deviceDistanceKm > 2 ? ` <span class="badge badge-red">फ़ोन पिन से ${esc(o.deviceDistanceKm)} km दूर</span>` : ""}
+                ${o.isRemoteOrder ? `<span class="badge badge-red">Remote Order (${esc(o.distanceKm)} km)</span>` : ""}${o.deviceDistanceKm > 2 ? ` <span class="badge badge-red">\u092B\u093C\u094B\u0928 \u092A\u093F\u0928 \u0938\u0947 ${esc(o.deviceDistanceKm)} km \u0926\u0942\u0930</span>` : ""}
               </div>
-              <strong>Grand Total: ₹${esc(o.total)}</strong>
+              <strong>Grand Total: \u20B9${esc(o.total)}</strong>
             </div>
+            ${cancelledTag}
             ${dupTag}
             ${shopGroupsHtml}
             <div style="font-size:12px; color:var(--muted); margin-top:6px;">
-              📍 <strong>${esc(o.address?.tag || "Home")}:</strong> ${esc(o.address?.road || "")}, ${esc(o.address?.area || "")}, ${esc(o.address?.district || "")} (${esc(o.address?.pincode || "")}) — ${esc(o.address?.detail || "")}
+              \uD83D\uDCCD <strong>${esc(o.address?.tag || "Home")}:</strong> ${[o.address?.road, o.address?.area, o.address?.district].filter(Boolean).map(esc).join(", ")} (${esc(o.address?.pincode || "")}) \u2014 ${esc(o.address?.detail || "")}
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:6px;">
               ${deliveryMapLink} ${gmapsSharedLink} ${deviceLocHtml}
             </div>
-            ${o.orderIp ? `<div style="margin-top:6px; font-size:11.5px; color:#4b5563; background:#f3f4f6; padding:5px 8px; border-radius:6px;">🌐 <strong>Order IP:</strong> ${esc(o.orderIp)}</div>` : ""}
-            ${o.orderVoiceNoteBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">🎙️ ऑर्डर वॉइस नोट:</strong><br/><audio controls src="${esc(o.orderVoiceNoteBase64)}" style="width:100%; max-width:340px; height:34px; margin-top:4px;"></audio></div>` : ""}
-            ${o.payment?.utr ? `<div style="font-size:12px; margin-top:4px;">UTR: <strong>${o.payment.utr}</strong> | Date: ${esc(o.payment.ocrPaymentDate || "-")} | Time: ${esc(o.payment.ocrPaymentTime || "-")}</div>` : ""}
-            ${o.payment?.screenshotBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">💳 पेमेंट स्क्रीनशॉट:</strong><img src="${esc(o.payment.screenshotBase64)}" class="shot-thumb" alt="Screenshot" /></div>` : ""}
+            ${o.orderIp ? `<div style="margin-top:6px; font-size:11.5px; color:#4b5563; background:#f3f4f6; padding:5px 8px; border-radius:6px;">\uD83C\uDF10 <strong>Order IP:</strong> ${esc(o.orderIp)}</div>` : ""}
+            ${o.orderVoiceNoteBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">\uD83C\uDF99\uFE0F \u0911\u0930\u094D\u0921\u0930 \u0935\u0949\u0907\u0938 \u0928\u094B\u091F:</strong><br/><audio controls src="${esc(o.orderVoiceNoteBase64)}" style="width:100%; max-width:340px; height:34px; margin-top:4px;"></audio></div>` : ""}
+            ${o.payment?.utr ? `<div style="font-size:12px; margin-top:4px;">UTR: <strong>${esc(o.payment.utr)}</strong> | Date: ${esc(o.payment.ocrPaymentDate || "-")} | Time: ${esc(o.payment.ocrPaymentTime || "-")}</div>` : ""}
+            ${o.payment?.screenshotBase64 ? `<div style="margin-top:6px;"><strong style="font-size:12px;">\uD83D\uDCB3 \u092A\u0947\u092E\u0947\u0902\u091F \u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F:</strong><img src="${esc(o.payment.screenshotBase64)}" class="shot-thumb" alt="Screenshot" /></div>` : ""}
             ${mismatchTag}
+            ${(o.feedbackSubmitted && o.feedback) ? (() => {
+              const fb = o.feedback;
+              const isLow = Number(fb.deliveryRating || 5) <= 2 || Number(fb.foodRating || 5) <= 2;
+              const boxStyle = isLow
+                ? "margin-top:8px; background:#fef2f2; border:1.5px solid #ef4444; border-radius:8px; padding:8px 10px; font-size:12px;"
+                : "margin-top:8px; background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:8px 10px; font-size:12px;";
+              const dTags = (fb.deliveryTags || []).map(t => `<span class="fb-chip-ro">${esc(t)}</span>`).join("");
+              const fTags = (fb.foodTags || []).map(t => `<span class="fb-chip-ro">${esc(t)}</span>`).join("");
+              const pRates = (fb.productRatings || []).map(pr => `${esc(pr.name)}: <strong>${esc(pr.rating)}\u2605</strong>`).join(" | ");
+              return `<div style="${boxStyle}">
+                <div style="font-weight:800; color:${isLow ? '#991b1b' : '#166534'};">
+                  ${isLow ? '\u26A0\uFE0F \u0915\u092E \u0930\u0947\u091F\u093F\u0902\u0917 \u092B\u0940\u0921\u092C\u0948\u0915' : '\u2B50 \u0915\u0938\u094D\u091F\u092E\u0930 \u092B\u0940\u0921\u092C\u0948\u0915'} \u2014 \uD83D\uDEF5 \u0921\u093F\u0932\u0940\u0935\u0930\u0940: ${esc(fb.deliveryRating)}\u2605 | \uD83E\uDD5F \u0916\u093E\u0928\u093E: ${Number(fb.foodRating || 0).toFixed(1)}\u2605
+                </div>
+                ${pRates ? `<div style="margin-top:3px;">${pRates}</div>` : ""}
+                ${dTags ? `<div style="margin-top:4px;"><strong>\u0921\u093F\u0932\u0940\u0935\u0930\u0940 \u091F\u0948\u092C\u094D\u0938:</strong> ${dTags}</div>` : ""}
+                ${fTags ? `<div style="margin-top:3px;"><strong>\u0916\u093E\u0928\u0947 \u0915\u0947 \u091F\u0948\u092C\u094D\u0938:</strong> ${fTags}</div>` : ""}
+                ${fb.comment ? `<div style="margin-top:4px; background:#fff; padding:5px 8px; border-radius:6px; border:1px solid #e5e7eb;">\uD83D\uDCAC <strong>\u0915\u092E\u0947\u0902\u091F:</strong> ${esc(fb.comment)}</div>` : ""}
+              </div>`;
+            })() : ""}
             <div style="display:flex; gap:6px; margin-top:8px; align-items:center;">
-              <select onchange="window.updateOrderStage('${o.id}', this.value)" style="max-width:240px;">
+              <select onchange="window.updateOrderStage('${o.id}', this.value)" style="max-width:240px;" ${isCancelled ? "disabled" : ""}>
                 ${ORDER_STAGES.map((name, idx) => `<option value="${idx}" ${idx === stage ? "selected" : ""}>${idx + 1}. ${name}</option>`).join("")}
               </select>
               <button class="btn btn-sm btn-gray" onclick="window.deleteOrder('${o.id}')">Delete</button>
@@ -593,57 +686,134 @@
   }
   document.getElementById("btn-refresh-orders").onclick = loadOrders;
   window.updateOrderStage = async (id, idx) => { const i = parseInt(idx, 10); await updateDoc(doc(db, "orders", id), { stageIndex: i, stageName: ORDER_STAGES[i] }); };
-  window.deleteOrder = async (id) => { if (!confirm("ऑर्डर डिलीट करें?")) return; await deleteDoc(doc(db, "orders", id)); };
+  window.deleteOrder = async (id) => {
+    if (!confirm("\u0911\u0930\u094D\u0921\u0930 \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0947\u0902?")) return;
+    const ord = allAdminOrders.find(x => x.id === id);
+    await deleteDoc(doc(db, "orders", id));
+    if (ord && ord.status !== "cancelled") {
+      // Automatically update product orderCount so counts stay accurate without needing Sync
+      const pids = [...new Set((ord.items || []).map(i => i.id).filter(Boolean))];
+      await Promise.all(pids.map(pid =>
+        updateDoc(doc(db, "products", pid), { orderCount: increment(-1) }).catch(() => {})
+      ));
+      // If deleted order also had submitted ratings, subtract them too
+      if (ord.feedbackSubmitted && ord.feedback && Array.isArray(ord.feedback.productRatings)) {
+        await Promise.all(ord.feedback.productRatings.filter(pr => pr.productId && Number(pr.rating) >= 1 && Number(pr.rating) <= 5).map(pr =>
+          updateDoc(doc(db, "products", pr.productId), {
+            ratingSum: increment(-Number(pr.rating)),
+            ratingCount: increment(-1)
+          }).catch(() => {})
+        ));
+      }
+      loadProducts();
+    }
+  };
 
   async function loadCustomers() {
     const box = document.getElementById("admin-customers-list");
     const snap = await getDocs(collection(db, "users"));
     document.getElementById("cust-count-badge").textContent = snap.size;
     document.getElementById("total-customers-num").textContent = snap.size;
-    if (!snap.size) { box.innerHTML = `<p style="color:var(--muted);">अभी कोई कस्टमर नहीं है।</p>`; return; }
+    if (!snap.size) { box.innerHTML = `<p style="color:var(--muted);">\u0905\u092D\u0940 \u0915\u094B\u0908 \u0915\u0938\u094D\u091F\u092E\u0930 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`; return; }
     const cards = [];
     for (const d of snap.docs) {
       const u = d.data();
-      let addrHtml = `<span style="color:var(--muted); font-size:12px;">कोई सेव्ड एड्रेस नहीं</span>`;
+      let addrHtml = `<span style="color:var(--muted); font-size:12px;">\u0915\u094B\u0908 \u0938\u0947\u0935\u094D\u0921 \u090F\u0921\u094D\u0930\u0947\u0938 \u0928\u0939\u0940\u0902</span>`;
       try {
         const aSnap = await getDocs(collection(db, "users", d.id, "addresses"));
         if (!aSnap.empty) {
           addrHtml = aSnap.docs.map(ad => {
             const a = ad.data();
-            return `<div style="font-size:12px; margin-top:3px;">• <strong>${esc(a.tag || "Home")}:</strong> ${esc(a.area || "")}, ${esc(a.road || "")}, ${esc(a.district || "")} (${esc(a.pincode || "")})</div>`;
+            return `<div style="font-size:12px; margin-top:3px;">\u2022 <strong>${esc(a.tag || "Home")}:</strong> ${[a.road, a.area, a.district].filter(Boolean).map(esc).join(", ")} (${esc(a.pincode || "")})</div>`;
           }).join("");
         }
       } catch (e) {}
       cards.push(`
         <div class="item-row">
           <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-            <div><strong>${esc(u.fullName || "(नाम नहीं भरा)")}</strong> <span class="badge badge-blue">${esc(u.email || d.id)}</span></div>
+            <div><strong>${esc(u.fullName || "(\u0928\u093E\u092E \u0928\u0939\u0940\u0902 \u092D\u0930\u093E)")}</strong> <span class="badge badge-blue">${esc(u.email || d.id)}</span></div>
             <button class="btn btn-sm" onclick="window.deleteCustomerAccount('${d.id}')">Delete Account</button>
           </div>
-          <div style="font-size:13px; margin-top:6px;">📞 ${esc(u.primaryPhone || "-")} | 2: ${esc(u.phone2 || "-")} | 3: ${esc(u.phone3 || "-")} | DOB: ${esc(u.dob || "-")}</div>
+          <div style="font-size:13px; margin-top:6px;">\uD83D\uDCDE ${esc(u.primaryPhone || "-")} | 2: ${esc(u.phone2 || "-")} | 3: ${esc(u.phone3 || "-")} | DOB: ${esc(u.dob || "-")}</div>
           <div style="margin-top:6px; background:#fff; padding:8px; border-radius:8px; border:1px solid var(--border);">${addrHtml}</div>
         </div>`);
     }
     box.innerHTML = cards.join("");
   }
   document.getElementById("btn-refresh-customers").onclick = loadCustomers;
-  window.deleteCustomerAccount = async (uid) => { if (!confirm("डिलीट करें?")) return; await deleteDoc(doc(db, "users", uid)); loadCustomers(); };
+  window.deleteCustomerAccount = async (uid) => {
+    if (!confirm("\u0915\u094D\u092F\u093E \u0906\u092A \u0907\u0938 \u0915\u0938\u094D\u091F\u092E\u0930 \u0915\u093E \u0921\u0947\u091F\u093E (\u092A\u094D\u0930\u094B\u092B\u093C\u093E\u0907\u0932, \u090F\u0921\u094D\u0930\u0947\u0938 \u0914\u0930 \u0932\u0949\u0917\u093F\u0928 \u0932\u0941\u0915\u0905\u092A) \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902?\n\n\u0928\u094B\u091F: \u092F\u0926\u093F \u0906\u092A \u0907\u0938 \u0908\u092E\u0947\u0932 \u0915\u094B \u092A\u0942\u0930\u0940 \u0924\u0930\u0939 \u092C\u0902\u0926 \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902, \u0924\u094B \u0915\u0943\u092A\u092F\u093E Firebase Console \u2192 Authentication \u2192 Users \u0938\u0947 \u092D\u0940 \u0907\u0938\u0947 \u0921\u093F\u0932\u0940\u091F \u0915\u0930 \u0926\u0947\u0902\u0964")) return;
+    let deletedEmail = "";
+    try {
+      const uSnap = await getDoc(doc(db, "users", uid));
+      if (uSnap.exists()) {
+        const u = uSnap.data();
+        deletedEmail = u.email || "";
+        if (u.primaryPhone && /^[6-9]\d{9}$/.test(String(u.primaryPhone).trim())) {
+          await deleteDoc(doc(db, "phone_lookup", String(u.primaryPhone).trim())).catch(() => {});
+        }
+        if (u.email) {
+          await deleteDoc(doc(db, "email_lookup", String(u.email).trim().toLowerCase())).catch(() => {});
+        }
+      }
+      // Also delete saved addresses subcollection
+      const aSnap = await getDocs(collection(db, "users", uid, "addresses"));
+      if (!aSnap.empty) {
+        const aBatch = writeBatch(db);
+        aSnap.forEach(ad => aBatch.delete(ad.ref));
+        await aBatch.commit();
+      }
+    } catch (e) {}
+    await deleteDoc(doc(db, "users", uid));
+    const msgEl = document.getElementById("cust-sync-msg");
+    if (msgEl) {
+      msgEl.innerHTML = `<div class="reminder-box" style="margin:0;"><div><strong>\u2714 \u0915\u0938\u094D\u091F\u092E\u0930 \u0915\u093E Firestore \u0921\u0947\u091F\u093E \u0921\u093F\u0932\u0940\u091F \u0939\u094B \u0917\u092F\u093E\u0964</strong>${deletedEmail ? ` \u0908\u092E\u0947\u0932 <strong>${esc(deletedEmail)}</strong> \u0915\u094B \u092A\u0942\u0930\u0940 \u0924\u0930\u0939 \u0939\u091F\u093E\u0928\u0947 (\u092F\u093E \u0926\u094B\u092C\u093E\u0930\u093E Sign Up \u0915\u0940 \u0905\u0928\u0941\u092E\u0924\u093F \u0926\u0947\u0928\u0947) \u0915\u0947 \u0932\u093F\u090F <strong>Firebase Console \u2192 Authentication \u2192 Users</strong> \u0938\u0947 \u092D\u0940 \u0921\u093F\u0932\u0940\u091F \u0915\u0930 \u0926\u0947\u0902\u0964` : ""}</div></div>`;
+    }
+    loadCustomers();
+  };
 
+  document.getElementById("btn-sync-phone-login").onclick = async () => {
+    const msgEl = document.getElementById("cust-sync-msg");
+    msgEl.innerHTML = `<span style="color:var(--muted); font-size:12px;">\u0938\u092D\u0940 \u092A\u0941\u0930\u093E\u0928\u0947 \u0915\u0938\u094D\u091F\u092E\u0930\u094D\u0938 \u0915\u0947 \u092E\u094B\u092C\u093E\u0907\u0932/\u0908\u092E\u0947\u0932 \u0932\u0949\u0917\u093F\u0928 \u0938\u093F\u0902\u0915 \u0939\u094B \u0930\u0939\u0947 \u0939\u0948\u0902...</span>`;
+    try {
+      const snap = await getDocs(collection(db, "users"));
+      let synced = 0;
+      for (const d of snap.docs) {
+        const u = d.data();
+        const email = String(u.email || "").trim().toLowerCase();
+        const phone = String(u.primaryPhone || "").trim();
+        if (email) {
+          await setDoc(doc(db, "email_lookup", email), { exists: true, createdAt: serverTimestamp() });
+        }
+        if (/^[6-9]\d{9}$/.test(phone) && email) {
+          await setDoc(doc(db, "phone_lookup", phone), { email, createdAt: serverTimestamp() });
+          synced++;
+        }
+      }
+      msgEl.innerHTML = `<div style="color:var(--green); font-weight:700; font-size:12.5px;">\u2714 \u0938\u093F\u0902\u0915 \u092A\u0942\u0930\u093E \u0939\u0941\u0906! ${synced} \u0915\u0938\u094D\u091F\u092E\u0930\u094D\u0938 \u0915\u0947 \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0932\u0949\u0917\u093F\u0928 \u0938\u0915\u094D\u0930\u093F\u092F \u0939\u094B \u0917\u090F\u0964</div>`;
+    } catch (e) {
+      msgEl.innerHTML = `<div class="alert-box">\u0938\u093F\u0902\u0915 \u0924\u094D\u0930\u0941\u091F\u093F: ${esc(e.message)}</div>`;
+    }
+  };
+
+  let fraudUnsubAdmin = null;
+  let ticketsUnsubAdmin = null;
   function loadFraud() {
-    onSnapshot(collection(db, "suspicious_attempts"), (snap) => {
+    if (fraudUnsubAdmin) fraudUnsubAdmin();
+    fraudUnsubAdmin = onSnapshot(collection(db, "suspicious_attempts"), (snap) => {
       document.getElementById("fraud-count").textContent = snap.size;
       const box = document.getElementById("admin-fraud-list");
       const items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-      if (!items.length) { box.innerHTML = `<p style="color:var(--muted);">कोई फ्रॉड अलर्ट नहीं है।</p>`; return; }
+      if (!items.length) { box.innerHTML = `<p style="color:var(--muted);">\u0915\u094B\u0908 \u092B\u094D\u0930\u0949\u0921 \u0905\u0932\u0930\u094D\u091F \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`; return; }
       box.innerHTML = items.map(f => `
         <div class="alert-box" ${f.type === "DUPLICATE_UTR" ? 'style="background:#fee2e2; border:2px solid #dc2626;"' : ""}>
-          <strong>${f.type === "DUPLICATE_UTR" ? "🚨 " : ""}${esc(f.type || "ALERT")}</strong> — ${esc(f.customerName || "")} (${esc(f.customerPhone || "")})
-          ${f.customerEmail ? `<div>📧 ${esc(f.customerEmail)}</div>` : ""}
+          <strong>${f.type === "DUPLICATE_UTR" ? "\uD83D\uDEA8 " : ""}${esc(f.type || "ALERT")}</strong> \u2014 ${esc(f.customerName || "")} (${esc(f.customerPhone || "")})
+          ${f.customerEmail ? `<div>\uD83D\uDCE7 ${esc(f.customerEmail)}</div>` : ""}
           ${f.userId ? `<div style="font-size:11.5px;">User ID: ${esc(f.userId)}</div>` : ""}
           <div>UTR: <strong>${esc(f.attemptedUtr || "-")}</strong> ${f.note ? `| ${esc(f.note)}` : ""}</div>
-          ${f.orderId ? `<div style="font-size:12px;">यह ऑर्डर: #${esc(String(f.orderId).slice(-6).toUpperCase())}</div>` : ""}
-          ${f.previousOrderId ? `<div style="font-size:12px;">यही UTR पहले इस ऑर्डर में: #${esc(String(f.previousOrderId).slice(-6).toUpperCase())}</div>` : ""}
+          ${f.orderId ? `<div style="font-size:12px;">\u092F\u0939 \u0911\u0930\u094D\u0921\u0930: #${esc(String(f.orderId).slice(-6).toUpperCase())}</div>` : ""}
+          ${f.previousOrderId ? `<div style="font-size:12px;">\u092F\u0939\u0940 UTR \u092A\u0939\u0932\u0947 \u0907\u0938 \u0911\u0930\u094D\u0921\u0930 \u092E\u0947\u0902: #${esc(String(f.previousOrderId).slice(-6).toUpperCase())}</div>` : ""}
           <button class="btn btn-sm btn-gray" style="margin-top:6px;" onclick="window.dismissFraud('${f.id}')">Dismiss</button>
         </div>`).join("");
     });
@@ -676,8 +846,8 @@
     const dropSel = document.getElementById("prod-shop-select");
     const prevVal = dropSel.value;
     if (!adminShops.length) {
-      listBox.innerHTML = `<p style="color:var(--muted);">अभी कोई शॉप नहीं बनाई गई है।</p>`;
-      dropSel.innerHTML = `<option value="">-- पहले शॉप बनाएं --</option>`;
+      listBox.innerHTML = `<p style="color:var(--muted);">\u0905\u092D\u0940 \u0915\u094B\u0908 \u0936\u0949\u092A \u0928\u0939\u0940\u0902 \u092C\u0928\u093E\u0908 \u0917\u0908 \u0939\u0948\u0964</p>`;
+      dropSel.innerHTML = `<option value="">-- \u092A\u0939\u0932\u0947 \u0936\u0949\u092A \u092C\u0928\u093E\u090F\u0902 --</option>`;
       return;
     }
     listBox.innerHTML = adminShops.map(s => {
@@ -688,9 +858,9 @@
             <div style="display:flex; gap:10px; align-items:center;">
               ${s.bannerBase64 ? `<img src="${s.bannerBase64}" style="width:76px; height:44px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" />` : ""}
               <div>
-                <strong>🏪 ${esc(s.name)}</strong> <span class="badge ${isOpen ? "badge-green" : "badge-red"}">${isOpen ? "OPEN" : "CLOSED"}</span>
+                <strong>\uD83C\uDFEA ${esc(s.name)}</strong> <span class="badge ${isOpen ? "badge-green" : "badge-red"}">${isOpen ? "OPEN" : "CLOSED"}</span>
                 ${s.description ? `<div style="font-size:12px; color:#374151; margin-top:4px; white-space:pre-line;">${esc(s.description)}</div>` : ""}
-                <div style="font-size:12px; color:var(--muted); margin-top:4px;">${s.location ? `📍 ${esc(s.location)}` : ""} ${s.timing ? ` • 🕒 ${esc(s.timing)}` : ""}</div>
+                <div style="font-size:12px; color:var(--muted); margin-top:4px;">${s.location ? `\uD83D\uDCCD ${esc(s.location)}` : ""} ${s.timing ? ` \u2022 \uD83D\uDD52 ${esc(s.timing)}` : ""}</div>
               </div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -701,8 +871,14 @@
           </div>
         </div>`;
     }).join("");
-    dropSel.innerHTML = `<option value="">-- शॉप चुनें (Select Shop) --</option>` + adminShops.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+    dropSel.innerHTML = `<option value="">-- \u0936\u0949\u092A \u091A\u0941\u0928\u0947\u0902 (Select Shop) --</option>` + adminShops.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
     if (prevVal && adminShops.some(s => s.id === prevVal)) dropSel.value = prevVal;
+    const offerShopSel = document.getElementById("offer-shop-filter");
+    if (offerShopSel) {
+      const prevOff = offerShopSel.value || "all";
+      offerShopSel.innerHTML = `<option value="all">-- \u0938\u092D\u0940 \u0936\u0949\u092A\u094D\u0938 (All Shops) --</option>` + adminShops.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+      if (prevOff === "all" || adminShops.some(s => s.id === prevOff)) offerShopSel.value = prevOff;
+    }
   }
 
   document.getElementById("btn-save-shop").onclick = async () => {
@@ -713,17 +889,34 @@
     const description = document.getElementById("new-shop-desc").value.trim();
     const isOpen = document.getElementById("new-shop-status").value === "open";
     const bannerTheme = document.getElementById("new-shop-theme").value || "auto";
-    if (!name) return;
+    if (!name) {
+      document.getElementById("shop-msg").innerHTML = `<span style="color:var(--primary); font-weight:700; font-size:12px;">\u0915\u0943\u092A\u092F\u093E \u0936\u0949\u092A \u0915\u093E \u0928\u093E\u092E \u091C\u093C\u0930\u0942\u0930 \u0932\u093F\u0916\u0947\u0902\u0964</span>`;
+      return;
+    }
     const payload = {
       name, location, timing, description, isOpen,
       bannerTheme,
       bannerBase64: currentShopBannerBase64 || null,
       updatedAt: serverTimestamp()
     };
-    if (editId) await updateDoc(doc(db, "shops", editId), payload);
-    else await addDoc(collection(db, "shops"), { ...payload, createdAt: serverTimestamp() });
-    document.getElementById("shop-msg").innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">✔ "${name}" सेव हो गई!</span>`;
-    resetShopForm(); await loadShops();
+    if (editId) {
+      const oldShop = adminShops.find(x => x.id === editId);
+      await updateDoc(doc(db, "shops", editId), payload);
+      // If shop name changed, update shopName on all its products too
+      if (oldShop && oldShop.name !== name) {
+        const pSnap = await getDocs(collection(db, "products"));
+        const toRename = pSnap.docs.filter(d => d.data().shopId === editId);
+        for (let i = 0; i < toRename.length; i += 400) {
+          const b = writeBatch(db);
+          toRename.slice(i, i + 400).forEach(pd => b.update(pd.ref, { shopName: name }));
+          await b.commit();
+        }
+      }
+    } else {
+      await addDoc(collection(db, "shops"), { ...payload, createdAt: serverTimestamp() });
+    }
+    document.getElementById("shop-msg").innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">\u2714 "${esc(name)}" \u0938\u0947\u0935 \u0939\u094B \u0917\u0908!</span>`;
+    resetShopForm(); await loadShops(); await loadProducts(); loadOffers();
   };
   function resetShopForm() {
     document.getElementById("edit-shop-id").value = "";
@@ -765,9 +958,17 @@
   window.toggleShopOpen = async (id, cur) => { await updateDoc(doc(db, "shops", id), { isOpen: !cur }); await loadShops(); };
   window.delShop = async (id) => {
     const pSnap = await getDocs(collection(db, "products"));
-    const count = pSnap.docs.filter(d => d.data().shopId === id).length;
-    if (!confirm(count > 0 ? `इस शॉप में ${count} प्रोडक्ट्स मौजूद हैं! क्या आप वाकई डिलीट करना चाहते हैं?` : "शॉप डिलीट करें?")) return;
-    await deleteDoc(doc(db, "shops", id)); await loadShops(); await loadProducts();
+    const shopProds = pSnap.docs.filter(d => d.data().shopId === id);
+    const count = shopProds.length;
+    if (!confirm(count > 0 ? `\u0907\u0938 \u0936\u0949\u092A \u092E\u0947\u0902 ${count} \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F\u094D\u0938 \u092E\u094C\u091C\u0942\u0926 \u0939\u0948\u0902! \u0936\u0949\u092A \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u0947 \u092A\u0930 \u0907\u0938\u0915\u0947 \u0938\u092D\u0940 ${count} \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F\u094D\u0938 \u092D\u0940 \u0921\u093F\u0932\u0940\u091F \u0939\u094B \u091C\u093E\u090F\u0901\u0917\u0947\u0964 \u0915\u094D\u092F\u093E \u0906\u092A \u0935\u093E\u0915\u0908 \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902?` : "\u0936\u0949\u092A \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0947\u0902?")) return;
+    // Cascade delete all products of this shop in safe 400-doc batches
+    for (let i = 0; i < shopProds.length; i += 400) {
+      const batch = writeBatch(db);
+      shopProds.slice(i, i + 400).forEach(pd => batch.delete(pd.ref));
+      await batch.commit();
+    }
+    await deleteDoc(doc(db, "shops", id));
+    await loadShops(); await loadProducts(); await loadOffers();
   };
 
   // PRODUCTS
@@ -780,30 +981,53 @@
     const selectedShop = adminShops.find(s => s.id === selectedShopId);
     if (!selectedShopId) {
       titleEl.textContent = "Products in Selected Shop";
-      box.innerHTML = `<p style="color:var(--muted);">ऊपर ड्रॉपडाउन से शॉप चुनें।</p>`;
+      box.innerHTML = `<p style="color:var(--muted);">\u090A\u092A\u0930 \u0921\u094D\u0930\u0949\u092A\u0921\u093E\u0909\u0928 \u0938\u0947 \u0936\u0949\u092A \u091A\u0941\u0928\u0947\u0902\u0964</p>`;
       return;
     }
     titleEl.textContent = `Products in: ${selectedShop ? selectedShop.name : ""}`;
     const snap = await getDocs(collection(db, "products"));
     currentShopProducts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.shopId === selectedShopId);
-    if (!currentShopProducts.length) { box.innerHTML = `<p style="color:var(--muted);">इस शॉप में अभी कोई प्रोडक्ट नहीं है।</p>`; return; }
+    if (!currentShopProducts.length) { box.innerHTML = `<p style="color:var(--muted);">\u0907\u0938 \u0936\u0949\u092A \u092E\u0947\u0902 \u0905\u092D\u0940 \u0915\u094B\u0908 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`; return; }
     box.innerHTML = currentShopProducts.map(p => {
       const inStock = p.available !== false;
+      const ordCount = Number(p.orderCount || 0);
+      const realCnt = Number(p.ratingCount || 0);
+      const realAvg = realCnt > 0 ? (Number(p.ratingSum || 0) / realCnt).toFixed(1) : null;
+      const hasOverride = p.overrideRating != null && Number(p.overrideRating) > 0;
+      const ovVal = hasOverride ? Number(p.overrideRating).toFixed(1) : "";
+      const ovCnt = (p.overrideRatingCount != null && p.overrideRatingCount !== "") ? Number(p.overrideRatingCount) : "";
+      const custDisp = hasOverride
+        ? `\u2B50 ${ovVal} (${ovCnt !== "" ? ovCnt : realCnt}) <span class="badge badge-amber">Custom</span>`
+        : (realAvg ? `\u2B50 ${realAvg} (${realCnt}) <span class="badge badge-green">Auto</span>` : `<span style="color:var(--muted);">\u0915\u094B\u0908 \u0930\u0947\u091F\u093F\u0902\u0917 \u0928\u0939\u0940\u0902</span>`);
       return `
-        <div class="item-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div style="display:flex; gap:10px; align-items:center;">
-            ${p.imageBase64 ? `<img src="${p.imageBase64}" class="prod-thumb-sm" />` : ""}
-            <div>
-              <strong>${esc(p.name)}</strong> — ₹${p.price}
-              <span class="badge badge-blue">${esc(p.category)}</span>
-              <span class="badge ${inStock ? "badge-green" : "badge-red"}">${inStock ? "In Stock" : "Out of Stock"}</span>
-              ${p.description ? `<div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${esc(p.description)}</div>` : ""}
+        <div class="item-row">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; gap:10px; align-items:center;">
+              ${p.imageBase64 ? `<img src="${p.imageBase64}" class="prod-thumb-sm" />` : ""}
+              <div>
+                <strong>${esc(p.name)}</strong> \u2014 ${Number(p.offerPercent) > 0 ? `<span style="text-decoration:line-through; color:#6b7280; font-size:12px;">\u20B9${p.mrp}</span> <strong>\u20B9${p.price}</strong> <span class="badge badge-red">${p.offerPercent}% OFF</span>` : `\u20B9${p.price}`}
+                <span class="badge badge-blue">${esc(p.category)}</span>
+                <span class="badge ${inStock ? "badge-green" : "badge-red"}">${inStock ? "In Stock" : "Out of Stock"}</span>
+                ${p.description ? `<div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${esc(p.description)}</div>` : ""}
+                <div style="font-size:12px; margin-top:5px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                  <span>\uD83D\uDCE6 <strong>${ordCount} \u092C\u093E\u0930 \u0911\u0930\u094D\u0921\u0930 \u0939\u0941\u0906</strong></span>
+                  <span>\u2B50 \u0905\u0938\u0932\u0940 \u0930\u0947\u091F\u093F\u0902\u0917 (Original): <strong>${realAvg ? `${realAvg} \u2605 (${realCnt} \u0930\u093F\u0935\u094D\u092F\u0942)` : "\u0905\u092D\u0940 \u0915\u094B\u0908 \u0930\u093F\u0935\u094D\u092F\u0942 \u0928\u0939\u0940\u0902"}</strong></span>
+                  <span>\uD83D\uDC41\uFE0F \u0915\u0938\u094D\u091F\u092E\u0930 \u0915\u094B \u0926\u093F\u0916 \u0930\u0939\u093E: ${custDisp}</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm ${inStock ? "btn-amber" : "btn-green"}" onclick="window.toggleProdStock('${p.id}', ${inStock})">${inStock ? "Mark Out of Stock" : "Mark In Stock"}</button>
+              <button class="btn btn-sm btn-gray" onclick="window.editProd('${p.id}')">Edit</button>
+              <button class="btn btn-sm" onclick="window.delProd('${p.id}')">Delete</button>
             </div>
           </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn btn-sm ${inStock ? "btn-amber" : "btn-green"}" onclick="window.toggleProdStock('${p.id}', ${inStock})">${inStock ? "Mark Out of Stock" : "Mark In Stock"}</button>
-            <button class="btn btn-sm btn-gray" onclick="window.editProd('${p.id}')">Edit</button>
-            <button class="btn btn-sm" onclick="window.delProd('${p.id}')">Delete</button>
+          <div class="rating-override-bar">
+            <strong>\u0915\u0938\u094D\u091F\u092E \u0930\u0947\u091F\u093F\u0902\u0917 \u0938\u0947\u091F \u0915\u0930\u0947\u0902:</strong>
+            <input type="number" id="ov-rate-${p.id}" min="1" max="5" step="0.1" value="${ovVal}" placeholder="1.0 - 5.0" />
+            <input type="number" id="ov-cnt-${p.id}" min="0" step="1" value="${ovCnt}" placeholder="\u0930\u093F\u0935\u094D\u092F\u0942 \u0938\u0902\u0916\u094D\u092F\u093E" />
+            <button type="button" class="btn btn-sm btn-green" onclick="window.saveOverrideRating('${p.id}')">Save Rating</button>
+            ${hasOverride ? `<button type="button" class="btn btn-sm btn-gray" onclick="window.resetOverrideRating('${p.id}')">Reset Auto</button>` : ""}
           </div>
         </div>`;
     }).join("");
@@ -812,19 +1036,34 @@
   document.getElementById("btn-add-prod").onclick = async () => {
     const selectedShopId = document.getElementById("prod-shop-select").value;
     const msg = document.getElementById("prod-msg");
-    if (!selectedShopId) { msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">पहले शॉप चुनें।</span>`; return; }
+    if (!selectedShopId) { msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">\u092A\u0939\u0932\u0947 \u0936\u0949\u092A \u091A\u0941\u0928\u0947\u0902\u0964</span>`; return; }
     const editId = document.getElementById("edit-prod-id").value;
     const name = document.getElementById("prod-name").value.trim();
     const price = Number(document.getElementById("prod-price").value);
     const category = document.getElementById("prod-cat").value;
     const description = document.getElementById("prod-desc").value.trim();
-    if (!name || !price) { msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">नाम और कीमत लिखें।</span>`; return; }
+    if (!name || !price) { msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">\u0928\u093E\u092E \u0914\u0930 \u0915\u0940\u092E\u0924 \u0932\u093F\u0916\u0947\u0902\u0964</span>`; return; }
     const shopObj = adminShops.find(s => s.id === selectedShopId);
-    const payload = { name, price, category, description, imageBase64: currentProdImgBase64 || null };
-    if (editId) await updateDoc(doc(db, "products", editId), payload);
-    else await addDoc(collection(db, "products"), { ...payload, available: true, shopId: selectedShopId, shopName: shopObj ? shopObj.name : "" });
-    msg.innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">✔ प्रोडक्ट "${name}" सेव हो गया!</span>`;
-    resetProdForm(); loadProducts();
+    const payload = { name, category, description, imageBase64: currentProdImgBase64 || null };
+    if (editId) {
+      const existing = currentShopProducts.find(x => x.id === editId);
+      const curOff = Number(existing?.offerPercent || 0);
+      if (curOff > 0) {
+        // Keep offer intact; treat entered value as new MRP and recalculate discounted selling price
+        payload.mrp = price;
+        payload.offerPercent = curOff;
+        payload.price = Math.round(price * (1 - curOff / 100));
+      } else {
+        payload.mrp = price;
+        payload.offerPercent = 0;
+        payload.price = price;
+      }
+      await updateDoc(doc(db, "products", editId), payload);
+    } else {
+      await addDoc(collection(db, "products"), { ...payload, mrp: price, offerPercent: 0, price, available: true, orderCount: 0, ratingSum: 0, ratingCount: 0, overrideRating: null, overrideRatingCount: null, shopId: selectedShopId, shopName: shopObj ? shopObj.name : "" });
+    }
+    msg.innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">\u2714 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F "${esc(name)}" \u0938\u0947\u0935 \u0939\u094B \u0917\u092F\u093E!</span>`;
+    resetProdForm(); await loadProducts(); loadOffers();
   };
   function resetProdForm() {
     document.getElementById("edit-prod-id").value = "";
@@ -843,7 +1082,7 @@
     if (!p) return;
     document.getElementById("edit-prod-id").value = p.id;
     document.getElementById("prod-name").value = p.name;
-    document.getElementById("prod-price").value = p.price;
+    document.getElementById("prod-price").value = Number(p.mrp || p.price);
     document.getElementById("prod-cat").value = p.category;
     document.getElementById("prod-desc").value = p.description || "";
     currentProdImgBase64 = p.imageBase64 || "";
@@ -856,16 +1095,21 @@
     document.getElementById("btn-cancel-prod-edit").classList.remove("hidden");
   };
   window.toggleProdStock = async (id, cur) => { await updateDoc(doc(db, "products", id), { available: !cur }); loadProducts(); };
-  window.delProd = async (id) => { await deleteDoc(doc(db, "products", id)); loadProducts(); };
+  window.delProd = async (id) => {
+    await deleteDoc(doc(db, "products", id));
+    allOfferProducts = allOfferProducts.filter(x => x.id !== id);
+    renderOffersList();
+    loadProducts();
+  };
 
   // ROADS & PINS
   async function loadRoadsAndPins() {
     const rSnap = await getDocs(collection(db, "roads"));
     document.getElementById("admin-roads-list").innerHTML = rSnap.docs.map(d =>
-      `<div class="item-row" style="display:flex; justify-content:space-between; padding:6px 10px;"><span>${d.data().name}</span><button class="btn btn-sm" onclick="window.delRoad('${d.id}')">×</button></div>`).join("");
+      `<div class="item-row" style="display:flex; justify-content:space-between; padding:6px 10px;"><span>${esc(d.data().name)}</span><button class="btn btn-sm" onclick="window.delRoad('${esc(d.id)}')">\u00D7</button></div>`).join("");
     const pSnap = await getDocs(collection(db, "serviceable_pincodes"));
     document.getElementById("admin-pins-list").innerHTML = pSnap.docs.map(d =>
-      `<div class="item-row" style="display:flex; justify-content:space-between; padding:6px 10px;"><span>${d.id}</span><button class="btn btn-sm" onclick="window.delPin('${d.id}')">×</button></div>`).join("");
+      `<div class="item-row" style="display:flex; justify-content:space-between; padding:6px 10px;"><span>${esc(d.id)}</span><button class="btn btn-sm" onclick="window.delPin('${esc(d.id)}')">\u00D7</button></div>`).join("");
   }
   document.getElementById("btn-add-road").onclick = async () => {
     const name = document.getElementById("new-road-name").value.trim();
@@ -873,7 +1117,7 @@
   };
   document.getElementById("btn-add-pin").onclick = async () => {
     const pin = document.getElementById("new-pin").value.trim();
-    if (!/^\d{6}$/.test(pin)) return alert("6 अंकों का पिन कोड डालें।");
+    if (!/^\d{6}$/.test(pin)) return alert("6 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E \u092A\u093F\u0928 \u0915\u094B\u0921 \u0921\u093E\u0932\u0947\u0902\u0964");
     await setDoc(doc(db, "serviceable_pincodes", pin), { active: true }); document.getElementById("new-pin").value = ""; loadRoadsAndPins();
   };
   window.delRoad = async (id) => { await deleteDoc(doc(db, "roads", id)); loadRoadsAndPins(); };
@@ -904,7 +1148,7 @@
       remoteOrderThresholdKm: Number(document.getElementById("set-remote-km").value) || 3,
       updatedAt: serverTimestamp()
     }, { merge: true });
-    document.getElementById("settings-msg").innerHTML = `<span style="color:var(--green); font-weight:700;">✔ सेटिंग्स सेव हो गईं!</span>`;
+    document.getElementById("settings-msg").innerHTML = `<span style="color:var(--green); font-weight:700;">\u2714 \u0938\u0947\u091F\u093F\u0902\u0917\u094D\u0938 \u0938\u0947\u0935 \u0939\u094B \u0917\u0908\u0902!</span>`;
   };
 
   // MAINTENANCE: switch saves immediately
@@ -916,22 +1160,249 @@
         maintenanceMode: on,
         maintenanceMessage: document.getElementById("set-maintenance-msg").value.trim()
       }, { merge: true });
-      msg.textContent = on ? "🔴 मेंटेनेंस चालू है, customer ऐप बंद है।" : "🟢 मेंटेनेंस बंद है, ऐप चालू है।";
-    } catch (e) { msg.textContent = "सेव नहीं हुआ: " + e.message; }
+      msg.textContent = on ? "\uD83D\uDD34 \u092E\u0947\u0902\u091F\u0947\u0928\u0947\u0902\u0938 \u091A\u093E\u0932\u0942 \u0939\u0948, customer \u0910\u092A \u092C\u0902\u0926 \u0939\u0948\u0964" : "\uD83D\uDFE2 \u092E\u0947\u0902\u091F\u0947\u0928\u0947\u0902\u0938 \u092C\u0902\u0926 \u0939\u0948, \u0910\u092A \u091A\u093E\u0932\u0942 \u0939\u0948\u0964";
+    } catch (e) { msg.textContent = "\u0938\u0947\u0935 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906: " + e.message; }
   }
   document.getElementById("toggle-maintenance").onchange = saveMaintenance;
   document.getElementById("btn-save-maintenance").onclick = saveMaintenance;
 
+  // CREATE OFFERS (5% to 80%, step 5%, shop-wise filter, instant local state update)
+  const OFFER_PERCENTS = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80];
+  let activeOfferPct = 5;
+  let allOfferProducts = [];
+
+  function buildOfferSubTabs() {
+    const wrap = document.getElementById("offer-sub-tabs");
+    if (!wrap) return;
+    wrap.innerHTML = OFFER_PERCENTS.map(pct =>
+      `<button type="button" class="tab-btn ${pct === activeOfferPct ? 'active' : ''}" data-off="${pct}">${pct}% OFF</button>`
+    ).join("");
+    wrap.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        wrap.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeOfferPct = Number(btn.dataset.off);
+        renderOffersList();
+      });
+    });
+  }
+
+  document.getElementById("offer-shop-filter").addEventListener("change", renderOffersList);
+
+  async function loadOffers() {
+    buildOfferSubTabs();
+    const snap = await getDocs(collection(db, "products"));
+    allOfferProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderOffersList();
+  }
+
+  function renderOffersList() {
+    const box = document.getElementById("admin-offers-list");
+    const shopFilter = document.getElementById("offer-shop-filter").value || "all";
+    const list = shopFilter === "all" ? allOfferProducts : allOfferProducts.filter(p => p.shopId === shopFilter);
+    if (!list.length) {
+      box.innerHTML = `<p style="color:var(--muted);">\u0907\u0938 \u0936\u0949\u092A \u092E\u0947\u0902 \u0905\u092D\u0940 \u0915\u094B\u0908 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`;
+      return;
+    }
+    box.innerHTML = list.map(p => {
+      const mrp = Number(p.mrp || p.price || 0);
+      const curOff = Number(p.offerPercent || 0);
+      const isInThisTab = curOff === activeOfferPct;
+      const previewPrice = Math.round(mrp * (1 - activeOfferPct / 100));
+
+      return `
+        <div class="item-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>${esc(p.name)}</strong> <span style="font-size:11px; color:var(--muted);">(${esc(p.shopName || "")})</span>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px;">
+              \u0905\u0938\u0932\u0940 MRP: <strong>\u20B9${mrp}</strong>
+              ${curOff > 0
+                ? ` | \u0905\u092D\u0940 \u0932\u093E\u0917\u0942: <span class="badge badge-red">${curOff}% OFF (\u20B9${p.price})</span>`
+                : ` | \u0905\u092D\u0940: <span class="badge badge-blue">MRP \u092A\u0930</span>`}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            ${isInThisTab
+              ? `<button class="btn btn-sm btn-gray" onclick="window.removeOffer('${p.id}', ${mrp})">\u2716 \u0911\u092B\u0930 \u0939\u091F\u093E\u090F\u0901 (MRP \u092A\u0930 \u0932\u093E\u090F\u0901)</button>`
+              : `<button class="btn btn-sm btn-green" onclick="window.assignOffer('${p.id}', ${mrp}, ${activeOfferPct})">+ ${activeOfferPct}% OFF \u0932\u0917\u093E\u090F\u0901 (\u20B9${previewPrice})</button>`}
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  window.assignOffer = async (prodId, mrp, pct) => {
+    const newPrice = Math.round(mrp * (1 - pct / 100));
+    await updateDoc(doc(db, "products", prodId), { mrp, offerPercent: pct, price: newPrice });
+    // Local update (no extra Firestore read!)
+    const target = allOfferProducts.find(x => x.id === prodId);
+    if (target) { target.mrp = mrp; target.offerPercent = pct; target.price = newPrice; }
+    renderOffersList();
+    loadProducts();
+  };
+
+  window.removeOffer = async (prodId, mrp) => {
+    await updateDoc(doc(db, "products", prodId), { mrp, offerPercent: 0, price: mrp });
+    // Local update (no extra Firestore read!)
+    const target = allOfferProducts.find(x => x.id === prodId);
+    if (target) { target.mrp = mrp; target.offerPercent = 0; target.price = mrp; }
+    renderOffersList();
+    loadProducts();
+  };
+
+  // REVIEWS TAB, RATING OVERRIDE & STATS SYNC (v24)
+  let activeReviewFilter = "all";
+  document.querySelectorAll("#review-filter-tabs .tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#review-filter-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeReviewFilter = btn.dataset.rf;
+      renderAdminReviews();
+    });
+  });
+
+  function renderAdminReviews() {
+    const reviewed = allAdminOrders.filter(o => o.feedbackSubmitted && o.feedback);
+    const badge = document.getElementById("reviews-count-badge");
+    if (badge) badge.textContent = reviewed.length;
+
+    const totalEl = document.getElementById("rev-stat-total");
+    const delEl = document.getElementById("rev-stat-del");
+    const foodEl = document.getElementById("rev-stat-food");
+    const lowEl = document.getElementById("rev-stat-low");
+    const listBox = document.getElementById("admin-reviews-list");
+    if (!listBox) return;
+
+    const lowList = reviewed.filter(o => Number(o.feedback.deliveryRating || 5) <= 2 || Number(o.feedback.foodRating || 5) <= 2);
+    const avgDel = reviewed.length ? (reviewed.reduce((s, o) => s + Number(o.feedback.deliveryRating || 0), 0) / reviewed.length).toFixed(1) : "-";
+    const avgFood = reviewed.length ? (reviewed.reduce((s, o) => s + Number(o.feedback.foodRating || 0), 0) / reviewed.length).toFixed(1) : "-";
+    if (totalEl) totalEl.textContent = reviewed.length;
+    if (delEl) delEl.textContent = avgDel === "-" ? "-" : `${avgDel} \u2605`;
+    if (foodEl) foodEl.textContent = avgFood === "-" ? "-" : `${avgFood} \u2605`;
+    if (lowEl) lowEl.textContent = lowList.length;
+
+    let filtered = reviewed;
+    if (activeReviewFilter === "low") {
+      filtered = lowList;
+    } else if (activeReviewFilter === "high") {
+      filtered = reviewed.filter(o => Number(o.feedback.deliveryRating || 0) >= 4 && Number(o.feedback.foodRating || 0) >= 4);
+    }
+
+    if (!filtered.length) {
+      listBox.innerHTML = `<p style="color:var(--muted);">\u0907\u0938 \u092B\u093C\u093F\u0932\u094D\u091F\u0930 \u092E\u0947\u0902 \u0905\u092D\u0940 \u0915\u094B\u0908 \u0930\u093F\u0935\u094D\u092F\u0942 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`;
+      return;
+    }
+
+    listBox.innerHTML = filtered.map(o => {
+      const fb = o.feedback;
+      const isLow = Number(fb.deliveryRating || 5) <= 2 || Number(fb.foodRating || 5) <= 2;
+      const dTags = (fb.deliveryTags || []).map(t => `<span class="fb-chip-ro">${esc(t)}</span>`).join("");
+      const fTags = (fb.foodTags || []).map(t => `<span class="fb-chip-ro">${esc(t)}</span>`).join("");
+      const pRates = (fb.productRatings || []).map(pr => `<span class="badge badge-amber" style="margin:2px 4px 2px 0;">${esc(pr.name)}: ${esc(pr.rating)}\u2605</span>`).join("");
+      const dateStr = fb.submittedAtMs ? new Date(fb.submittedAtMs).toLocaleString("en-GB") : "";
+      return `
+        <div class="item-row" style="${isLow ? 'background:#fef2f2; border:2px solid #ef4444;' : ''}">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <div>
+              <strong>#${o.id.slice(-6).toUpperCase()}</strong> \u2022 ${esc(o.customerName || "")} (${esc(o.customerPhone || "")})
+              ${isLow ? `<span class="badge badge-red">\u26A0\uFE0F LOW RATING</span>` : `<span class="badge badge-green">\u2714 REVIEWED</span>`}
+            </div>
+            <span style="font-size:11.5px; color:var(--muted);">${esc(dateStr)}</span>
+          </div>
+          <div style="margin-top:6px; font-size:13px;">
+            \uD83D\uDEF5 <strong>\u0921\u093F\u0932\u0940\u0935\u0930\u0940:</strong> ${esc(fb.deliveryRating)}\u2605 &nbsp;&nbsp;|&nbsp;&nbsp; \uD83E\uDD5F <strong>\u0916\u093E\u0928\u093E (\u0914\u0938\u0924):</strong> ${Number(fb.foodRating || 0).toFixed(1)}\u2605
+          </div>
+          ${pRates ? `<div style="margin-top:5px;">${pRates}</div>` : ""}
+          ${dTags ? `<div style="margin-top:5px; font-size:12px;"><strong>\u0921\u093F\u0932\u0940\u0935\u0930\u0940 \u091F\u0948\u092C\u094D\u0938:</strong> ${dTags}</div>` : ""}
+          ${fTags ? `<div style="margin-top:4px; font-size:12px;"><strong>\u0916\u093E\u0928\u0947 \u0915\u0947 \u091F\u0948\u092C\u094D\u0938:</strong> ${fTags}</div>` : ""}
+          ${fb.comment ? `<div style="margin-top:6px; background:#fff; padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-size:12.5px;">\uD83D\uDCAC <strong>\u0915\u092E\u0947\u0902\u091F:</strong> ${esc(fb.comment)}</div>` : ""}
+        </div>`;
+    }).join("");
+  }
+
+  window.saveOverrideRating = async (prodId) => {
+    const rateEl = document.getElementById(`ov-rate-${prodId}`);
+    const cntEl = document.getElementById(`ov-cnt-${prodId}`);
+    const val = Number(rateEl ? rateEl.value : 0);
+    if (!val || val < 1 || val > 5) {
+      alert("\u0915\u0943\u092A\u092F\u093E 1.0 \u0938\u0947 5.0 \u0915\u0947 \u092C\u0940\u091A \u0938\u0939\u0940 \u0930\u0947\u091F\u093F\u0902\u0917 \u0921\u093E\u0932\u0947\u0902 (\u091C\u0948\u0938\u0947: 4.8)\u0964");
+      return;
+    }
+    const rawCnt = cntEl ? cntEl.value.trim() : "";
+    const parsedCnt = rawCnt !== "" ? Math.max(0, Math.floor(Number(rawCnt))) : null;
+    await updateDoc(doc(db, "products", prodId), {
+      overrideRating: Number(val.toFixed(1)),
+      overrideRatingCount: parsedCnt
+    });
+    await loadProducts();
+  };
+
+  window.resetOverrideRating = async (prodId) => {
+    await updateDoc(doc(db, "products", prodId), {
+      overrideRating: null,
+      overrideRatingCount: null
+    });
+    await loadProducts();
+  };
+
+  async function syncAllProductStats() {
+    const msg1 = document.getElementById("sync-stats-msg");
+    const msg2 = document.getElementById("prod-sync-msg");
+    const setMsg = (html) => { if (msg1) msg1.innerHTML = html; if (msg2) msg2.innerHTML = html; };
+    setMsg(`<span style="color:var(--muted); font-size:12px;">\u0938\u092D\u0940 \u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0914\u0930 \u0930\u093F\u0935\u094D\u092F\u0942 \u0938\u0947 \u0921\u0947\u091F\u093E \u0938\u093F\u0902\u0915 \u0939\u094B \u0930\u0939\u093E \u0939\u0948...</span>`);
+    try {
+      const [ordSnap, prodSnap] = await Promise.all([
+        getDocs(collection(db, "orders")),
+        getDocs(collection(db, "products"))
+      ]);
+      const counts = {};
+      const rSums = {};
+      const rCnts = {};
+      ordSnap.forEach(d => {
+        const o = d.data();
+        if (o.status === "cancelled") return;
+        const pids = [...new Set((o.items || []).map(i => i.id).filter(Boolean))];
+        pids.forEach(pid => { counts[pid] = (counts[pid] || 0) + 1; });
+        if (o.feedbackSubmitted && o.feedback && Array.isArray(o.feedback.productRatings)) {
+          o.feedback.productRatings.forEach(pr => {
+            if (pr.productId && Number(pr.rating) >= 1 && Number(pr.rating) <= 5) {
+              rSums[pr.productId] = (rSums[pr.productId] || 0) + Number(pr.rating);
+              rCnts[pr.productId] = (rCnts[pr.productId] || 0) + 1;
+            }
+          });
+        }
+      });
+      const docs = prodSnap.docs;
+      for (let i = 0; i < docs.length; i += 400) {
+        const batch = writeBatch(db);
+        docs.slice(i, i + 400).forEach(pd => {
+          batch.update(pd.ref, {
+            orderCount: counts[pd.id] || 0,
+            ratingSum: rSums[pd.id] || 0,
+            ratingCount: rCnts[pd.id] || 0
+          });
+        });
+        await batch.commit();
+      }
+      setMsg(`<div style="color:var(--green); font-weight:700; font-size:12.5px;">\u2714 \u0938\u093F\u0902\u0915 \u092A\u0942\u0930\u093E \u0939\u0941\u0906! ${docs.length} \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F\u094D\u0938 \u0915\u0947 \u0911\u0930\u094D\u0921\u0930 \u0915\u093E\u0909\u0902\u091F \u0914\u0930 \u0905\u0938\u0932\u0940 \u0930\u0947\u091F\u093F\u0902\u0917 \u0905\u092A\u0921\u0947\u091F \u0939\u094B \u0917\u090F (\u0915\u0938\u094D\u091F\u092E \u0913\u0935\u0930\u0930\u093E\u0907\u0921 \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u0939\u0948\u0902)\u0964</div>`);
+      await loadProducts();
+    } catch (e) {
+      setMsg(`<div class="alert-box">\u0938\u093F\u0902\u0915 \u0924\u094D\u0930\u0941\u091F\u093F: ${esc(e.message)}</div>`);
+    }
+  }
+  document.getElementById("btn-sync-stats-reviews").onclick = syncAllProductStats;
+  document.getElementById("btn-sync-stats-prods").onclick = syncAllProductStats;
+
   // SUPPORT
   function loadTickets() {
-    onSnapshot(collection(db, "support_tickets"), (snap) => {
+    if (ticketsUnsubAdmin) ticketsUnsubAdmin();
+    ticketsUnsubAdmin = onSnapshot(collection(db, "support_tickets"), (snap) => {
       const box = document.getElementById("admin-tickets-list");
       const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-      if (!list.length) { box.innerHTML = `<p style="color:var(--muted);">कोई सपोर्ट टिकट नहीं है।</p>`; return; }
+      if (!list.length) { box.innerHTML = `<p style="color:var(--muted);">\u0915\u094B\u0908 \u0938\u092A\u094B\u0930\u094D\u091F \u091F\u093F\u0915\u091F \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`; return; }
       box.innerHTML = list.map(t => `
         <div class="item-row">
-          <strong>${esc(t.subject || "Help")}</strong> — ${esc(t.customerName || "")} (${esc(t.customerPhone || "")})
+          <strong>${esc(t.subject || "Help")}</strong> \u2014 ${esc(t.customerName || "")} (${esc(t.customerPhone || "")})
           <div style="font-size:13px; margin-top:4px;">${esc(t.message || "")}</div>
           <button class="btn btn-sm btn-green" style="margin-top:6px;" onclick="window.closeTicket('${t.id}')">Mark Resolved</button>
         </div>`).join("");
@@ -946,11 +1417,11 @@
     if (!inp) return;
     if (inp.type === "password") {
       inp.type = "text";
-      btn.textContent = "🙈";
+      btn.textContent = "\uD83D\uDE48";
       btn.setAttribute("aria-label", "Hide password");
     } else {
       inp.type = "password";
-      btn.textContent = "👁️";
+      btn.textContent = "\uD83D\uDC41\uFE0F";
       btn.setAttribute("aria-label", "Show password");
     }
   }

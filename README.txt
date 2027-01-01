@@ -1,3 +1,90 @@
+v26 CHANGES (ALL 17 AUDIT BUGS & SECURITY HARDENING FIXED)
+==========================================================
+- CRITICAL SECURITY & FIRESTORE RULES FIXES (firestore.rules):
+  * Fixed RE2 multi-line newline bypass in feedback comment rules using (?s) & (?is) flags.
+  * Enforced serverCreatedAt == request.time on order creation (blocks fake future timestamps).
+  * Hardened phone_lookup & email_lookup create rules to allow only the signed-in user's own email (prevents fake account-blocking DoS) and removed public userId exposure.
+  * Made products orderCount / ratingSum / ratingCount rules null-safe (prevents permission-denied crash when fields are missing or null).
+- CUSTOMER APP RELIABILITY & UX FIXES (index.html):
+  * Sign Up rollback: if Firestore writes fail after Auth signup, automatically cleans up the Auth user so no orphan account is left stuck.
+  * Complete Logout cleanup: unsubscribes orders listener, clears cart, savedAddresses, profile inputs, and activeShopId cleanly.
+  * Fixed Checkout address switching bug: switching to an address without a saved map pin/Google Maps link now properly clears the old address's link & resets map coordinates.
+  * Complete Checkout form reset after Place Order (clears txnId, date, time, OCR status, Google Maps link, voice note & button label).
+  * Added guard when both Pay Now & COD are disabled in Admin (hides payment boxes, disables Place Order, shows clear message).
+  * Fixed iPad/iPhone Safari voice note playback by recording with native supported MIME type (audio/mp4 fallback instead of hardcoded audio/webm).
+  * Fixed 3-minute cancel timer phone-clock-skew issue using local order-placement timestamp tracking.
+  * Feedback comment sanitizer now allows safe normal punctuation (' / & + : —) for phrases like "It's 10/10 & tasty" while still strictly blocking HTML/scripts/URLs.
+  * Preserved selected road in address dropdown on live Firestore road updates; added cart max-qty cap (50) and NaN safety; handled deleted active shop cleanly; escaped all remaining innerHTML interpolations.
+- ADMIN PANEL RELIABILITY & DATA INTEGRITY FIXES (admin.html):
+  * Chunked Media Cleanup into safe 400-doc Firestore batches (works smoothly even with 500+ / 5000+ orders).
+  * Cascade-deletes all products belonging to a shop when that shop is deleted, and updates product shopName when a shop is renamed.
+  * Automatically decrements product orderCount (and rating stats if rated) when Admin deletes a non-cancelled order.
+  * Added clear confirmation & Firebase Authentication Console reminder when deleting a customer account (+ cleans up addresses subcollection).
+  * Properly unsubscribes Fraud & Support Ticket listeners on Admin logout (fixes memory leak / duplicate reads); shows validation alert if Shop Name is empty; escaped all remaining innerHTML fields.
+- ENCODING: 100% Pure 7-bit ASCII HTML/JS preserved for flawless rendering in mobile HTML Preview apps & all browsers.
+- IMPORTANT: PUBLISH the updated firestore.rules in Firebase Console -> Firestore Database -> Rules!
+
+v25 CHANGES (EMAIL / MOBILE LOGIN + STRICT READ-ONLY PROFILE + DB LOOKUP)
+=========================================================================
+- LOGIN BY EMAIL OR MOBILE NUMBER (index.html):
+  * Login screen now has TWO separate input boxes: Email ID and 10-digit Mobile Number (with OR divider).
+  * Typing in one box automatically clears the other so there is no confusion.
+  * Instant database check via phone_lookup/{phone} and email_lookup/{email} verifies whether the Mobile Number / Email was registered during Sign Up.
+  * Password is verified securely via Firebase Auth (plain-text passwords are never stored in Firestore).
+  * Zero email verification links or verification-gate checks — direct Login immediately after Sign Up.
+- SIGN UP DUPLICATE CHECK & PERMANENT READ-ONLY FIELDS (index.html & firestore.rules):
+  * Real-time duplicate check for BOTH Mobile Number and Email ID during Sign Up (fixed silent permission-denied bug from earlier versions).
+  * Name, Primary Mobile Number, and Email ID are strictly locked as Read-Only both in the UI and in Firestore Rules (customers can only edit DOB and alternate phone numbers).
+- EXISTING CUSTOMERS SUPPORT (admin.html & index.html):
+  * Auto-syncs older accounts into phone_lookup & email_lookup the next time they log in via Email.
+  * Added 1-click "🔄 Sync Phone Login" button in Admin -> Customers to enable mobile-number login for all existing customers right away.
+  * Deleting a customer in Admin also cleans up their phone_lookup & email_lookup entries.
+- IMPORTANT: PUBLISH the updated firestore.rules in Firebase Console -> Firestore Database -> Rules!
+
+v24 CHANGES (RATINGS, FEEDBACK, POPULARITY & SECURITY)
+======================================================
+- POST-DELIVERY RATING & FEEDBACK SYSTEM (index.html):
+  * Once an order is marked "Delivered", customers see a "Rate Order" button in My Orders (1 submission per order).
+  * 1-to-5 star Delivery Partner rating + dynamic emojis (1 to 5) + multi-select feedback chips by rating tier (4-5, 3, 1-2 stars).
+  * Per-product 1-to-5 star Food rating + dynamic emojis + multi-select food quality chips by rating tier.
+  * Optional "Others" text comment with strict multi-layer Anti-XSS / Anti-Code Injection protection:
+    - Frontend live sanitizer strips HTML tags (< >), code braces ({ } [ ]), script/javascript/onerror/eval keywords, max 250 chars.
+    - Server-side Firestore Rules block HTML/script characters & keywords at the database level.
+    - Safe escaped rendering (esc()) everywhere on both Customer and Admin views.
+- CUSTOMER PRODUCT RATINGS & "MOST POPULAR" BADGE (index.html):
+  * Every product card displays its rating AND review count, e.g. "⭐ 4.6 (24)".
+  * Top 3 most ordered products per shop (with orderCount > 0) automatically display a "🔥 Most Popular" badge.
+- ADMIN REVIEWS TAB, ORDER COUNTS & RATING OVERRIDE (admin.html):
+  * New dedicated "⭐ Reviews" tab with summary dashboard (Total Reviews, Avg Delivery ★, Avg Food ★, 1★-2★ Low Rating Alerts) and filters.
+  * Feedback details also appear directly inside each Order card (highlighted in red for 1★-2★ alerts).
+  * In "Products & Menu", Admin sees exact Order Count ("X बार ऑर्डर हुआ") and real Original Customer Rating ("असली रेटिंग") for every product.
+  * Admin can set a Custom Rating (1.0-5.0) + optional custom review count for customers, or click "Reset Auto" anytime — original rating is always preserved for Admin.
+  * Added 1-click "Sync Order Counts & Ratings" button to recalculate stats from all past non-cancelled orders & reviews.
+- ENCODING FIX PRESERVED:
+  * Both index.html and admin.html are exported in 100% Pure 7-bit ASCII (Unicode HTML entities + JS \uXXXX escapes), preventing mojibake/garbled characters in local mobile HTML Preview apps as well as Chrome/GitHub/Netlify.
+- IMPORTANT: Remember to PUBLISH the updated firestore.rules in Firebase Console -> Firestore Database -> Rules!
+
+v23 CHANGES (FINAL CLEAN RELEASE)
+=================================
+- AUTH SIMPLIFIED (index.html):
+  * Completely removed Email Verification gate, links, cooldown timers, and all dead verification code.
+  * Users can log in directly with Email + Password without verifying email.
+  * Cleaned Sign Up & Login placeholders/hints; email field guides username-only entry ("केवल @ से पहले का नाम").
+  * Added Sign Up Success Popup Modal ("अकाउंट बन गया है!") with direct button to open Login tab.
+- CHECKOUT & ADDRESS CLEANUP (index.html & admin.html):
+  * Removed Country ("India") and Local Area dropdown; State & District auto-fill from 6-digit PIN code.
+  * Fixed hidden editAddress() area crash, double-comma formatting (", ,"), and deleted-address selection reset.
+- POST-ORDER CELEBRATION & 3-MINUTE CANCEL WINDOW (index.html, admin.html, firestore.rules):
+  * Added confetti celebration effect + Order Placed modal directing users to My Orders.
+  * Added 3-minute live countdown timer & Cancel Order button in My Orders (auto-hides after 3 minutes or once Order Preparing starts).
+  * Enforced strict 3-minute server-side cancellation rule in firestore.rules (PUBLISH in Firebase Console -> Firestore -> Rules!).
+  * Admin Panel highlights cancelled orders in red with CANCELLED badge and locks stage dropdown.
+- CREATE OFFERS TAB (admin.html & index.html):
+  * Added Create Offers tab (5% to 80% OFF in 5% steps; products outside offers remain at MRP).
+  * Added Shop Filter, instant local state updates (fewer Firestore reads), and automatic sync on product/shop edit & delete.
+  * Fixed main tab switching bug so active offer % button stays highlighted.
+  * Customer product cards display red "% OFF" badge + strikethrough MRP + discounted price; cart & order records store mrp & offerPercent.
+
 v17 CHANGES (review fixes)
 ==========================
 - FIXED: missing "try" in Sign Up (index.html would not load at all).

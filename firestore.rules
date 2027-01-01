@@ -1,15 +1,131 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ---------- Auth Helpers ----------
     function isSignedIn() {
       return request.auth != null;
     }
+
+    function hasAuthEmail() {
+      return isSignedIn() && request.auth.token.email is string;
+    }
+
     function isAdmin() {
-      return isSignedIn() && request.auth.token.email in [
+      return hasAuthEmail() && request.auth.token.email in [
         "nadeem786akhter@gmail.com"
       ];
     }
 
+    // ---------- Product Update Helpers ----------
+    function isValidOrderCountUpdate() {
+      return isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['orderCount'])
+        && request.resource.data.orderCount is int
+        && (
+          (!(('orderCount' in resource.data) && resource.data.orderCount is int)
+            && request.resource.data.orderCount == 1)
+          || (('orderCount' in resource.data)
+            && resource.data.orderCount is int
+            && (request.resource.data.orderCount == resource.data.orderCount + 1
+              || (resource.data.orderCount > 0
+                && request.resource.data.orderCount == resource.data.orderCount - 1)))
+        );
+    }
+
+    function isValidRatingCountStep() {
+      return request.resource.data.ratingCount is int
+        && (
+          (!(('ratingCount' in resource.data) && resource.data.ratingCount is int)
+            && request.resource.data.ratingCount == 1)
+          || (('ratingCount' in resource.data)
+            && resource.data.ratingCount is int
+            && request.resource.data.ratingCount == resource.data.ratingCount + 1)
+        );
+    }
+
+    function isValidRatingSumStep() {
+      return request.resource.data.ratingSum is int
+        && (
+          (!(('ratingSum' in resource.data) && resource.data.ratingSum is int)
+            && request.resource.data.ratingSum >= 1
+            && request.resource.data.ratingSum <= 5)
+          || (('ratingSum' in resource.data)
+            && resource.data.ratingSum is int
+            && request.resource.data.ratingSum >= resource.data.ratingSum + 1
+            && request.resource.data.ratingSum <= resource.data.ratingSum + 5)
+        );
+    }
+
+    function isValidProductRatingUpdate() {
+      return isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ratingSum', 'ratingCount'])
+        && isValidRatingCountStep()
+        && isValidRatingSumStep();
+    }
+
+    // ---------- Order Update & Feedback Helpers ----------
+    function isValidCustomerCancel() {
+      return isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && resource.data.status == "active"
+        && resource.data.stageIndex <= 1
+        && resource.data.serverCreatedAt is timestamp
+        && request.time < resource.data.serverCreatedAt + duration.value(180, 's')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'cancelled';
+    }
+
+    function isValidFeedbackRatings(fb) {
+      return fb is map
+        && fb.keys().hasAll(['deliveryRating', 'foodRating', 'deliveryTags', 'foodTags', 'productRatings', 'comment'])
+        && fb.deliveryRating is int
+        && fb.deliveryRating >= 1
+        && fb.deliveryRating <= 5
+        && fb.foodRating is number
+        && fb.foodRating >= 1
+        && fb.foodRating <= 5;
+    }
+
+    function isValidFeedbackLists(fb) {
+      return fb.deliveryTags is list
+        && fb.deliveryTags.size() <= 10
+        && fb.foodTags is list
+        && fb.foodTags.size() <= 10
+        && fb.productRatings is list
+        && fb.productRatings.size() <= 50;
+    }
+
+    function hasNoCodeChars(txt) {
+      return !txt.matches('[\\s\\S]*[<>{};=\\[\\]][\\s\\S]*');
+    }
+
+    function hasNoScriptKeywords(lowerTxt) {
+      return !lowerTxt.matches('[\\s\\S]*(javascript|vbscript|onerror|onload|onclick|onmouseover|onfocus)[\\s\\S]*')
+        && !lowerTxt.matches('[\\s\\S]*(localstorage|sessionstorage|cookie|http|eval|alert|document)[\\s\\S]*');
+    }
+
+    function isSafeFeedbackComment(fb) {
+      return fb.comment is string
+        && fb.comment.size() <= 250
+        && hasNoCodeChars(fb.comment)
+        && hasNoScriptKeywords(fb.comment.lower());
+    }
+
+    function isValidCustomerFeedback() {
+      return isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && resource.data.status == "active"
+        && resource.data.stageIndex == 5
+        && resource.data.get('feedbackSubmitted', false) == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['feedbackSubmitted', 'feedback'])
+        && request.resource.data.feedbackSubmitted == true
+        && isValidFeedbackRatings(request.resource.data.feedback)
+        && isValidFeedbackLists(request.resource.data.feedback)
+        && isSafeFeedbackComment(request.resource.data.feedback);
+    }
+
+    // ---------- Collections ----------
     match /settings/{docId} {
       allow read: if true;
       allow write: if isAdmin();
@@ -22,7 +138,10 @@ service cloud.firestore {
 
     match /products/{productId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || isValidOrderCountUpdate()
+        || isValidProductRatingUpdate();
     }
 
     match /roads/{roadId} {
@@ -35,11 +154,36 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Lookup tables for Email / Mobile Number Login & Duplicate Sign-Up Check
+    match /phone_lookup/{phone} {
+      allow get: if phone.matches("^[6-9][0-9]{9}$");
+      allow list: if isAdmin();
+      allow create: if hasAuthEmail()
+        && phone.matches("^[6-9][0-9]{9}$")
+        && request.resource.data.keys().hasOnly(['email', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.lower() == request.auth.token.email.lower();
+      allow update, delete: if isAdmin();
+    }
+
+    match /email_lookup/{email} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if hasAuthEmail()
+        && email.lower() == request.auth.token.email.lower()
+        && request.resource.data.keys().hasOnly(['exists', 'createdAt'])
+        && request.resource.data.exists == true;
+      allow update, delete: if isAdmin();
+    }
+
     match /users/{userId} {
       allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
       allow create: if isSignedIn() && request.auth.uid == userId;
-      allow update: if isSignedIn() && (request.auth.uid == userId || isAdmin());
-      // (users can only touch their own document; admin can read/update/delete)
+      // Customers can ONLY update optional profile fields; fullName, primaryPhone, email are permanently read-only
+      allow update: if isAdmin()
+        || (isSignedIn()
+            && request.auth.uid == userId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dob', 'phone2', 'phone3', 'updatedAt']));
       allow delete: if isAdmin();
 
       match /addresses/{addrId} {
@@ -54,12 +198,15 @@ service cloud.firestore {
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.stageIndex == 0
         && request.resource.data.status == "active"
+        && request.resource.data.serverCreatedAt == request.time
         && request.resource.data.total is number
         && request.resource.data.total > 0
         && request.resource.data.items is list
         && request.resource.data.items.size() > 0
         && request.resource.data.paymentMethod in ["Pay Now", "COD"];
-      allow update: if isAdmin();
+      allow update: if isAdmin()
+        || isValidCustomerCancel()
+        || isValidCustomerFeedback();
       allow delete: if isAdmin();
     }
 

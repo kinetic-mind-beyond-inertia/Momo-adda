@@ -10,13 +10,13 @@
     const b = document.createElement("div");
     b.id = "start-error";
     b.style.cssText = "position:fixed; left:10px; right:10px; bottom:10px; z-index:100000; background:#fee2e2; border:2px solid #dc2626; color:#991b1b; padding:12px; border-radius:10px; font-size:13px;";
-    b.textContent = "ऐप शुरू नहीं हो पाया (v20)। " + (window.__momoError || "इंटरनेट धीमा है या कोई file लोड नहीं हुई।") + " — इसका स्क्रीनशॉट भेजें।";
+    b.textContent = "\u0910\u092A \u0936\u0941\u0930\u0942 \u0928\u0939\u0940\u0902 \u0939\u094B \u092A\u093E\u092F\u093E (v26)\u0964 " + (window.__momoError || "\u0907\u0902\u091F\u0930\u0928\u0947\u091F \u0927\u0940\u092E\u093E \u0939\u0948 \u092F\u093E \u0915\u094B\u0908 file \u0932\u094B\u0921 \u0928\u0939\u0940\u0902 \u0939\u0941\u0908\u0964") + " \u2014 \u0907\u0938\u0915\u093E \u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F \u092D\u0947\u091C\u0947\u0902\u0964";
     document.body.appendChild(b);
   }, 8000));
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Momo Adda - परसथुआ, रोहतास</title>
+  <title>Momo Adda - &#x92A;&#x930;&#x938;&#x925;&#x941;&#x906;, &#x930;&#x94B;&#x939;&#x924;&#x93E;&#x938;</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -603,20 +603,166 @@
     }
     .pwd-toggle-btn:focus { outline: none; }
 
+
+    /* v22 Celebration Confetti */
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      z-index: 100001;
+      pointer-events: none;
+      animation: confettiFall 2.6s linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* v24 Rating, Feedback Modal & Most Popular Styles */
+    .popular-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 6px;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.28);
+      letter-spacing: 0.2px;
+    }
+    .prod-rating-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .fb-modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+      text-align: left;
+    }
+    .fb-section {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #faf9f7;
+    }
+    .fb-emoji-display {
+      text-align: center;
+      margin: 6px 0 8px;
+    }
+    .fb-emoji-big {
+      font-size: 38px;
+      line-height: 1.1;
+      display: inline-block;
+      transition: transform 0.15s;
+    }
+    .fb-emoji-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .star-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 6px 0;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+      color: #d1d5db;
+      padding: 2px;
+      transition: transform 0.12s, color 0.12s;
+    }
+    .star-btn.lit { color: #f59e0b; transform: scale(1.08); }
+    .star-btn-sm { font-size: 22px; padding: 1px; }
+    .fb-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .fb-chip {
+      background: #fff;
+      border: 1.5px solid #d1d5db;
+      border-radius: 18px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .fb-chip.selected {
+      background: #fef2f2;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(214,40,40,0.18);
+    }
+    .fb-prod-row {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    /* v25 Login Email / Mobile OR Divider */
+    .or-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 12px 0 4px;
+      color: #6b7280;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .or-divider::before, .or-divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px dashed #d1ccc6;
+    }
+    .or-divider span {
+      padding: 0 10px;
+      background: #fff;
+    }
   </style>
 </head>
 <body>
 <div id="maintenance-screen" style="display:none; position:fixed; inset:0; z-index:99999; background:linear-gradient(135deg,#b91c1c,#f97316); color:#fff; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px;">
-  <div style="font-size:72px;">🛠️</div>
+  <div style="font-size:72px;">&#x1F6E0;&#xFE0F;</div>
   <div style="font-size:26px; font-weight:900; margin-top:10px;">MOMO ADDA</div>
-  <div style="font-size:19px; font-weight:700; margin-top:14px;">मेंटेनेंस चल रहा है</div>
-  <div id="maintenance-text" style="font-size:14.5px; margin-top:10px; max-width:320px; opacity:0.95;">थोड़ी देर में वापस आते हैं!</div>
+  <div style="font-size:19px; font-weight:700; margin-top:14px;">&#x92E;&#x947;&#x902;&#x91F;&#x947;&#x928;&#x947;&#x902;&#x938; &#x91A;&#x932; &#x930;&#x939;&#x93E; &#x939;&#x948;</div>
+  <div id="maintenance-text" style="font-size:14.5px; margin-top:10px; max-width:320px; opacity:0.95;">&#x925;&#x94B;&#x921;&#x93C;&#x940; &#x926;&#x947;&#x930; &#x92E;&#x947;&#x902; &#x935;&#x93E;&#x92A;&#x938; &#x906;&#x924;&#x947; &#x939;&#x948;&#x902;!</div>
 </div>
 
   <div id="app-splash">
-    <div class="splash-emoji">🥟</div>
+    <div class="splash-emoji">&#x1F95F;</div>
     <h2>MOMO ADDA</h2>
-    <p>परसथुआ, रोहतास, बिहार</p>
+    <p>&#x92A;&#x930;&#x938;&#x925;&#x941;&#x906;, &#x930;&#x94B;&#x939;&#x924;&#x93E;&#x938;, &#x92C;&#x93F;&#x939;&#x93E;&#x930;</p>
     <div class="splash-spinner"></div>
   </div>
 
@@ -624,7 +770,7 @@
 <header>
   <div>
     <h1>MOMO ADDA</h1>
-    <small id="header-subtitle">परसथुआ, रोहतास • ताज़ा और गरमा-गरम</small>
+    <small id="header-subtitle">&#x92A;&#x930;&#x938;&#x925;&#x941;&#x906;, &#x930;&#x94B;&#x939;&#x924;&#x93E;&#x938; &#x2022; &#x924;&#x93E;&#x91C;&#x93C;&#x93E; &#x914;&#x930; &#x917;&#x930;&#x92E;&#x93E;-&#x917;&#x930;&#x92E;</small>
   </div>
   <div id="user-pill" style="font-size:11px; opacity:0.95; text-align:right;"></div>
 </header>
@@ -632,10 +778,10 @@
 <!-- Gentle Location Permission Poke Modal -->
 <div id="loc-poke-modal" class="modal-backdrop hidden">
   <div class="modal-box">
-    <div style="font-size:32px; margin-bottom:6px;">📍</div>
-    <h3 style="font-size:16px; margin-bottom:8px;">बेहतर और तेज़ डिलीवरी के लिए लोकेशन Allow करें</h3>
+    <div style="font-size:32px; margin-bottom:6px;">&#x1F4CD;</div>
+    <h3 style="font-size:16px; margin-bottom:8px;">&#x92C;&#x947;&#x939;&#x924;&#x930; &#x914;&#x930; &#x924;&#x947;&#x91C;&#x93C; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x915;&#x947; &#x932;&#x93F;&#x90F; &#x932;&#x94B;&#x915;&#x947;&#x936;&#x928; Allow &#x915;&#x930;&#x947;&#x902;</h3>
     <p style="font-size:13px; color:var(--muted); margin-bottom:14px; line-height:1.45;">
-      इससे आपकी सटीक डिलीवरी लोकेशन आसानी से सेट हो जाती है और ऑर्डर जल्दी पहुँचता है। आप चाहें तो अभी <strong>Later</strong> भी चुन सकते हैं।
+      &#x907;&#x938;&#x938;&#x947; &#x906;&#x92A;&#x915;&#x940; &#x938;&#x91F;&#x940;&#x915; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x932;&#x94B;&#x915;&#x947;&#x936;&#x928; &#x906;&#x938;&#x93E;&#x928;&#x940; &#x938;&#x947; &#x938;&#x947;&#x91F; &#x939;&#x94B; &#x91C;&#x93E;&#x924;&#x940; &#x939;&#x948; &#x914;&#x930; &#x911;&#x930;&#x94D;&#x921;&#x930; &#x91C;&#x932;&#x94D;&#x926;&#x940; &#x92A;&#x939;&#x941;&#x901;&#x91A;&#x924;&#x93E; &#x939;&#x948;&#x964; &#x906;&#x92A; &#x91A;&#x93E;&#x939;&#x947;&#x902; &#x924;&#x94B; &#x905;&#x92D;&#x940; <strong>Later</strong> &#x92D;&#x940; &#x91A;&#x941;&#x928; &#x938;&#x915;&#x924;&#x947; &#x939;&#x948;&#x902;&#x964;
     </p>
     <div class="row-2">
       <button class="btn btn-gray" id="btn-loc-later">Later</button>
@@ -644,13 +790,88 @@
   </div>
 </div>
 
+<!-- Order Success Celebration Modal -->
+<div id="order-success-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div style="font-size:48px; margin-bottom:6px;">&#x1F389;</div>
+    <h3 style="font-size:18px; color:var(--green); margin-bottom:8px;">&#x911;&#x930;&#x94D;&#x921;&#x930; &#x92A;&#x94D;&#x932;&#x947;&#x938; &#x939;&#x94B; &#x917;&#x92F;&#x93E;!</h3>
+    <p style="font-size:13.5px; color:var(--text); margin-bottom:14px; line-height:1.5;">
+      &#x906;&#x92A;&#x915;&#x93E; &#x911;&#x930;&#x94D;&#x921;&#x930; &#x938;&#x92B;&#x932;&#x924;&#x93E;&#x92A;&#x942;&#x930;&#x94D;&#x935;&#x915; &#x92A;&#x94D;&#x932;&#x947;&#x938; &#x939;&#x94B; &#x91A;&#x941;&#x915;&#x93E; &#x939;&#x948;&#x964; &#x905;&#x92A;&#x928;&#x947; &#x911;&#x930;&#x94D;&#x921;&#x930; &#x915;&#x947; &#x938;&#x94D;&#x91F;&#x947;&#x91F;&#x938; &#x915;&#x94B; &#x91C;&#x93E;&#x928;&#x928;&#x947; &#x915;&#x947; &#x932;&#x93F;&#x90F; <strong>My Orders</strong> &#x91F;&#x948;&#x92C; &#x92E;&#x947;&#x902; &#x91C;&#x93E;&#x90F;&#x901; &#x914;&#x930; &#x935;&#x939;&#x93E;&#x901; &#x938;&#x94D;&#x91F;&#x947;&#x91F;&#x938; &#x926;&#x947;&#x916;&#x947;&#x902;&#x964;
+    </p>
+    <button type="button" class="btn btn-green" id="btn-go-my-orders">My Orders &#x926;&#x947;&#x916;&#x947;&#x902;</button>
+  </div>
+</div>
+
+<!-- Sign Up Success Popup Modal (v23) -->
+<div id="signup-success-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div style="font-size:46px; margin-bottom:6px;">&#x2705;</div>
+    <h3 style="font-size:18px; color:var(--green); margin-bottom:8px;">&#x905;&#x915;&#x93E;&#x909;&#x902;&#x91F; &#x92C;&#x928; &#x917;&#x92F;&#x93E; &#x939;&#x948;!</h3>
+    <p style="font-size:13.5px; color:var(--text); margin-bottom:14px; line-height:1.5;">
+      &#x906;&#x92A;&#x915;&#x93E; &#x905;&#x915;&#x93E;&#x909;&#x902;&#x91F; &#x938;&#x92B;&#x932;&#x924;&#x93E;&#x92A;&#x942;&#x930;&#x94D;&#x935;&#x915; &#x92C;&#x928; &#x917;&#x92F;&#x93E; &#x939;&#x948;! &#x905;&#x92C; &#x906;&#x92A; <strong>Login</strong> &#x935;&#x93E;&#x932;&#x947; &#x91F;&#x948;&#x92C; &#x92E;&#x947;&#x902; &#x91C;&#x93E;&#x907;&#x90F;, &#x905;&#x92A;&#x928;&#x947; &#x905;&#x915;&#x93E;&#x909;&#x902;&#x91F; &#x92E;&#x947;&#x902; &#x932;&#x949;&#x917;&#x93F;&#x928; &#x915;&#x930;&#x93F;&#x90F; &#x914;&#x930; &#x936;&#x949;&#x92A;&#x93F;&#x902;&#x917; &#x915;&#x93E; &#x906;&#x928;&#x902;&#x926; &#x932;&#x940;&#x91C;&#x93F;&#x90F;&#x964;
+    </p>
+    <button type="button" class="btn btn-green" id="btn-signup-go-login">Login &#x91F;&#x948;&#x92C; &#x92A;&#x930; &#x91C;&#x93E;&#x90F;&#x901;</button>
+  </div>
+</div>
+
+<!-- Post-Delivery Rating & Feedback Modal (v24) -->
+<div id="feedback-modal" class="modal-backdrop hidden">
+  <div class="fb-modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="font-size:16.5px; color:var(--text);">&#x2B50; &#x905;&#x92A;&#x928;&#x93E; &#x905;&#x928;&#x941;&#x92D;&#x935; &#x936;&#x947;&#x92F;&#x930; &#x915;&#x930;&#x947;&#x902;</h3>
+      <button type="button" id="btn-close-fb" style="background:none; border:none; font-size:20px; cursor:pointer; color:#6b7280; padding:2px 6px;">&#x2716;</button>
+    </div>
+    <input type="hidden" id="fb-order-id" />
+
+    <!-- Section 1: Delivery Rating -->
+    <div class="fb-section">
+      <div style="font-weight:800; font-size:14px; margin-bottom:4px;">&#x1F6F5; 1. &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x915;&#x948;&#x938;&#x940; &#x930;&#x939;&#x940;?</div>
+      <div class="star-row" id="fb-delivery-stars"></div>
+      <div class="fb-emoji-display" id="fb-delivery-emoji-box">
+        <div class="fb-emoji-big">&#x1F642;</div>
+        <div class="fb-emoji-label">&#x915;&#x943;&#x92A;&#x92F;&#x93E; 1 &#x938;&#x947; 5 &#x938;&#x94D;&#x91F;&#x93E;&#x930; &#x91A;&#x941;&#x928;&#x947;&#x902;</div>
+      </div>
+      <div class="hint" style="margin-bottom:4px;">&#x90F;&#x915; &#x938;&#x947; &#x91C;&#x93C;&#x94D;&#x92F;&#x93E;&#x926;&#x93E; &#x935;&#x93F;&#x915;&#x932;&#x94D;&#x92A; &#x91A;&#x941;&#x928; &#x938;&#x915;&#x924;&#x947; &#x939;&#x948;&#x902;:</div>
+      <div class="fb-chips-wrap" id="fb-delivery-chips"></div>
+    </div>
+
+    <!-- Section 2: Product-wise Food Rating -->
+    <div class="fb-section">
+      <div style="font-weight:800; font-size:14px; margin-bottom:6px;">&#x1F95F; 2. &#x916;&#x93E;&#x928;&#x93E; / &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F; &#x915;&#x948;&#x938;&#x93E; &#x932;&#x917;&#x93E;?</div>
+      <div id="fb-products-container"></div>
+      <div class="fb-emoji-display" id="fb-food-emoji-box" style="margin-top:8px;">
+        <div class="fb-emoji-big">&#x1F37D;&#xFE0F;</div>
+        <div class="fb-emoji-label">&#x939;&#x930; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F; &#x915;&#x94B; &#x938;&#x94D;&#x91F;&#x93E;&#x930; &#x926;&#x947;&#x902;</div>
+      </div>
+      <div class="hint" style="margin-bottom:4px;">&#x916;&#x93E;&#x928;&#x947; &#x915;&#x947; &#x92C;&#x93E;&#x930;&#x947; &#x92E;&#x947;&#x902; (&#x90F;&#x915; &#x938;&#x947; &#x91C;&#x93C;&#x94D;&#x92F;&#x93E;&#x926;&#x93E; &#x91A;&#x941;&#x928;&#x947;&#x902;):</div>
+      <div class="fb-chips-wrap" id="fb-food-chips"></div>
+    </div>
+
+    <!-- Section 3: Optional Safe Comment -->
+    <div style="margin-bottom:10px;">
+      <label style="margin-top:0;">&#x1F4AC; &#x915;&#x941;&#x91B; &#x914;&#x930; &#x932;&#x93F;&#x916;&#x928;&#x93E; &#x91A;&#x93E;&#x939;&#x924;&#x947; &#x939;&#x948;&#x902;? (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; / Others)</label>
+      <textarea id="fb-comment" maxlength="250" rows="2" placeholder="&#x905;&#x92A;&#x928;&#x93E; &#x905;&#x928;&#x941;&#x92D;&#x935; &#x92F;&#x93E; &#x938;&#x941;&#x91D;&#x93E;&#x935; &#x932;&#x93F;&#x916;&#x947;&#x902; (&#x905;&#x927;&#x93F;&#x915;&#x924;&#x92E; 250 &#x905;&#x915;&#x94D;&#x937;&#x930;)..."></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="fb-sec-warn" style="font-size:11px; color:#dc2626; font-weight:600;"></span>
+        <span id="fb-comment-count" class="hint">0/250</span>
+      </div>
+    </div>
+
+    <div id="fb-msg"></div>
+    <div class="row-2" style="margin-top:10px;">
+      <button type="button" class="btn btn-gray" id="btn-cancel-fb">&#x92C;&#x902;&#x926; &#x915;&#x930;&#x947;&#x902;</button>
+      <button type="button" class="btn btn-green" id="btn-submit-fb">&#x92B;&#x940;&#x921;&#x92C;&#x948;&#x915; &#x938;&#x92C;&#x92E;&#x93F;&#x91F; &#x915;&#x930;&#x947;&#x902;</button>
+    </div>
+  </div>
+</div>
+
 <div class="container">
   <!-- AUTH GATE (v5: Big Banner + Separate Login & Sign Up Tabs/Windows) -->
   <div id="auth-box" class="hidden">
     <div class="welcome-banner">
-      <div style="font-size:40px; margin-bottom:4px;">🥟</div>
+      <div style="font-size:40px; margin-bottom:4px;">&#x1F95F;</div>
       <h2>MOMO ADDA</h2>
-      <p>परसथुआ, रोहतास, बिहार • ताज़ा और गरमा-गरम मोमोज़ आपके घर तक</p>
+      <p>&#x92A;&#x930;&#x938;&#x925;&#x941;&#x906;, &#x930;&#x94B;&#x939;&#x924;&#x93E;&#x938;, &#x92C;&#x93F;&#x939;&#x93E;&#x930; &#x2022; &#x924;&#x93E;&#x91C;&#x93C;&#x93E; &#x914;&#x930; &#x917;&#x930;&#x92E;&#x93E;-&#x917;&#x930;&#x92E; &#x92E;&#x94B;&#x92E;&#x94B;&#x91C;&#x93C; &#x906;&#x92A;&#x915;&#x947; &#x918;&#x930; &#x924;&#x915;</p>
     </div>
 
     <div class="auth-tab-bar">
@@ -658,13 +879,14 @@
       <button type="button" class="auth-tab-btn" id="tab-btn-signup">Sign Up</button>
     </div>
 
-    <!-- Separate Login Window (v6: Strict Email Verification + 24h Resend Cooldown + Login Lock) -->
+    <!-- Separate Login Window (v25: Email / Mobile Number + Password, No Email Verification) -->
     <div id="login-window" class="auth-window-card">
-      <div class="section-title">अपने अकाउंट में Login करें</div>
-      <p class="hint">ईमेल वेरीफाई होने के बाद ही Login बटन काम करेगा।</p>
-      <label>ईमेल आईडी (Email ID)</label>
+      <div class="section-title">&#x905;&#x92A;&#x928;&#x947; &#x905;&#x915;&#x93E;&#x909;&#x902;&#x91F; &#x92E;&#x947;&#x902; Login &#x915;&#x930;&#x947;&#x902; (&#x908;&#x92E;&#x947;&#x932; / &#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930;)</div>
+      <p class="hint">&#x928;&#x940;&#x91A;&#x947; &#x908;&#x92E;&#x947;&#x932; &#x906;&#x908;&#x921;&#x940; &#x92F;&#x93E; 10 &#x905;&#x902;&#x915;&#x94B;&#x902; &#x915;&#x93E; &#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930; &#x2014; &#x926;&#x94B;&#x928;&#x94B;&#x902; &#x92E;&#x947;&#x902; &#x938;&#x947; &#x915;&#x94B;&#x908; &#x92D;&#x940; &#x90F;&#x915; &#x921;&#x93E;&#x932;&#x947;&#x902; &#x914;&#x930; &#x92A;&#x93E;&#x938;&#x935;&#x930;&#x94D;&#x921; &#x938;&#x947; &#x932;&#x949;&#x917;&#x93F;&#x928; &#x915;&#x930;&#x947;&#x902;&#x964;</p>
+
+      <label>&#x908;&#x92E;&#x947;&#x932; &#x906;&#x908;&#x921;&#x940; (Email ID)</label>
       <div class="email-split">
-        <input type="text" id="login-email-user" placeholder="raju.420" autocomplete="off" inputmode="email" />
+        <input type="text" id="login-email-user" placeholder="&#x915;&#x947;&#x935;&#x932; @ &#x938;&#x947; &#x92A;&#x939;&#x932;&#x947; &#x915;&#x93E; &#x928;&#x93E;&#x92E;" autocomplete="off" inputmode="email" />
         <select id="login-email-domain">
           <option value="gmail.com">@gmail.com</option>
           <option value="yahoo.com">@yahoo.com</option>
@@ -675,39 +897,38 @@
           <option value="icloud.com">@icloud.com</option>
         </select>
       </div>
-      <label>पासवर्ड (Password)</label>
+      <div id="login-email-status" class="hint"></div>
+
+      <div class="or-divider"><span>&#x92F;&#x93E; (OR)</span></div>
+
+      <label style="margin-top:4px;">&#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930; (10 &#x905;&#x902;&#x915;&#x94B;&#x902; &#x915;&#x93E; &#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930;)</label>
+      <input type="tel" id="login-phone" maxlength="10" inputmode="numeric" placeholder="&#x930;&#x91C;&#x93F;&#x938;&#x94D;&#x91F;&#x930;&#x94D;&#x921; &#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930; &#x921;&#x93E;&#x932;&#x947;&#x902;" autocomplete="tel" />
+      <div id="login-phone-status" class="hint"></div>
+
+      <label>&#x92A;&#x93E;&#x938;&#x935;&#x930;&#x94D;&#x921; (Password)</label>
       <div class="pwd-wrap">
-        <input type="password" id="login-password" placeholder="अपना पासवर्ड डालें" autocomplete="current-password" />
-        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('login-password', this)" aria-label="Show password">👁️</button>
+        <input type="password" id="login-password" placeholder="&#x905;&#x92A;&#x928;&#x93E; &#x92A;&#x93E;&#x938;&#x935;&#x930;&#x94D;&#x921; &#x921;&#x93E;&#x932;&#x947;&#x902;" autocomplete="current-password" />
+        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('login-password', this)" aria-label="Show password">&#x1F441;&#xFE0F;</button>
       </div>
 
-      <div id="login-verify-status" style="margin-top:10px;"></div>
-
-      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline btn-sm" id="btn-check-verified" style="flex:1;">✔ Check Verification Status</button>
-        <button type="button" class="btn btn-gray btn-sm hidden" id="btn-resend-verify" style="flex:1;">📧 Resend Verification Link</button>
-      </div>
-      <div id="resend-timer-hint" class="hint"></div>
-
-      <button class="btn" id="btn-login" style="margin-top:14px;" disabled>Login करें</button>
+      <button class="btn" id="btn-login" style="margin-top:14px;">Login &#x915;&#x930;&#x947;&#x902;</button>
       <div id="login-msg"></div>
     </div>
 
-    <!-- Separate Sign Up Window (v6: Strict Name/Phone/Email Validations + Verification Link) -->
+    <!-- Separate Sign Up Window (Simplified v22) -->
     <div id="signup-window" class="auth-window-card hidden">
-      <div class="section-title">नया अकाउंट बनाएं (Sign Up)</div>
-      <p class="hint">पहली बार आ रहे हैं? नीचे अपनी पूरी जानकारी भरकर अकाउंट बनाएं।</p>
-      <label>पूरा नाम (सिर्फ़ अक्षर, अधिकतम 15 अक्षर) *</label>
-      <input type="text" id="signup-name" maxlength="15" placeholder="उदाहरण: Amit Kumar" />
-      <div id="signup-name-hint" class="hint">सिर्फ़ अल्फाबेट (A–Z / a–z और स्पेस) — अधिकतम 15 अक्षर।</div>
+      <div class="section-title">&#x928;&#x92F;&#x93E; &#x905;&#x915;&#x93E;&#x909;&#x902;&#x91F; &#x92C;&#x928;&#x93E;&#x90F;&#x902; (Sign Up)</div>
+      <p class="hint">&#x92A;&#x939;&#x932;&#x940; &#x92C;&#x93E;&#x930; &#x906; &#x930;&#x939;&#x947; &#x939;&#x948;&#x902;? &#x928;&#x940;&#x91A;&#x947; &#x905;&#x92A;&#x928;&#x940; &#x92A;&#x942;&#x930;&#x940; &#x91C;&#x93E;&#x928;&#x915;&#x93E;&#x930;&#x940; &#x92D;&#x930;&#x915;&#x930; &#x905;&#x915;&#x93E;&#x909;&#x902;&#x91F; &#x92C;&#x928;&#x93E;&#x90F;&#x902;&#x964;</p>
+      <label>&#x92A;&#x942;&#x930;&#x93E; &#x928;&#x93E;&#x92E; *</label>
+      <input type="text" id="signup-name" maxlength="15" />
 
-      <label>मोबाइल नंबर (10 अंक, 6–9 से शुरू) *</label>
-      <input type="tel" id="signup-phone" maxlength="10" inputmode="numeric" placeholder="उदाहरण: 9876543210" />
-      <div id="signup-phone-hint" class="hint">सिर्फ़ अंक (0–9), पहला अंक 6, 7, 8 या 9 होना चाहिए।</div>
+      <label>&#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930; *</label>
+      <input type="tel" id="signup-phone" maxlength="10" inputmode="numeric" />
+      <div id="signup-phone-status" class="hint"></div>
 
-      <label>ईमेल आईडी (Email ID — प्रॉपर डोमेन के साथ) *</label>
+      <label>&#x908;&#x92E;&#x947;&#x932; &#x906;&#x908;&#x921;&#x940; *</label>
       <div class="email-split">
-        <input type="text" id="signup-email-user" placeholder="raju.420" autocomplete="off" inputmode="email" />
+        <input type="text" id="signup-email-user" placeholder="&#x915;&#x947;&#x935;&#x932; @ &#x938;&#x947; &#x92A;&#x939;&#x932;&#x947; &#x915;&#x93E; &#x928;&#x93E;&#x92E;" autocomplete="off" inputmode="email" />
         <select id="signup-email-domain">
           <option value="gmail.com">@gmail.com</option>
           <option value="yahoo.com">@yahoo.com</option>
@@ -720,13 +941,13 @@
       </div>
       <div id="signup-email-status" class="hint"></div>
 
-      <label>क्रिएट पासवर्ड (Create Password) *</label>
+      <label>&#x915;&#x94D;&#x930;&#x93F;&#x90F;&#x91F; &#x92A;&#x93E;&#x938;&#x935;&#x930;&#x94D;&#x921; (Create Password) *</label>
       <div class="pwd-wrap">
-        <input type="password" id="signup-password" placeholder="कम से कम 6 अक्षरों का पासवर्ड" autocomplete="new-password" />
-        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('signup-password', this)" aria-label="Show password">👁️</button>
+        <input type="password" id="signup-password" placeholder="&#x915;&#x92E; &#x938;&#x947; &#x915;&#x92E; 6 &#x905;&#x915;&#x94D;&#x937;&#x930;&#x94B;&#x902; &#x915;&#x93E; &#x92A;&#x93E;&#x938;&#x935;&#x930;&#x94D;&#x921;" autocomplete="new-password" />
+        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('signup-password', this)" aria-label="Show password">&#x1F441;&#xFE0F;</button>
       </div>
 
-      <button class="btn btn-green" id="btn-signup" style="margin-top:14px;">Sign Up करें</button>
+      <button class="btn btn-green" id="btn-signup" style="margin-top:14px;">Sign Up &#x915;&#x930;&#x947;&#x902;</button>
       <div id="signup-msg"></div>
     </div>
   </div>
@@ -734,15 +955,15 @@
   <!-- TAB 1: HOME -->
   <section id="tab-home" class="hidden">
     <div id="shops-home-view">
-      <div class="section-title" style="margin-bottom:10px;">🏪 शॉप चुनें (अपनी पसंदीदा शॉप में जाएं)</div>
+      <div class="section-title" style="margin-bottom:10px;">&#x1F3EA; &#x936;&#x949;&#x92A; &#x91A;&#x941;&#x928;&#x947;&#x902; (&#x905;&#x92A;&#x928;&#x940; &#x92A;&#x938;&#x902;&#x926;&#x940;&#x926;&#x93E; &#x936;&#x949;&#x92A; &#x92E;&#x947;&#x902; &#x91C;&#x93E;&#x90F;&#x902;)</div>
       <div id="shop-cards-list">
-        <div class="card" style="text-align:center; color:var(--muted);">शॉप्स लोड हो रही हैं...</div>
+        <div class="card" style="text-align:center; color:var(--muted);">&#x936;&#x949;&#x92A;&#x94D;&#x938; &#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x940; &#x939;&#x948;&#x902;...</div>
       </div>
     </div>
 
     <div id="shop-products-view" class="hidden">
       <div class="card" style="padding:12px 14px;">
-        <button class="btn btn-outline btn-sm" id="btn-back-shops" style="margin-bottom:8px;">← सभी शॉप्स देखें</button>
+        <button class="btn btn-outline btn-sm" id="btn-back-shops" style="margin-bottom:8px;">&#x2190; &#x938;&#x92D;&#x940; &#x936;&#x949;&#x92A;&#x94D;&#x938; &#x926;&#x947;&#x916;&#x947;&#x902;</button>
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <h2 id="active-shop-name" style="font-size:17px;"></h2>
           <span id="active-shop-badge" class="shop-status-badge status-open">OPEN</span>
@@ -750,7 +971,7 @@
         <div id="active-shop-desc" class="shop-desc" style="margin-top:4px;"></div>
         <div id="active-shop-meta" class="shop-meta"></div>
         <div id="active-shop-closed-alert" class="alert alert-red hidden" style="margin-top:8px;">
-          यह शॉप अभी <strong>CLOSED</strong> है। फिलहाल इस शॉप से नए आइटम कार्ट में नहीं जोड़े जा सकते।
+          &#x92F;&#x939; &#x936;&#x949;&#x92A; &#x905;&#x92D;&#x940; <strong>CLOSED</strong> &#x939;&#x948;&#x964; &#x92B;&#x93F;&#x932;&#x939;&#x93E;&#x932; &#x907;&#x938; &#x936;&#x949;&#x92A; &#x938;&#x947; &#x928;&#x90F; &#x906;&#x907;&#x91F;&#x92E; &#x915;&#x93E;&#x930;&#x94D;&#x91F; &#x92E;&#x947;&#x902; &#x928;&#x939;&#x940;&#x902; &#x91C;&#x94B;&#x921;&#x93C;&#x947; &#x91C;&#x93E; &#x938;&#x915;&#x924;&#x947;&#x964;
         </div>
       </div>
 
@@ -768,89 +989,89 @@
   <!-- TAB 2: CART & CHECKOUT -->
   <section id="tab-cart" class="hidden">
     <div class="card">
-      <div class="section-title">आपका कार्ट (Multi-Shop Cart)</div>
+      <div class="section-title">&#x906;&#x92A;&#x915;&#x93E; &#x915;&#x93E;&#x930;&#x94D;&#x91F; (Multi-Shop Cart)</div>
       <div id="cart-items"></div>
       <div class="divider"></div>
       <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800;">
-        <span>कुल राशि (Grand Total)</span>
-        <span id="cart-total">₹0</span>
+        <span>&#x915;&#x941;&#x932; &#x930;&#x93E;&#x936;&#x93F; (Grand Total)</span>
+        <span id="cart-total">&#x20B9;0</span>
       </div>
     </div>
 
     <div id="checkout-section" class="hidden">
       <div class="card">
-        <div class="section-title">1. डिलीवरी एड्रेस चुनें (अनिवार्य)</div>
+        <div class="section-title">1. &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x90F;&#x921;&#x94D;&#x930;&#x947;&#x938; &#x91A;&#x941;&#x928;&#x947;&#x902; (&#x905;&#x928;&#x93F;&#x935;&#x93E;&#x930;&#x94D;&#x92F;)</div>
         <div id="checkout-addresses"></div>
-        <button class="btn btn-outline btn-sm" id="btn-go-add-address" style="margin-top:6px;">+ नया एड्रेस जोड़ें</button>
+        <button class="btn btn-outline btn-sm" id="btn-go-add-address" style="margin-top:6px;">+ &#x928;&#x92F;&#x93E; &#x90F;&#x921;&#x94D;&#x930;&#x947;&#x938; &#x91C;&#x94B;&#x921;&#x93C;&#x947;&#x902;</button>
       </div>
 
       <!-- Modern Map Pin + Autocomplete + Google Maps Link + Voice Note -->
       <div class="card">
-        <div class="section-title">2. डिलीवरी लोकेशन (मैप सरकाकर पिन सेट करें) और वॉइस नोट</div>
-        <p class="hint">परसथुआ और आसपास के गाँवों में मैप सरकाकर सटीक लोकेशन सेट करें या ऊपर सर्च करें।</p>
+        <div class="section-title">2. &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x932;&#x94B;&#x915;&#x947;&#x936;&#x928; (&#x92E;&#x948;&#x92A; &#x938;&#x930;&#x915;&#x93E;&#x915;&#x930; &#x92A;&#x93F;&#x928; &#x938;&#x947;&#x91F; &#x915;&#x930;&#x947;&#x902;) &#x914;&#x930; &#x935;&#x949;&#x907;&#x938; &#x928;&#x94B;&#x91F;</div>
+        <p class="hint">&#x92A;&#x930;&#x938;&#x925;&#x941;&#x906; &#x914;&#x930; &#x906;&#x938;&#x92A;&#x93E;&#x938; &#x915;&#x947; &#x917;&#x93E;&#x901;&#x935;&#x94B;&#x902; &#x92E;&#x947;&#x902; &#x92E;&#x948;&#x92A; &#x938;&#x930;&#x915;&#x93E;&#x915;&#x930; &#x938;&#x91F;&#x940;&#x915; &#x932;&#x94B;&#x915;&#x947;&#x936;&#x928; &#x938;&#x947;&#x91F; &#x915;&#x930;&#x947;&#x902; &#x92F;&#x93E; &#x90A;&#x92A;&#x930; &#x938;&#x930;&#x94D;&#x91A; &#x915;&#x930;&#x947;&#x902;&#x964;</p>
         <div class="suggest-wrap" style="margin-top:6px;">
-          <input type="text" id="order-map-search" placeholder="🔍 गाँव, बाजार या स्कूल टाइप करें (ऑटो-सजेशन)..." autocomplete="off" />
+          <input type="text" id="order-map-search" placeholder="&#x1F50D; &#x917;&#x93E;&#x901;&#x935;, &#x92C;&#x93E;&#x91C;&#x93E;&#x930; &#x92F;&#x93E; &#x938;&#x94D;&#x915;&#x942;&#x932; &#x91F;&#x93E;&#x907;&#x92A; &#x915;&#x930;&#x947;&#x902; (&#x911;&#x91F;&#x94B;-&#x938;&#x91C;&#x947;&#x936;&#x928;)..." autocomplete="off" />
           <div id="order-suggest-list" class="suggest-list hidden"></div>
         </div>
         <div class="map-wrap">
           <div id="order-map" class="map-box"></div>
-          <div id="order-center-pin" class="center-pin">📍</div>
-          <button type="button" id="btn-order-map-toggle" class="map-toggle-btn">🛰 Satellite</button>
+          <div id="order-center-pin" class="center-pin">&#x1F4CD;</div>
+          <button type="button" id="btn-order-map-toggle" class="map-toggle-btn">&#x1F6F0; Satellite</button>
         </div>
         <div class="map-info-card">
-          <div id="order-place-name" style="font-weight:700; color:var(--text);">परसथुआ चौराहा, रोहतास</div>
+          <div id="order-place-name" style="font-weight:700; color:var(--text);">&#x92A;&#x930;&#x938;&#x925;&#x941;&#x906; &#x91A;&#x94C;&#x930;&#x93E;&#x939;&#x93E;, &#x930;&#x94B;&#x939;&#x924;&#x93E;&#x938;</div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-            <span id="order-distance-badge" style="font-size:11.5px; font-weight:700; color:var(--green);">✔ In Delivery Zone</span>
-            <button type="button" class="btn btn-sm btn-outline" id="btn-order-my-location">मेरी लोकेशन</button>
+            <span id="order-distance-badge" style="font-size:11.5px; font-weight:700; color:var(--green);">&#x2714; In Delivery Zone</span>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-order-my-location">&#x92E;&#x947;&#x930;&#x940; &#x932;&#x94B;&#x915;&#x947;&#x936;&#x928;</button>
           </div>
           <div class="hint" id="order-coords">Lat: -, Lng: -</div>
         </div>
 
-        <label style="margin-top:10px;">Google Maps Share Location Link (वैकल्पिक)</label>
-        <input type="url" id="order-gmaps-link" placeholder="https://maps.app.goo.gl/... पेस्ट करें" />
+        <label style="margin-top:10px;">Google Maps Share Location Link (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915;)</label>
+        <input type="url" id="order-gmaps-link" placeholder="https://maps.app.goo.gl/... &#x92A;&#x947;&#x938;&#x94D;&#x91F; &#x915;&#x930;&#x947;&#x902;" />
 
-        <label style="margin-top:12px;">इस ऑर्डर के लिए वॉइस नोट (वैकल्पिक — बोलकर रास्ता समझाएं)</label>
-        <p class="hint">ऑर्डर सही लोकेशन पर पहुंचाने के लिए आप इसमें बोलकर रास्ता और सटीक जगह के बारे में समझाएं, ताकि डिलीवरी वाले भैया को आपका घर ढूंढने में कोई दिक्कत न हो और खाना समय पर सही जगह पहुँच सके।</p>
-        <button type="button" class="voice-btn" id="btn-order-record-voice" style="margin-top:6px;">🎤 दबाकर बोलें / रिकॉर्ड करें</button>
+        <label style="margin-top:12px;">&#x907;&#x938; &#x911;&#x930;&#x94D;&#x921;&#x930; &#x915;&#x947; &#x932;&#x93F;&#x90F; &#x935;&#x949;&#x907;&#x938; &#x928;&#x94B;&#x91F; (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x2014; &#x92C;&#x94B;&#x932;&#x915;&#x930; &#x930;&#x93E;&#x938;&#x94D;&#x924;&#x93E; &#x938;&#x92E;&#x91D;&#x93E;&#x90F;&#x902;)</label>
+        <p class="hint">&#x911;&#x930;&#x94D;&#x921;&#x930; &#x938;&#x939;&#x940; &#x932;&#x94B;&#x915;&#x947;&#x936;&#x928; &#x92A;&#x930; &#x92A;&#x939;&#x941;&#x902;&#x91A;&#x93E;&#x928;&#x947; &#x915;&#x947; &#x932;&#x93F;&#x90F; &#x906;&#x92A; &#x907;&#x938;&#x92E;&#x947;&#x902; &#x92C;&#x94B;&#x932;&#x915;&#x930; &#x930;&#x93E;&#x938;&#x94D;&#x924;&#x93E; &#x914;&#x930; &#x938;&#x91F;&#x940;&#x915; &#x91C;&#x917;&#x939; &#x915;&#x947; &#x92C;&#x93E;&#x930;&#x947; &#x92E;&#x947;&#x902; &#x938;&#x92E;&#x91D;&#x93E;&#x90F;&#x902;, &#x924;&#x93E;&#x915;&#x93F; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x935;&#x93E;&#x932;&#x947; &#x92D;&#x948;&#x92F;&#x93E; &#x915;&#x94B; &#x906;&#x92A;&#x915;&#x93E; &#x918;&#x930; &#x922;&#x942;&#x902;&#x922;&#x928;&#x947; &#x92E;&#x947;&#x902; &#x915;&#x94B;&#x908; &#x926;&#x93F;&#x915;&#x94D;&#x915;&#x924; &#x928; &#x939;&#x94B; &#x914;&#x930; &#x916;&#x93E;&#x928;&#x93E; &#x938;&#x92E;&#x92F; &#x92A;&#x930; &#x938;&#x939;&#x940; &#x91C;&#x917;&#x939; &#x92A;&#x939;&#x941;&#x901;&#x91A; &#x938;&#x915;&#x947;&#x964;</p>
+        <button type="button" class="voice-btn" id="btn-order-record-voice" style="margin-top:6px;">&#x1F3A4; &#x926;&#x92C;&#x93E;&#x915;&#x930; &#x92C;&#x94B;&#x932;&#x947;&#x902; / &#x930;&#x93F;&#x915;&#x949;&#x930;&#x94D;&#x921; &#x915;&#x930;&#x947;&#x902;</button>
         <div id="order-voice-preview" class="hidden" style="margin-top:8px; display:flex; align-items:center; gap:8px;">
           <audio id="order-voice-audio" controls style="flex:1; height:36px;"></audio>
-          <button type="button" class="btn btn-sm" id="btn-order-delete-voice" style="background:#dc2626;">डिलीट</button>
+          <button type="button" class="btn btn-sm" id="btn-order-delete-voice" style="background:#dc2626;">&#x921;&#x93F;&#x932;&#x940;&#x91F;</button>
         </div>
         <div id="order-voice-size" class="hint"></div>
       </div>
 
       <!-- Payment Section -->
       <div class="card">
-        <div class="section-title">3. पेमेंट तरीका चुनें</div>
+        <div class="section-title">3. &#x92A;&#x947;&#x92E;&#x947;&#x902;&#x91F; &#x924;&#x930;&#x940;&#x915;&#x93E; &#x91A;&#x941;&#x928;&#x947;&#x902;</div>
         <div class="pay-method-tabs" id="pay-method-tabs">
           <button type="button" class="pay-method-btn active" id="btn-method-paynow">Pay Now (UPI)</button>
           <button type="button" class="pay-method-btn" id="btn-method-cod">COD (Cash)</button>
         </div>
 
         <div id="paynow-box">
-          <p class="hint">नीचे दिए गए बटन से किसी भी UPI ऐप से पेमेंट करें या QR स्कैन करें:</p>
-          <a id="upi-deep-link" href="#" class="btn btn-green" style="margin:10px 0; text-decoration:none;">Pay ₹0 using any UPI App</a>
+          <p class="hint">&#x928;&#x940;&#x91A;&#x947; &#x926;&#x93F;&#x90F; &#x917;&#x90F; &#x92C;&#x91F;&#x928; &#x938;&#x947; &#x915;&#x93F;&#x938;&#x940; &#x92D;&#x940; UPI &#x910;&#x92A; &#x938;&#x947; &#x92A;&#x947;&#x92E;&#x947;&#x902;&#x91F; &#x915;&#x930;&#x947;&#x902; &#x92F;&#x93E; QR &#x938;&#x94D;&#x915;&#x948;&#x928; &#x915;&#x930;&#x947;&#x902;:</p>
+          <a id="upi-deep-link" href="#" class="btn btn-green" style="margin:10px 0; text-decoration:none;">Pay &#x20B9;0 using any UPI App</a>
           <div id="qrcode"></div>
           <div style="display:flex; align-items:center; justify-content:space-between; background:#f3f4f6; padding:8px 10px; border-radius:8px; margin-bottom:10px;">
             <span style="font-size:13px; font-weight:600;" id="display-upi-id">-</span>
             <button type="button" class="btn btn-sm btn-gray" id="btn-copy-upi">Copy</button>
           </div>
           <div class="divider"></div>
-          <label>पेमेंट स्क्रीनशॉट अपलोड करें (ऑटो-कंप्रेस होकर Base64 में ~80–100 KB सेव होगा)</label>
+          <label>&#x92A;&#x947;&#x92E;&#x947;&#x902;&#x91F; &#x938;&#x94D;&#x915;&#x94D;&#x930;&#x940;&#x928;&#x936;&#x949;&#x91F; &#x905;&#x92A;&#x932;&#x94B;&#x921; &#x915;&#x930;&#x947;&#x902; (&#x911;&#x91F;&#x94B;-&#x915;&#x902;&#x92A;&#x94D;&#x930;&#x947;&#x938; &#x939;&#x94B;&#x915;&#x930; Base64 &#x92E;&#x947;&#x902; ~80&#x2013;100 KB &#x938;&#x947;&#x935; &#x939;&#x94B;&#x917;&#x93E;)</label>
           <input type="file" id="payment-screenshot" accept="image/*" />
           <div id="ocr-status" class="hint"></div>
           <div id="screenshot-size" class="hint"></div>
 
-          <label>12 अंकों का UTR / Ref No. (अनिवार्य)</label>
-          <input type="text" id="pay-utr" maxlength="12" placeholder="उदाहरण: 432198765432" />
+          <label>12 &#x905;&#x902;&#x915;&#x94B;&#x902; &#x915;&#x93E; UTR / Ref No. (&#x905;&#x928;&#x93F;&#x935;&#x93E;&#x930;&#x94D;&#x92F;)</label>
+          <input type="text" id="pay-utr" maxlength="12" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: 432198765432" />
 
           <div class="row-2">
             <div>
-              <label>Amount (₹)</label>
+              <label>Amount (&#x20B9;)</label>
               <input type="text" id="pay-amount" placeholder="Auto-filled" />
             </div>
             <div>
-              <label>Transaction ID (वैकल्पिक)</label>
+              <label>Transaction ID (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915;)</label>
               <input type="text" id="pay-txnid" placeholder="Auto-filled" />
             </div>
           </div>
@@ -868,11 +1089,11 @@
         </div>
 
         <div id="cod-box" class="hidden">
-          <div class="alert alert-amber">आपने <strong>Cash on Delivery (COD)</strong> चुना है। डिलीवरी के समय पूरी राशि कैश या UPI से दें।</div>
+          <div class="alert alert-amber">&#x906;&#x92A;&#x928;&#x947; <strong>Cash on Delivery (COD)</strong> &#x91A;&#x941;&#x928;&#x93E; &#x939;&#x948;&#x964; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x915;&#x947; &#x938;&#x92E;&#x92F; &#x92A;&#x942;&#x930;&#x940; &#x930;&#x93E;&#x936;&#x93F; &#x915;&#x948;&#x936; &#x92F;&#x93E; UPI &#x938;&#x947; &#x926;&#x947;&#x902;&#x964;</div>
         </div>
 
         <div id="checkout-alert"></div>
-        <button class="btn" id="btn-place-order" style="margin-top:12px;">ऑर्डर प्लेस करें (Place Order)</button>
+        <button class="btn" id="btn-place-order" style="margin-top:12px;">&#x911;&#x930;&#x94D;&#x921;&#x930; &#x92A;&#x94D;&#x932;&#x947;&#x938; &#x915;&#x930;&#x947;&#x902; (Place Order)</button>
       </div>
     </div>
   </section>
@@ -881,55 +1102,55 @@
   <section id="tab-account" class="hidden">
     <div id="account-menu-view" class="account-menu-row">
       <button type="button" class="account-row-btn" data-acc="orders">
-        <span>📦 माय ऑर्डर्स (My Orders)</span>
-        <span class="arrow">›</span>
+        <span>&#x1F4E6; &#x92E;&#x93E;&#x92F; &#x911;&#x930;&#x94D;&#x921;&#x930;&#x94D;&#x938; (My Orders)</span>
+        <span class="arrow">&#x203A;</span>
       </button>
       <button type="button" class="account-row-btn" data-acc="addresses">
-        <span>📍 माय सेव्ड एड्रेसेस (Saved Addresses)</span>
-        <span class="arrow">›</span>
+        <span>&#x1F4CD; &#x92E;&#x93E;&#x92F; &#x938;&#x947;&#x935;&#x94D;&#x921; &#x90F;&#x921;&#x94D;&#x930;&#x947;&#x938;&#x947;&#x938; (Saved Addresses)</span>
+        <span class="arrow">&#x203A;</span>
       </button>
       <button type="button" class="account-row-btn" data-acc="profile">
-        <span>✏️ एडिट प्रोफाइल (Edit Profile)</span>
-        <span class="arrow">›</span>
+        <span>&#x270F;&#xFE0F; &#x90F;&#x921;&#x93F;&#x91F; &#x92A;&#x94D;&#x930;&#x94B;&#x92B;&#x93E;&#x907;&#x932; (Edit Profile)</span>
+        <span class="arrow">&#x203A;</span>
       </button>
       <button type="button" class="account-row-btn" data-acc="support">
-        <span>📞 कॉन्टैक्ट फॉर सपोर्ट (Support)</span>
-        <span class="arrow">›</span>
+        <span>&#x1F4DE; &#x915;&#x949;&#x928;&#x94D;&#x91F;&#x948;&#x915;&#x94D;&#x91F; &#x92B;&#x949;&#x930; &#x938;&#x92A;&#x94B;&#x930;&#x94D;&#x91F; (Support)</span>
+        <span class="arrow">&#x203A;</span>
       </button>
       <button type="button" class="account-row-btn" id="btn-logout" style="background:#fef2f2; border-color:#fca5a5; color:#b91c1c;">
-        <span>🚪 लॉग आउट / साइन आउट (Logout)</span>
-        <span class="arrow" style="color:#b91c1c;">›</span>
+        <span>&#x1F6AA; &#x932;&#x949;&#x917; &#x906;&#x909;&#x91F; / &#x938;&#x93E;&#x907;&#x928; &#x906;&#x909;&#x91F; (Logout)</span>
+        <span class="arrow" style="color:#b91c1c;">&#x203A;</span>
       </button>
     </div>
 
     <div id="acc-back-bar" class="hidden" style="margin-bottom:10px;">
-      <button type="button" class="btn btn-outline btn-sm" id="btn-acc-back">← माय अकाउंट मेनू पर वापस जाएं</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-acc-back">&#x2190; &#x92E;&#x93E;&#x92F; &#x905;&#x915;&#x93E;&#x909;&#x902;&#x91F; &#x92E;&#x947;&#x928;&#x942; &#x92A;&#x930; &#x935;&#x93E;&#x92A;&#x938; &#x91C;&#x93E;&#x90F;&#x902;</button>
     </div>
 
     <div id="acc-profile" class="card hidden">
-      <div class="section-title">एडिट प्रोफाइल (Edit Profile)</div>
-      <label>पूरा नाम (Read-Only)</label>
+      <div class="section-title">&#x90F;&#x921;&#x93F;&#x91F; &#x92A;&#x94D;&#x930;&#x94B;&#x92B;&#x93E;&#x907;&#x932; (Edit Profile)</div>
+      <label>&#x92A;&#x942;&#x930;&#x93E; &#x928;&#x93E;&#x92E; (Read-Only)</label>
       <input type="text" id="prof-name" readonly style="background:#f3f4f6; color:#4b5563; cursor:not-allowed;" />
-      <label>ईमेल आईडी (Read-Only)</label>
+      <label>&#x908;&#x92E;&#x947;&#x932; &#x906;&#x908;&#x921;&#x940; (Read-Only)</label>
       <input type="email" id="prof-email" readonly style="background:#f3f4f6; color:#4b5563; cursor:not-allowed;" />
-      <label>प्राइमरी मोबाइल नंबर (Read-Only)</label>
+      <label>&#x92A;&#x94D;&#x930;&#x93E;&#x907;&#x92E;&#x930;&#x940; &#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930; (Read-Only)</label>
       <input type="tel" id="prof-phone1" readonly style="background:#f3f4f6; color:#4b5563; cursor:not-allowed;" />
-      <label>जन्मतिथि / DOB (वैकल्पिक)</label>
+      <label>&#x91C;&#x928;&#x94D;&#x92E;&#x924;&#x93F;&#x925;&#x93F; / DOB (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915;)</label>
       <input type="date" id="prof-dob" />
-      <label>दूसरा मोबाइल नंबर (वैकल्पिक)</label>
-      <input type="tel" id="prof-phone2" maxlength="10" placeholder="वैकल्पिक दूसरा नंबर" />
-      <label>तीसरा मोबाइल नंबर (वैकल्पिक)</label>
-      <input type="tel" id="prof-phone3" maxlength="10" placeholder="वैकल्पिक तीसरा नंबर" />
-      <button class="btn" id="btn-save-profile" style="margin-top:12px;">प्रोफाइल सेव करें</button>
+      <label>&#x926;&#x942;&#x938;&#x930;&#x93E; &#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930; (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915;)</label>
+      <input type="tel" id="prof-phone2" maxlength="10" placeholder="&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x926;&#x942;&#x938;&#x930;&#x93E; &#x928;&#x902;&#x92C;&#x930;" />
+      <label>&#x924;&#x940;&#x938;&#x930;&#x93E; &#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930; (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915;)</label>
+      <input type="tel" id="prof-phone3" maxlength="10" placeholder="&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x924;&#x940;&#x938;&#x930;&#x93E; &#x928;&#x902;&#x92C;&#x930;" />
+      <button class="btn" id="btn-save-profile" style="margin-top:12px;">&#x92A;&#x94D;&#x930;&#x94B;&#x92B;&#x93E;&#x907;&#x932; &#x938;&#x947;&#x935; &#x915;&#x930;&#x947;&#x902;</button>
       <div id="profile-msg"></div>
       <div class="alert alert-amber" style="margin-top:14px; font-size:12px;">
-        <strong>नोट:</strong> यदि आपको अपना <strong>नाम, ईमेल आईडी या प्राइमरी मोबाइल नंबर</strong> बदलवाना है, तो कृपया <strong>कॉन्टैक्ट फॉर सपोर्ट</strong> के माध्यम से एडमिन से संपर्क करें।
+        <strong>&#x928;&#x94B;&#x91F;:</strong> &#x92F;&#x926;&#x93F; &#x906;&#x92A;&#x915;&#x94B; &#x905;&#x92A;&#x928;&#x93E; <strong>&#x928;&#x93E;&#x92E;, &#x908;&#x92E;&#x947;&#x932; &#x906;&#x908;&#x921;&#x940; &#x92F;&#x93E; &#x92A;&#x94D;&#x930;&#x93E;&#x907;&#x92E;&#x930;&#x940; &#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930;</strong> &#x92C;&#x926;&#x932;&#x935;&#x93E;&#x928;&#x93E; &#x939;&#x948;, &#x924;&#x94B; &#x915;&#x943;&#x92A;&#x92F;&#x93E; <strong>&#x915;&#x949;&#x928;&#x94D;&#x91F;&#x948;&#x915;&#x94D;&#x91F; &#x92B;&#x949;&#x930; &#x938;&#x92A;&#x94B;&#x930;&#x94D;&#x91F;</strong> &#x915;&#x947; &#x92E;&#x93E;&#x927;&#x94D;&#x92F;&#x92E; &#x938;&#x947; &#x90F;&#x921;&#x92E;&#x93F;&#x928; &#x938;&#x947; &#x938;&#x902;&#x92A;&#x930;&#x94D;&#x915; &#x915;&#x930;&#x947;&#x902;&#x964;
       </div>
     </div>
 
     <div id="acc-orders" class="card hidden">
-      <div class="section-title">माय ऑर्डर्स (My Orders)</div>
-      <div id="orders-list"><p class="hint">ऑर्डर्स लोड हो रहे हैं...</p></div>
+      <div class="section-title">&#x92E;&#x93E;&#x92F; &#x911;&#x930;&#x94D;&#x921;&#x930;&#x94D;&#x938; (My Orders)</div>
+      <div id="orders-list"><p class="hint">&#x911;&#x930;&#x94D;&#x921;&#x930;&#x94D;&#x938; &#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x947; &#x939;&#x948;&#x902;...</p></div>
     </div>
 
     <!-- My Saved Addresses (v19: Screenshot-style list + Add New Address form toggle + Edit/Delete 3-dot) -->
@@ -940,97 +1161,91 @@
           <span>Add new address</span>
         </button>
         <div style="font-size:13.5px; font-weight:600; color:#6b7280; margin: 4px 2px 10px;">Saved Addresses</div>
-        <div id="saved-addresses-list"><p class="hint">अभी कोई एड्रेस सेव नहीं है।</p></div>
+        <div id="saved-addresses-list"><p class="hint">&#x905;&#x92D;&#x940; &#x915;&#x94B;&#x908; &#x90F;&#x921;&#x94D;&#x930;&#x947;&#x938; &#x938;&#x947;&#x935; &#x928;&#x939;&#x940;&#x902; &#x939;&#x948;&#x964;</p></div>
       </div>
 
       <div id="addr-form-view" class="card hidden">
-        <button type="button" class="btn btn-outline btn-sm" id="btn-back-addr-list" style="margin-bottom:10px;">← वापस सेव्ड एड्रेसेस देखें</button>
-        <div class="section-title" id="addr-form-title">नया एड्रेस जोड़ें</div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-back-addr-list" style="margin-bottom:10px;">&#x2190; &#x935;&#x93E;&#x92A;&#x938; &#x938;&#x947;&#x935;&#x94D;&#x921; &#x90F;&#x921;&#x94D;&#x930;&#x947;&#x938;&#x947;&#x938; &#x926;&#x947;&#x916;&#x947;&#x902;</button>
+        <div class="section-title" id="addr-form-title">&#x928;&#x92F;&#x93E; &#x90F;&#x921;&#x94D;&#x930;&#x947;&#x938; &#x91C;&#x94B;&#x921;&#x93C;&#x947;&#x902;</div>
         <input type="hidden" id="edit-addr-id" />
 
         <!-- Dropdown Address Tag -->
-        <label>एड्रेस टैग (नाम चुनें) *</label>
+        <label>&#x90F;&#x921;&#x94D;&#x930;&#x947;&#x938; &#x91F;&#x948;&#x917; (&#x928;&#x93E;&#x92E; &#x91A;&#x941;&#x928;&#x947;&#x902;) *</label>
         <select id="addr-tag-select">
-          <option value="">-- टैग चुनें --</option>
-          <option value="घर (Home)">घर (Home)</option>
-          <option value="ऑफिस (Office)">ऑफिस (Office)</option>
-          <option value="दोस्त का घर">दोस्त का घर</option>
-          <option value="पत्नी का घर">पत्नी का घर</option>
-          <option value="दुकान (Shop)">दुकान (Shop)</option>
-          <option value="अन्य (Other)">अन्य (Other)</option>
+          <option value="">-- &#x91F;&#x948;&#x917; &#x91A;&#x941;&#x928;&#x947;&#x902; --</option>
+          <option value="&#x918;&#x930; (Home)">&#x918;&#x930; (Home)</option>
+          <option value="&#x911;&#x92B;&#x93F;&#x938; (Office)">&#x911;&#x92B;&#x93F;&#x938; (Office)</option>
+          <option value="&#x926;&#x94B;&#x938;&#x94D;&#x924; &#x915;&#x93E; &#x918;&#x930;">&#x926;&#x94B;&#x938;&#x94D;&#x924; &#x915;&#x93E; &#x918;&#x930;</option>
+          <option value="&#x92A;&#x924;&#x94D;&#x928;&#x940; &#x915;&#x93E; &#x918;&#x930;">&#x92A;&#x924;&#x94D;&#x928;&#x940; &#x915;&#x93E; &#x918;&#x930;</option>
+          <option value="&#x926;&#x941;&#x915;&#x93E;&#x928; (Shop)">&#x926;&#x941;&#x915;&#x93E;&#x928; (Shop)</option>
+          <option value="&#x905;&#x928;&#x94D;&#x92F; (Other)">&#x905;&#x928;&#x94D;&#x92F; (Other)</option>
         </select>
-        <input type="text" id="addr-tag-custom" class="hidden" style="margin-top:6px;" placeholder="अपना कस्टम टैग लिखें (जैसे: मौसी का घर)" />
+        <input type="text" id="addr-tag-custom" class="hidden" style="margin-top:6px;" placeholder="&#x905;&#x92A;&#x928;&#x93E; &#x915;&#x938;&#x94D;&#x91F;&#x92E; &#x91F;&#x948;&#x917; &#x932;&#x93F;&#x916;&#x947;&#x902; (&#x91C;&#x948;&#x938;&#x947;: &#x92E;&#x94C;&#x938;&#x940; &#x915;&#x93E; &#x918;&#x930;)" />
 
         <!-- Auto-Verify 6-digit Pincode (NO Verify Button) -->
-        <label>पिन कोड (6 अंक डालते ही ऑटो-वेरीफाई होगा) *</label>
-        <input type="text" id="addr-pincode" maxlength="6" placeholder="उदाहरण: 821108" inputmode="numeric" />
-        <div id="pin-status" class="hint">6 अंकों का पिन कोड लिखते ही राज्य और जिला अपने-आप भर जाएंगे।</div>
+        <label>&#x92A;&#x93F;&#x928; &#x915;&#x94B;&#x921; (6 &#x905;&#x902;&#x915; &#x921;&#x93E;&#x932;&#x924;&#x947; &#x939;&#x940; &#x911;&#x91F;&#x94B;-&#x935;&#x947;&#x930;&#x940;&#x92B;&#x93E;&#x908; &#x939;&#x94B;&#x917;&#x93E;) *</label>
+        <input type="text" id="addr-pincode" maxlength="6" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: 821108" inputmode="numeric" />
+        <div id="pin-status" class="hint">6 &#x905;&#x902;&#x915;&#x94B;&#x902; &#x915;&#x93E; &#x92A;&#x93F;&#x928; &#x915;&#x94B;&#x921; &#x932;&#x93F;&#x916;&#x924;&#x947; &#x939;&#x940; &#x930;&#x93E;&#x91C;&#x94D;&#x92F; &#x914;&#x930; &#x91C;&#x93F;&#x932;&#x93E; &#x905;&#x92A;&#x928;&#x947;-&#x906;&#x92A; &#x92D;&#x930; &#x91C;&#x93E;&#x90F;&#x902;&#x917;&#x947;&#x964;</div>
 
         <div class="row-2">
           <div>
-            <label>राज्य (State)</label>
-            <input type="text" id="addr-state" readonly placeholder="ऑटो-फिल" />
+            <label>&#x930;&#x93E;&#x91C;&#x94D;&#x92F; (State)</label>
+            <input type="text" id="addr-state" readonly placeholder="&#x911;&#x91F;&#x94B;-&#x92B;&#x93F;&#x932;" />
           </div>
           <div>
-            <label>जिला (District)</label>
-            <input type="text" id="addr-district" readonly placeholder="ऑटो-फिल" />
+            <label>&#x91C;&#x93F;&#x932;&#x93E; (District)</label>
+            <input type="text" id="addr-district" readonly placeholder="&#x911;&#x91F;&#x94B;-&#x92B;&#x93F;&#x932;" />
           </div>
         </div>
 
-        <label>देश (Country)</label>
-        <input type="text" id="addr-country" value="India" readonly />
 
-        <label>गाँव / एरिया / पोस्ट ऑफिस चुनें *</label>
-        <select id="addr-area">
-          <option value="">पहले 6 अंकों का पिन कोड डालें</option>
-        </select>
 
-        <label>रोड / दिशा चुनें (एडमिन द्वारा नियंत्रित) *</label>
+        <label>&#x930;&#x94B;&#x921; / &#x926;&#x93F;&#x936;&#x93E; &#x91A;&#x941;&#x928;&#x947;&#x902; (&#x90F;&#x921;&#x92E;&#x93F;&#x928; &#x926;&#x94D;&#x935;&#x93E;&#x930;&#x93E; &#x928;&#x93F;&#x92F;&#x902;&#x924;&#x94D;&#x930;&#x93F;&#x924;) *</label>
         <select id="addr-road">
-          <option value="">रोड लिस्ट लोड हो रही है...</option>
+          <option value="">&#x930;&#x94B;&#x921; &#x932;&#x93F;&#x938;&#x94D;&#x91F; &#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x940; &#x939;&#x948;...</option>
         </select>
 
-        <label>बारीक पता (किसके बगल में / स्कूल / गली / मकान नंबर) *</label>
-        <textarea id="addr-detail" placeholder="बारीकी से लिखें: प्राइमरी स्कूल के पास, चौराहे से किधर, किस दुकान/मकान के बगल में..."></textarea>
+        <label>&#x92C;&#x93E;&#x930;&#x940;&#x915; &#x92A;&#x924;&#x93E; (&#x915;&#x93F;&#x938;&#x915;&#x947; &#x92C;&#x917;&#x932; &#x92E;&#x947;&#x902; / &#x938;&#x94D;&#x915;&#x942;&#x932; / &#x917;&#x932;&#x940; / &#x92E;&#x915;&#x93E;&#x928; &#x928;&#x902;&#x92C;&#x930;) *</label>
+        <textarea id="addr-detail" placeholder="&#x92C;&#x93E;&#x930;&#x940;&#x915;&#x940; &#x938;&#x947; &#x932;&#x93F;&#x916;&#x947;&#x902;: &#x92A;&#x94D;&#x930;&#x93E;&#x907;&#x92E;&#x930;&#x940; &#x938;&#x94D;&#x915;&#x942;&#x932; &#x915;&#x947; &#x92A;&#x93E;&#x938;, &#x91A;&#x94C;&#x930;&#x93E;&#x939;&#x947; &#x938;&#x947; &#x915;&#x93F;&#x927;&#x930;, &#x915;&#x93F;&#x938; &#x926;&#x941;&#x915;&#x93E;&#x928;/&#x92E;&#x915;&#x93E;&#x928; &#x915;&#x947; &#x92C;&#x917;&#x932; &#x92E;&#x947;&#x902;..."></textarea>
 
         <!-- Modern Free Local Map with Center Fixed Bouncing Pin + Satellite Toggle + Autocomplete -->
-        <label>मैप पर जगह चुनें (परसथुआ, रोहतास और आसपास के गाँव)</label>
+        <label>&#x92E;&#x948;&#x92A; &#x92A;&#x930; &#x91C;&#x917;&#x939; &#x91A;&#x941;&#x928;&#x947;&#x902; (&#x92A;&#x930;&#x938;&#x925;&#x941;&#x906;, &#x930;&#x94B;&#x939;&#x924;&#x93E;&#x938; &#x914;&#x930; &#x906;&#x938;&#x92A;&#x93E;&#x938; &#x915;&#x947; &#x917;&#x93E;&#x901;&#x935;)</label>
         <div class="suggest-wrap">
-          <input type="text" id="addr-map-search" placeholder="🔍 गाँव, बाजार या स्कूल टाइप करें (ऑटो-सजेशन)..." autocomplete="off" />
+          <input type="text" id="addr-map-search" placeholder="&#x1F50D; &#x917;&#x93E;&#x901;&#x935;, &#x92C;&#x93E;&#x91C;&#x93E;&#x930; &#x92F;&#x93E; &#x938;&#x94D;&#x915;&#x942;&#x932; &#x91F;&#x93E;&#x907;&#x92A; &#x915;&#x930;&#x947;&#x902; (&#x911;&#x91F;&#x94B;-&#x938;&#x91C;&#x947;&#x936;&#x928;)..." autocomplete="off" />
           <div id="addr-suggest-list" class="suggest-list hidden"></div>
         </div>
         <div class="map-wrap">
           <div id="addr-map" class="map-box"></div>
-          <div id="addr-center-pin" class="center-pin">📍</div>
-          <button type="button" id="btn-addr-map-toggle" class="map-toggle-btn">🛰 Satellite</button>
+          <div id="addr-center-pin" class="center-pin">&#x1F4CD;</div>
+          <button type="button" id="btn-addr-map-toggle" class="map-toggle-btn">&#x1F6F0; Satellite</button>
         </div>
         <div class="map-info-card">
-          <div id="addr-place-name" style="font-weight:700; color:var(--text);">परसथुआ चौराहा, रोहतास</div>
+          <div id="addr-place-name" style="font-weight:700; color:var(--text);">&#x92A;&#x930;&#x938;&#x925;&#x941;&#x906; &#x91A;&#x94C;&#x930;&#x93E;&#x939;&#x93E;, &#x930;&#x94B;&#x939;&#x924;&#x93E;&#x938;</div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-            <span id="addr-distance-badge" style="font-size:11.5px; font-weight:700; color:var(--green);">✔ In Delivery Zone</span>
-            <button type="button" class="btn btn-sm btn-outline" id="btn-my-location">मेरी लोकेशन</button>
+            <span id="addr-distance-badge" style="font-size:11.5px; font-weight:700; color:var(--green);">&#x2714; In Delivery Zone</span>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-my-location">&#x92E;&#x947;&#x930;&#x940; &#x932;&#x94B;&#x915;&#x947;&#x936;&#x928;</button>
           </div>
           <div class="hint" id="addr-coords">Lat: -, Lng: -</div>
         </div>
 
         <!-- Google Maps Share Location Link -->
-        <label>Google Maps Share Location Link (वैकल्पिक)</label>
-        <input type="url" id="addr-gmaps-link" placeholder="Google Maps → Share → Copy link करके यहाँ पेस्ट करें" />
-        <p class="hint">अगर लिंक में Lat/Lng होंगे तो मैप अपने-आप उस जगह पिन सेट कर देगा।</p>
+        <label>Google Maps Share Location Link (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915;)</label>
+        <input type="url" id="addr-gmaps-link" placeholder="Google Maps &#x2192; Share &#x2192; Copy link &#x915;&#x930;&#x915;&#x947; &#x92F;&#x939;&#x93E;&#x901; &#x92A;&#x947;&#x938;&#x94D;&#x91F; &#x915;&#x930;&#x947;&#x902;" />
+        <p class="hint">&#x905;&#x917;&#x930; &#x932;&#x93F;&#x902;&#x915; &#x92E;&#x947;&#x902; Lat/Lng &#x939;&#x94B;&#x902;&#x917;&#x947; &#x924;&#x94B; &#x92E;&#x948;&#x92A; &#x905;&#x92A;&#x928;&#x947;-&#x906;&#x92A; &#x909;&#x938; &#x91C;&#x917;&#x939; &#x92A;&#x93F;&#x928; &#x938;&#x947;&#x91F; &#x915;&#x930; &#x926;&#x947;&#x917;&#x93E;&#x964;</p>
 
-        <button class="btn" id="btn-save-address" style="margin-top:12px;">एड्रेस सेव करें</button>
+        <button class="btn" id="btn-save-address" style="margin-top:12px;">&#x90F;&#x921;&#x94D;&#x930;&#x947;&#x938; &#x938;&#x947;&#x935; &#x915;&#x930;&#x947;&#x902;</button>
         <div id="addr-msg"></div>
       </div>
     </div>
 
     <div id="acc-support" class="card hidden">
-      <div class="section-title">कॉन्टैक्ट फॉर सपोर्ट (Help & Call-back)</div>
-      <p class="hint">अगर आपके किसी ऑर्डर या पेमेंट में समस्या है, तो नीचे क्लिक करके कॉल-बैक टिकट रेज़ करें। एडमिन टीम आपको जल्द कॉल करेगी।</p>
-      <label>समस्या का विषय</label>
-      <input type="text" id="ticket-subject" placeholder="उदाहरण: पेमेंट डिक्लाइन / ऑर्डर लेट / अन्य" />
-      <label>पूरी जानकारी लिखें</label>
-      <textarea id="ticket-message" placeholder="अपनी समस्या संक्षेप में लिखें..."></textarea>
-      <button class="btn" id="btn-raise-ticket" style="margin-top:10px;">रेज़ टिकट फॉर हेल्प (Raise Ticket)</button>
+      <div class="section-title">&#x915;&#x949;&#x928;&#x94D;&#x91F;&#x948;&#x915;&#x94D;&#x91F; &#x92B;&#x949;&#x930; &#x938;&#x92A;&#x94B;&#x930;&#x94D;&#x91F; (Help & Call-back)</div>
+      <p class="hint">&#x905;&#x917;&#x930; &#x906;&#x92A;&#x915;&#x947; &#x915;&#x93F;&#x938;&#x940; &#x911;&#x930;&#x94D;&#x921;&#x930; &#x92F;&#x93E; &#x92A;&#x947;&#x92E;&#x947;&#x902;&#x91F; &#x92E;&#x947;&#x902; &#x938;&#x92E;&#x938;&#x94D;&#x92F;&#x93E; &#x939;&#x948;, &#x924;&#x94B; &#x928;&#x940;&#x91A;&#x947; &#x915;&#x94D;&#x932;&#x93F;&#x915; &#x915;&#x930;&#x915;&#x947; &#x915;&#x949;&#x932;-&#x92C;&#x948;&#x915; &#x91F;&#x93F;&#x915;&#x91F; &#x930;&#x947;&#x91C;&#x93C; &#x915;&#x930;&#x947;&#x902;&#x964; &#x90F;&#x921;&#x92E;&#x93F;&#x928; &#x91F;&#x940;&#x92E; &#x906;&#x92A;&#x915;&#x94B; &#x91C;&#x932;&#x94D;&#x926; &#x915;&#x949;&#x932; &#x915;&#x930;&#x947;&#x917;&#x940;&#x964;</p>
+      <label>&#x938;&#x92E;&#x938;&#x94D;&#x92F;&#x93E; &#x915;&#x93E; &#x935;&#x93F;&#x937;&#x92F;</label>
+      <input type="text" id="ticket-subject" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: &#x92A;&#x947;&#x92E;&#x947;&#x902;&#x91F; &#x921;&#x93F;&#x915;&#x94D;&#x932;&#x93E;&#x907;&#x928; / &#x911;&#x930;&#x94D;&#x921;&#x930; &#x932;&#x947;&#x91F; / &#x905;&#x928;&#x94D;&#x92F;" />
+      <label>&#x92A;&#x942;&#x930;&#x940; &#x91C;&#x93E;&#x928;&#x915;&#x93E;&#x930;&#x940; &#x932;&#x93F;&#x916;&#x947;&#x902;</label>
+      <textarea id="ticket-message" placeholder="&#x905;&#x92A;&#x928;&#x940; &#x938;&#x92E;&#x938;&#x94D;&#x92F;&#x93E; &#x938;&#x902;&#x915;&#x94D;&#x937;&#x947;&#x92A; &#x92E;&#x947;&#x902; &#x932;&#x93F;&#x916;&#x947;&#x902;..."></textarea>
+      <button class="btn" id="btn-raise-ticket" style="margin-top:10px;">&#x930;&#x947;&#x91C;&#x93C; &#x91F;&#x93F;&#x915;&#x91F; &#x92B;&#x949;&#x930; &#x939;&#x947;&#x932;&#x94D;&#x92A; (Raise Ticket)</button>
       <div id="ticket-msg"></div>
     </div>
   </section>
@@ -1038,17 +1253,17 @@
 
 <nav class="bottom-nav hidden" id="bottom-nav">
   <button class="nav-item active" data-tab="home">
-    <span class="nav-icon">🏠</span>
-    <span>होम</span>
+    <span class="nav-icon">&#x1F3E0;</span>
+    <span>&#x939;&#x94B;&#x92E;</span>
   </button>
   <button class="nav-item" data-tab="cart">
-    <span class="nav-icon">🛒</span>
-    <span>कार्ट</span>
+    <span class="nav-icon">&#x1F6D2;</span>
+    <span>&#x915;&#x93E;&#x930;&#x94D;&#x91F;</span>
     <span class="cart-badge hidden" id="cart-badge">0</span>
   </button>
   <button class="nav-item" data-tab="account">
-    <span class="nav-icon">👤</span>
-    <span>माय अकाउंट</span>
+    <span class="nav-icon">&#x1F464;</span>
+    <span>&#x92E;&#x93E;&#x92F; &#x905;&#x915;&#x93E;&#x909;&#x902;&#x91F;</span>
   </button>
 </nav>
 
@@ -1057,11 +1272,11 @@
   import {
     getAuth, onAuthStateChanged, signInWithEmailAndPassword,
     createUserWithEmailAndPassword, fetchSignInMethodsForEmail,
-    sendEmailVerification, signOut
+    signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
-    deleteDoc, query, where, serverTimestamp, onSnapshot
+    updateDoc, deleteDoc, query, where, serverTimestamp, onSnapshot, increment
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
   import { firebaseConfig, DEFAULT_STORE_SETTINGS, LOCAL_CENTER } from "./firebase-config.js";
 
@@ -1076,7 +1291,7 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  // Local area constants (Madhuban Sweets, Parsathua, Rohtas, Bihar — 4 km delivery area)
+  // Local area constants (Madhuban Sweets, Parsathua, Rohtas, Bihar - 4 km delivery area)
   const CENTER_LAT = LOCAL_CENTER.lat || 25.2104936;
   const CENTER_LNG = LOCAL_CENTER.lng || 83.8092923;
   const DELIVERY_RADIUS_KM = LOCAL_CENTER.deliveryRadiusKm || 4;
@@ -1126,7 +1341,7 @@
   ];
 
   // v15: Do NOT auto-fetch device location on refresh/load.
-  // Location is captured ONLY when placing an order (or tapping 'मेरी लोकेशन' on map).
+  // Location is captured ONLY when placing an order (or tapping '---- ------' on map).
   function checkAndPokeLocation() {
     return;
   }
@@ -1210,7 +1425,7 @@
   // Tag Dropdown ("Other" custom box)
   document.getElementById("addr-tag-select").addEventListener("change", (e) => {
     const customBox = document.getElementById("addr-tag-custom");
-    customBox.classList.toggle("hidden", e.target.value !== "अन्य (Other)");
+    customBox.classList.toggle("hidden", e.target.value !== "\u0905\u0928\u094D\u092F (Other)");
   });
 
   // AUTH
@@ -1221,11 +1436,7 @@
     const bottomNav = document.getElementById("bottom-nav");
     const _sp = document.getElementById('app-splash'); if (_sp) _sp.style.display = 'none';
     if (user) {
-      if (justSignedUp || checkingVerify) return;
-      if (!user.emailVerified) {
-        await signOut(auth);
-        return;
-      }
+      if (justSignedUp) return;
       authBox.classList.add("hidden");
       bottomNav.classList.remove("hidden");
       switchTab("home");
@@ -1236,6 +1447,18 @@
       setTimeout(() => checkAndPokeLocation(), 800);
     } else {
       const _sp2 = document.getElementById('app-splash'); if (_sp2) _sp2.style.display = 'none';
+      if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; }
+      savedAddresses = [];
+      selectedAddressId = null;
+      currentUserOrders = [];
+      ["prof-name", "prof-email", "prof-phone1", "prof-dob", "prof-phone2", "prof-phone3"].forEach(pid => {
+        const el = document.getElementById(pid);
+        if (el) el.value = "";
+      });
+      const ol = document.getElementById("orders-list");
+      if (ol) ol.innerHTML = `<p class="hint">\u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0932\u094B\u0921 \u0939\u094B \u0930\u0939\u0947 \u0939\u0948\u0902...</p>`;
+      const al = document.getElementById("saved-addresses-list");
+      if (al) al.innerHTML = `<p class="hint">\u0905\u092D\u0940 \u0915\u094B\u0908 \u090F\u0921\u094D\u0930\u0947\u0938 \u0938\u0947\u0935 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`;
       authBox.classList.remove("hidden");
       bottomNav.classList.add("hidden");
       ["home", "cart", "account"].forEach(t => document.getElementById(`tab-${t}`).classList.add("hidden"));
@@ -1249,13 +1472,13 @@
   const loginWindow = document.getElementById("login-window");
   const signupWindow = document.getElementById("signup-window");
 
-  const ONE_DAY_MS = 24 * 60 * 60 * 1000;
   let justSignedUp = false;
-  let checkingVerify = false;
   let signupEmailBlocked = false;
+  let signupPhoneBlocked = false;
   let signupEmailTimer = null;
-  let resendCountdownInterval = null;
-  let verifiedForEmail = "";
+  let signupPhoneTimer = null;
+  let loginEmailTimer = null;
+  let loginPhoneTimer = null;
 
   const ALLOWED_EMAIL_DOMAINS = [
     "gmail.com", "yahoo.com", "yahoo.in",
@@ -1292,52 +1515,6 @@
     return u ? `${u}@${d}` : "";
   }
 
-  function getLastResendMs(email) {
-    try {
-      const key = "momo_verify_sent_" + email.toLowerCase();
-      return Number(localStorage.getItem(key) || "0");
-    } catch (e) { return 0; }
-  }
-
-  function setLastResendMs(email, ms) {
-    try {
-      const key = "momo_verify_sent_" + email.toLowerCase();
-      localStorage.setItem(key, String(ms));
-    } catch (e) {}
-  }
-
-  function formatRemaining(ms) {
-    const totalSec = Math.max(0, Math.floor(ms / 1000));
-    const h = Math.floor(totalSec / 3600);
-    const m = Math.floor((totalSec % 3600) / 60);
-    return `${h} घंटे ${m} मिनट`;
-  }
-
-  function updateResendCooldownUI(email) {
-    const resendBtn = document.getElementById("btn-resend-verify");
-    const timerHint = document.getElementById("resend-timer-hint");
-    if (resendCountdownInterval) { clearInterval(resendCountdownInterval); resendCountdownInterval = null; }
-    if (!email || !isValidEmailDomain(email)) {
-      resendBtn.classList.add("hidden");
-      timerHint.textContent = "";
-      return;
-    }
-    const tick = () => {
-      const last = getLastResendMs(email);
-      const diff = Date.now() - last;
-      if (last > 0 && diff < ONE_DAY_MS) {
-        resendBtn.disabled = true;
-        timerHint.innerHTML = `<span style="color:#b45309; font-weight:600;">⏳ नया वेरिफिकेशन लिंक ${formatRemaining(ONE_DAY_MS - diff)} बाद भेज सकते हैं (24 घंटे में 1 लिंक)।</span>`;
-      } else {
-        resendBtn.disabled = false;
-        timerHint.textContent = "";
-        if (resendCountdownInterval) { clearInterval(resendCountdownInterval); resendCountdownInterval = null; }
-      }
-    };
-    tick();
-    resendCountdownInterval = setInterval(tick, 30000);
-  }
-
   function showAuthWindow(mode) {
     const isLogin = mode === "login";
     tabBtnLogin.classList.toggle("active", isLogin);
@@ -1348,9 +1525,14 @@
   tabBtnLogin.onclick = () => showAuthWindow("login");
   tabBtnSignup.onclick = () => showAuthWindow("signup");
 
-  // Strict live input filters for Sign Up Name & Phone
+  function refreshSignupButtonState() {
+    btnSignup.disabled = signupEmailBlocked || signupPhoneBlocked;
+  }
+
+  // Strict live input filters & DB duplicate checks for Sign Up
   const signupNameInput = document.getElementById("signup-name");
   const signupPhoneInput = document.getElementById("signup-phone");
+  const signupPhoneStatus = document.getElementById("signup-phone-status");
   const signupEmailUser = document.getElementById("signup-email-user");
   const signupEmailDomain = document.getElementById("signup-email-domain");
   const signupEmailStatus = document.getElementById("signup-email-status");
@@ -1359,205 +1541,230 @@
   signupNameInput.addEventListener("input", () => {
     const cleaned = signupNameInput.value.replace(/[^A-Za-z ]/g, "").slice(0, 15);
     if (signupNameInput.value !== cleaned) signupNameInput.value = cleaned;
-    document.getElementById("signup-name-hint").textContent = `${cleaned.length}/15 अक्षर (सिर्फ़ अल्फाबेट और स्पेस)`;
   });
 
   signupPhoneInput.addEventListener("input", () => {
     let digits = signupPhoneInput.value.replace(/\D/g, "").slice(0, 10);
     if (digits.length > 0 && !/^[6-9]/.test(digits)) {
       digits = "";
-      document.getElementById("signup-phone-hint").innerHTML = `<span style="color:#dc2626; font-weight:600;">मोबाइल नंबर 6, 7, 8 या 9 से ही शुरू होना चाहिए।</span>`;
-    } else {
-      document.getElementById("signup-phone-hint").textContent = `${digits.length}/10 अंक (सिर्फ़ 0–9, 6–9 से शुरू)`;
     }
     signupPhoneInput.value = digits;
+    clearTimeout(signupPhoneTimer);
+    signupPhoneBlocked = false;
+    refreshSignupButtonState();
+    signupPhoneStatus.innerHTML = "";
+
+    if (digits.length === 10) {
+      signupPhoneStatus.textContent = "\u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u091A\u0947\u0915 \u0939\u094B \u0930\u0939\u093E \u0939\u0948...";
+      signupPhoneTimer = setTimeout(async () => {
+        try {
+          const pSnap = await getDoc(doc(db, "phone_lookup", digits));
+          if (pSnap.exists()) {
+            signupPhoneBlocked = true;
+            refreshSignupButtonState();
+            signupPhoneStatus.innerHTML = `<div class="alert alert-red" style="margin:6px 0 0;">\u092F\u0939 \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u092A\u0939\u0932\u0947 \u0938\u0947 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0939\u0948! \u0915\u0943\u092A\u092F\u093E <strong>Login</strong> \u091F\u0948\u092C \u092E\u0947\u0902 \u091C\u093E\u0915\u0930 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964</div>`;
+          } else {
+            signupPhoneStatus.innerHTML = `<span style="color:#15803d; font-weight:600;">\u2714 \u092F\u0939 \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0909\u092A\u0932\u092C\u094D\u0927 \u0939\u0948\u0964</span>`;
+          }
+        } catch (e) {
+          signupPhoneStatus.innerHTML = "";
+        }
+      }, 350);
+    }
   });
 
-  // Strict live username filter + real-time email duplicate check
+  // Strict live username filter + real-time email duplicate check (via email_lookup + Auth)
   function handleSignupEmailChange() {
     const cleaned = sanitizeEmailUsername(signupEmailUser.value);
     if (signupEmailUser.value !== cleaned) signupEmailUser.value = cleaned;
 
     clearTimeout(signupEmailTimer);
     signupEmailBlocked = false;
-    btnSignup.disabled = false;
+    refreshSignupButtonState();
     const email = getSignupEmail();
     signupEmailStatus.innerHTML = "";
     if (!cleaned) return;
 
     if (!isValidEmailUsername(cleaned)) {
       signupEmailBlocked = true;
-      btnSignup.disabled = true;
-      signupEmailStatus.innerHTML = `<span style="color:#dc2626; font-weight:600;">✖ यूज़रनेम के अंत में डॉट (.) नहीं हो सकता।</span>`;
+      refreshSignupButtonState();
+      signupEmailStatus.innerHTML = `<span style="color:#dc2626; font-weight:600;">\u2716 \u092F\u0942\u091C\u093C\u0930\u0928\u0947\u092E \u0915\u0947 \u0905\u0902\u0924 \u092E\u0947\u0902 \u0921\u0949\u091F (.) \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u0924\u093E\u0964</span>`;
       return;
     }
 
     signupEmailTimer = setTimeout(async () => {
       try {
-        const methods = await fetchSignInMethodsForEmail(auth, email);
-        if (methods && methods.length > 0) {
+        let alreadyExists = false;
+        try {
+          const eSnap = await getDoc(doc(db, "email_lookup", email));
+          if (eSnap.exists()) alreadyExists = true;
+        } catch (e) {}
+        if (!alreadyExists) {
+          try {
+            const methods = await fetchSignInMethodsForEmail(auth, email);
+            if (methods && methods.length > 0) alreadyExists = true;
+          } catch (e) {}
+        }
+        if (alreadyExists) {
           signupEmailBlocked = true;
-          btnSignup.disabled = true;
-          signupEmailStatus.innerHTML = `<div class="alert alert-red" style="margin:6px 0 0;">यह ईमेल आईडी पहले से रजिस्टर्ड है! कृपया <strong>Login</strong> टैब में जाकर लॉगिन करें।</div>`;
+          refreshSignupButtonState();
+          signupEmailStatus.innerHTML = `<div class="alert alert-red" style="margin:6px 0 0;">\u092F\u0939 \u0908\u092E\u0947\u0932 \u0906\u0908\u0921\u0940 \u092A\u0939\u0932\u0947 \u0938\u0947 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0939\u0948! \u0915\u0943\u092A\u092F\u093E <strong>Login</strong> \u091F\u0948\u092C \u092E\u0947\u0902 \u091C\u093E\u0915\u0930 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964</div>`;
         } else {
-          const uSnap = await getDocs(query(collection(db, "users"), where("email", "==", email)));
-          if (!uSnap.empty) {
-            signupEmailBlocked = true;
-            btnSignup.disabled = true;
-            signupEmailStatus.innerHTML = `<div class="alert alert-red" style="margin:6px 0 0;">यह ईमेल आईडी पहले से रजिस्टर्ड है! कृपया <strong>Login</strong> टैब में जाकर लॉगिन करें।</div>`;
-          } else {
-            signupEmailStatus.innerHTML = `<span style="color:#15803d; font-weight:600;">✔ ${email} उपलब्ध है।</span>`;
-          }
+          signupEmailStatus.innerHTML = `<span style="color:#15803d; font-weight:600;">\u2714 ${email} \u0909\u092A\u0932\u092C\u094D\u0927 \u0939\u0948\u0964</span>`;
         }
       } catch (e) {}
-    }, 550);
+    }, 450);
   }
   signupEmailUser.addEventListener("input", handleSignupEmailChange);
   signupEmailDomain.addEventListener("change", handleSignupEmailChange);
 
-  // Login Verification Gate & Lock
+  // Direct Login Handler (v25: Email OR 10-digit Mobile Number + Password, Live DB Verification)
   const loginEmailUser = document.getElementById("login-email-user");
   const loginEmailDomain = document.getElementById("login-email-domain");
+  const loginEmailStatus = document.getElementById("login-email-status");
+  const loginPhoneInput = document.getElementById("login-phone");
+  const loginPhoneStatus = document.getElementById("login-phone-status");
   const loginPassInput = document.getElementById("login-password");
-  const loginVerifyStatus = document.getElementById("login-verify-status");
-  const btnCheckVerified = document.getElementById("btn-check-verified");
-  const btnResendVerify = document.getElementById("btn-resend-verify");
   const btnLogin = document.getElementById("btn-login");
 
-  function resetLoginLock() {
-    verifiedForEmail = "";
-    btnLogin.disabled = true;
-    loginVerifyStatus.innerHTML = "";
-    btnResendVerify.classList.add("hidden");
-    document.getElementById("resend-timer-hint").textContent = "";
-  }
-  loginEmailUser.addEventListener("input", () => {
+  function handleLoginEmailInput() {
     const cleaned = sanitizeEmailUsername(loginEmailUser.value);
     if (loginEmailUser.value !== cleaned) loginEmailUser.value = cleaned;
-    resetLoginLock();
-  });
-  loginEmailDomain.addEventListener("change", resetLoginLock);
-  loginPassInput.addEventListener("input", () => {
-    if (getLoginEmail() !== verifiedForEmail) btnLogin.disabled = true;
+    clearTimeout(loginEmailTimer);
+    loginEmailStatus.innerHTML = "";
+    if (!cleaned) return;
+    // Clear mobile box when user types email
+    loginPhoneInput.value = "";
+    loginPhoneStatus.innerHTML = "";
+
+    const email = getLoginEmail();
+    if (!isValidEmailDomain(email)) return;
+
+    loginEmailTimer = setTimeout(async () => {
+      try {
+        const eSnap = await getDoc(doc(db, "email_lookup", email));
+        if (eSnap.exists()) {
+          loginEmailStatus.innerHTML = `<span style="color:#15803d; font-weight:600;">\u2714 \u092F\u0939 \u0908\u092E\u0947\u0932 \u0906\u0908\u0921\u0940 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0939\u0948! \u0905\u092C \u0928\u0940\u091A\u0947 \u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u0921\u093E\u0932\u0947\u0902\u0964</span>`;
+        } else {
+          loginEmailStatus.innerHTML = `<span style="color:#b45309; font-weight:600;">\u2139 \u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u0921\u093E\u0932\u0915\u0930 Login \u0926\u092C\u093E\u090F\u0901 (\u0905\u0915\u093E\u0909\u0902\u091F \u0928 \u0939\u094B\u0928\u0947 \u092A\u0930 Sign Up \u0915\u0930\u0947\u0902)\u0964</span>`;
+        }
+      } catch (e) {}
+    }, 450);
+  }
+  loginEmailUser.addEventListener("input", handleLoginEmailInput);
+  loginEmailDomain.addEventListener("change", () => {
+    if (loginEmailUser.value.trim()) handleLoginEmailInput();
   });
 
-  btnCheckVerified.onclick = async () => {
-    const email = getLoginEmail();
+  loginPhoneInput.addEventListener("input", () => {
+    let digits = loginPhoneInput.value.replace(/\D/g, "").slice(0, 10);
+    if (digits.length > 0 && !/^[6-9]/.test(digits)) {
+      digits = "";
+    }
+    loginPhoneInput.value = digits;
+    clearTimeout(loginPhoneTimer);
+    loginPhoneStatus.innerHTML = "";
+    if (!digits) return;
+    // Clear email box when user types mobile number
+    loginEmailUser.value = "";
+    loginEmailStatus.innerHTML = "";
+
+    if (digits.length === 10) {
+      loginPhoneStatus.textContent = "\u0921\u0947\u091F\u093E\u092C\u0947\u0938 \u092E\u0947\u0902 \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u091C\u093E\u0901\u091A\u093E \u091C\u093E \u0930\u0939\u093E \u0939\u0948...";
+      loginPhoneTimer = setTimeout(async () => {
+        try {
+          const pSnap = await getDoc(doc(db, "phone_lookup", digits));
+          if (pSnap.exists() && pSnap.data().email) {
+            loginPhoneStatus.innerHTML = `<span style="color:#15803d; font-weight:600;">\u2714 \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u092E\u093F\u0932 \u0917\u092F\u093E! \u0905\u092C \u0928\u0940\u091A\u0947 \u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u0921\u093E\u0932\u0915\u0930 Login \u0915\u0930\u0947\u0902\u0964</span>`;
+          } else {
+            loginPhoneStatus.innerHTML = `<span style="color:#dc2626; font-weight:600;">\u2716 \u092F\u0939 \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 \u0928\u0902\u092C\u0930 \u0921\u093E\u0932\u0947\u0902 \u092F\u093E Sign Up \u0915\u0930\u0947\u0902\u0964</span>`;
+          }
+        } catch (e) {
+          loginPhoneStatus.innerHTML = "";
+        }
+      }, 300);
+    }
+  });
+
+  btnLogin.onclick = async () => {
+    const emailRaw = getLoginEmail();
+    const phoneRaw = loginPhoneInput.value.trim();
     const pass = loginPassInput.value;
     const msg = document.getElementById("login-msg");
     msg.innerHTML = "";
-    loginVerifyStatus.innerHTML = "";
-    btnLogin.disabled = true;
 
-    if (!email || !isValidEmailDomain(email)) {
-      loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;">कृपया प्रॉपर डोमेन के साथ सही ईमेल आईडी डालें (जैसे @gmail.com)।</div>`;
+    if (!emailRaw && !phoneRaw) {
+      msg.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u0905\u092A\u0928\u0940 \u0908\u092E\u0947\u0932 \u0906\u0908\u0921\u0940 \u092F\u093E 10 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0921\u093E\u0932\u0947\u0902\u0964</div>`;
       return;
     }
     if (!pass || pass.length < 6) {
-      loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;">वेरिफिकेशन स्टेटस जांचने के लिए पासवर्ड भी डालें।</div>`;
+      msg.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u0915\u092E \u0938\u0947 \u0915\u092E 6 \u0905\u0915\u094D\u0937\u0930\u094B\u0902 \u0915\u093E \u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u0921\u093E\u0932\u0947\u0902\u0964</div>`;
       return;
     }
 
-    btnCheckVerified.disabled = true;
-    btnCheckVerified.textContent = "जांच हो रही है...";
+    let targetEmail = "";
+    let usedPhoneLogin = false;
+
+    btnLogin.disabled = true;
+    btnLogin.textContent = "\u0935\u0947\u0930\u0940\u092B\u093E\u0908 \u0939\u094B \u0930\u0939\u093E \u0939\u0948...";
     try {
-      checkingVerify = true;
-      const cred = await signInWithEmailAndPassword(auth, email, pass);
-      await cred.user.reload();
-      if (cred.user.emailVerified) {
-        verifiedForEmail = email;
-        btnLogin.disabled = false;
-        btnResendVerify.classList.add("hidden");
-        document.getElementById("resend-timer-hint").textContent = "";
-        loginVerifyStatus.innerHTML = `<div class="alert alert-green" style="margin:0;"><strong>✔ ईमेल वेरीफाई हो चुका है!</strong> अब नीचे <strong>Login करें</strong> बटन दबाकर ऐप में प्रवेश करें।</div>`;
-        await signOut(auth);
+      if (phoneRaw) {
+        usedPhoneLogin = true;
+        if (!/^[6-9]\d{9}$/.test(phoneRaw)) {
+          msg.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 10 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0921\u093E\u0932\u0947\u0902 (6, 7, 8 \u092F\u093E 9 \u0938\u0947 \u0936\u0941\u0930\u0942)\u0964</div>`;
+          return;
+        }
+        const pSnap = await getDoc(doc(db, "phone_lookup", phoneRaw));
+        if (!pSnap.exists() || !pSnap.data().email) {
+          msg.innerHTML = `<div class="alert alert-red">\u092F\u0939 \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0921\u0947\u091F\u093E\u092C\u0947\u0938 \u092E\u0947\u0902 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 \u0928\u0902\u092C\u0930 \u0921\u093E\u0932\u0947\u0902, \u0905\u092A\u0928\u0940 \u0908\u092E\u0947\u0932 \u0938\u0947 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902 \u092F\u093E \u092A\u0939\u0932\u0947 <strong>Sign Up</strong> \u0915\u0930\u0947\u0902\u0964</div>`;
+          return;
+        }
+        targetEmail = String(pSnap.data().email).trim().toLowerCase();
       } else {
-        verifiedForEmail = "";
-        btnLogin.disabled = true;
-        btnResendVerify.classList.remove("hidden");
-        loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;"><strong>✖ आपका ईमेल अभी वेरीफाई नहीं हुआ है।</strong><br/>कृपया अपने ईमेल में भेजे गए लिंक पर क्लिक करके वेरीफाई करें, उसके बाद ही Login बटन चालू होगा।</div>`;
-        updateResendCooldownUI(email);
-        await signOut(auth);
+        if (!isValidEmailDomain(emailRaw)) {
+          msg.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 \u0908\u092E\u0947\u0932 \u0906\u0908\u0921\u0940 \u0921\u093E\u0932\u0947\u0902\u0964</div>`;
+          return;
+        }
+        targetEmail = emailRaw;
       }
-    } catch (e) {
-      const errTxt = (e.code === "auth/too-many-requests")
-        ? "बहुत बार कोशिश करने से यह थोड़ी देर के लिए लॉक हो गया है। कृपया 2–3 मिनट बाद दोबारा कोशिश करें।"
-        : (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" ? "ईमेल आईडी या पासवर्ड गलत है।" : e.message);
-      loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;">${errTxt}</div>`;
-    } finally {
-      checkingVerify = false;
-      btnCheckVerified.disabled = false;
-      btnCheckVerified.textContent = "✔ Check Verification Status";
-    }
-  };
 
-  btnResendVerify.onclick = async () => {
-    const email = getLoginEmail();
-    const pass = loginPassInput.value;
-    if (!email || !pass) return;
-    const last = getLastResendMs(email);
-    if (last > 0 && (Date.now() - last) < ONE_DAY_MS) {
-      updateResendCooldownUI(email);
-      return;
-    }
-    btnResendVerify.disabled = true;
-    try {
-      checkingVerify = true;
-      const cred = await signInWithEmailAndPassword(auth, email, pass);
-      if (cred.user.emailVerified) {
-        verifiedForEmail = email;
-        btnLogin.disabled = false;
-        btnResendVerify.classList.add("hidden");
-        loginVerifyStatus.innerHTML = `<div class="alert alert-green" style="margin:0;"><strong>✔ यह ईमेल पहले ही वेरीफाई हो चुका है!</strong> अब Login करें।</div>`;
-      } else {
-        await sendEmailVerification(cred.user);
-        setLastResendMs(email, Date.now());
-        loginVerifyStatus.innerHTML = `<div class="alert alert-green" style="margin:0;">✔ नया वेरिफिकेशन लिंक आपके ईमेल पर भेज दिया गया है। अब ईमेल खोलकर वेरीफाई करें।</div>`;
-        updateResendCooldownUI(email);
-      }
-      await signOut(auth);
-    } catch (e) {
-      loginVerifyStatus.innerHTML = `<div class="alert alert-red" style="margin:0;">${e.message}</div>`;
-      btnResendVerify.disabled = false;
-    } finally {
-      checkingVerify = false;
-    }
-  };
-
-  // Strict Login Handler (only runs when emailVerified check unlocked it)
-  btnLogin.onclick = async () => {
-    const email = getLoginEmail();
-    const pass = loginPassInput.value;
-    const msg = document.getElementById("login-msg");
-    msg.innerHTML = "";
-    if (email !== verifiedForEmail || btnLogin.disabled) {
-      msg.innerHTML = `<div class="alert alert-red">कृपया पहले ऊपर <strong>Check Verification Status</strong> दबाकर ईमेल वेरीफाई जांचें।</div>`;
-      return;
-    }
-    try {
       justSignedUp = false;
-      checkingVerify = false;
-      const cred = await signInWithEmailAndPassword(auth, email, pass);
-      await cred.user.reload();
-      if (!cred.user.emailVerified) {
-        await signOut(auth);
-        btnLogin.disabled = true;
-        verifiedForEmail = "";
-        btnResendVerify.classList.remove("hidden");
-        updateResendCooldownUI(email);
-        msg.innerHTML = `<div class="alert alert-red">बिना ईमेल वेरीफाई किए लॉगिन नहीं होगा। कृपया पहले ईमेल लिंक पर क्लिक करें।</div>`;
-      }
+      await signInWithEmailAndPassword(auth, targetEmail, pass);
     } catch (e) {
-      msg.innerHTML = `<div class="alert alert-red">${e.message}</div>`;
+      let errTxt = e.message;
+      if (e.code === "auth/too-many-requests") {
+        errTxt = "\u092C\u0939\u0941\u0924 \u092C\u093E\u0930 \u0915\u094B\u0936\u093F\u0936 \u0915\u0930\u0928\u0947 \u0938\u0947 \u092F\u0939 \u0925\u094B\u0921\u093C\u0940 \u0926\u0947\u0930 \u0915\u0947 \u0932\u093F\u090F \u0932\u0949\u0915 \u0939\u094B \u0917\u092F\u093E \u0939\u0948\u0964 \u0915\u0943\u092A\u092F\u093E 2\u20133 \u092E\u093F\u0928\u091F \u092C\u093E\u0926 \u0926\u094B\u092C\u093E\u0930\u093E \u0915\u094B\u0936\u093F\u0936 \u0915\u0930\u0947\u0902\u0964";
+      } else if (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" || e.code === "auth/user-not-found") {
+        if (usedPhoneLogin) {
+          errTxt = "\u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u092E\u093F\u0932 \u0917\u092F\u093E, \u0932\u0947\u0915\u093F\u0928 \u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u0917\u0932\u0924 \u0939\u0948! \u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 \u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u0921\u093E\u0932\u0947\u0902\u0964";
+        } else {
+          let emailInDb = false;
+          try {
+            const eSnap = await getDoc(doc(db, "email_lookup", targetEmail));
+            if (eSnap.exists()) emailInDb = true;
+          } catch (ex) {}
+          errTxt = emailInDb
+            ? "\u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u0917\u0932\u0924 \u0939\u0948! \u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 \u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u0921\u093E\u0932\u0947\u0902\u0964"
+            : "\u092F\u0939 \u0908\u092E\u0947\u0932 \u0906\u0908\u0921\u0940 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0928\u0939\u0940\u0902 \u0939\u0948 \u092F\u093E \u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u0917\u0932\u0924 \u0939\u0948\u0964";
+        }
+      }
+      msg.innerHTML = `<div class="alert alert-red">${esc(errTxt)}</div>`;
+    } finally {
+      btnLogin.disabled = false;
+      btnLogin.textContent = "Login \u0915\u0930\u0947\u0902";
     }
   };
 
-  // Strict Sign Up Handler
+  // Strict Sign Up Handler (v25: Checks duplicate Phone & Email, saves lookup docs, no email verification)
   btnSignup.onclick = async () => {
     const msg = document.getElementById("signup-msg");
     msg.innerHTML = "";
+    if (signupPhoneBlocked) {
+      msg.innerHTML = `<div class="alert alert-red">\u092F\u0939 \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u092A\u0939\u0932\u0947 \u0938\u0947 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0939\u0948\u0964 \u0915\u0943\u092A\u092F\u093E Login \u091F\u0948\u092C \u0938\u0947 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964</div>`;
+      return;
+    }
     if (signupEmailBlocked) {
-      msg.innerHTML = `<div class="alert alert-red">यह ईमेल आईडी पहले से रजिस्टर्ड है। कृपया Login टैब से लॉगिन करें।</div>`;
+      msg.innerHTML = `<div class="alert alert-red">\u092F\u0939 \u0908\u092E\u0947\u0932 \u0906\u0908\u0921\u0940 \u092A\u0939\u0932\u0947 \u0938\u0947 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0939\u0948\u0964 \u0915\u0943\u092A\u092F\u093E Login \u091F\u0948\u092C \u0938\u0947 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964</div>`;
       return;
     }
     const fullName = signupNameInput.value.trim();
@@ -1566,61 +1773,129 @@
     const pass = document.getElementById("signup-password").value;
 
     if (!fullName || !/^[A-Za-z ]{1,15}$/.test(fullName)) {
-      msg.innerHTML = `<div class="alert alert-red">कृपया सही नाम लिखें (सिर्फ़ अल्फाबेट और स्पेस, अधिकतम 15 अक्षर, कोई नंबर नहीं)।</div>`;
+      msg.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 \u0928\u093E\u092E \u0932\u093F\u0916\u0947\u0902 (\u0938\u093F\u0930\u094D\u092B\u093C \u0905\u0932\u094D\u092B\u093E\u092C\u0947\u091F \u0914\u0930 \u0938\u094D\u092A\u0947\u0938, \u0905\u0927\u093F\u0915\u0924\u092E 15 \u0905\u0915\u094D\u0937\u0930, \u0915\u094B\u0908 \u0928\u0902\u092C\u0930 \u0928\u0939\u0940\u0902)\u0964</div>`;
       return;
     }
     if (!/^[6-9]\d{9}$/.test(phone)) {
-      msg.innerHTML = `<div class="alert alert-red">कृपया सही 10 अंकों का मोबाइल नंबर लिखें (6, 7, 8 या 9 से शुरू)।</div>`;
+      msg.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 10 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0932\u093F\u0916\u0947\u0902 (6, 7, 8 \u092F\u093E 9 \u0938\u0947 \u0936\u0941\u0930\u0942)\u0964</div>`;
       return;
     }
     if (!email || !isValidEmailDomain(email)) {
-      msg.innerHTML = `<div class="alert alert-red">कृपया प्रॉपर डोमेन के साथ सही ईमेल आईडी लिखें (उदाहरण: @gmail.com, @yahoo.com)।</div>`;
+      msg.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u092A\u094D\u0930\u0949\u092A\u0930 \u0921\u094B\u092E\u0947\u0928 \u0915\u0947 \u0938\u093E\u0925 \u0938\u0939\u0940 \u0908\u092E\u0947\u0932 \u0906\u0908\u0921\u0940 \u0932\u093F\u0916\u0947\u0902 (\u0909\u0926\u093E\u0939\u0930\u0923: @gmail.com, @yahoo.com)\u0964</div>`;
       return;
     }
     if (!pass || pass.length < 6) {
-      msg.innerHTML = `<div class="alert alert-red">कृपया कम से कम 6 अक्षरों का पासवर्ड बनाएं।</div>`;
+      msg.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u0915\u092E \u0938\u0947 \u0915\u092E 6 \u0905\u0915\u094D\u0937\u0930\u094B\u0902 \u0915\u093E \u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u092C\u0928\u093E\u090F\u0902\u0964</div>`;
       return;
     }
 
     btnSignup.disabled = true;
-    btnSignup.textContent = "अकाउंट बन रहा है...";
+    btnSignup.textContent = "\u0905\u0915\u093E\u0909\u0902\u091F \u092C\u0928 \u0930\u0939\u093E \u0939\u0948...";
     try {
+      // Pre-check phone_lookup & email_lookup before creating Auth account
+      try {
+        const pChk = await getDoc(doc(db, "phone_lookup", phone));
+        if (pChk.exists()) {
+          signupPhoneBlocked = true;
+          refreshSignupButtonState();
+          btnSignup.textContent = "Sign Up \u0915\u0930\u0947\u0902";
+          msg.innerHTML = `<div class="alert alert-red">\u092F\u0939 \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u092A\u0939\u0932\u0947 \u0938\u0947 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0939\u0948! \u0915\u0943\u092A\u092F\u093E <strong>Login</strong> \u091F\u0948\u092C \u092E\u0947\u0902 \u091C\u093E\u0915\u0930 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964</div>`;
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        const eChk = await getDoc(doc(db, "email_lookup", email));
+        if (eChk.exists()) {
+          signupEmailBlocked = true;
+          refreshSignupButtonState();
+          btnSignup.textContent = "Sign Up \u0915\u0930\u0947\u0902";
+          msg.innerHTML = `<div class="alert alert-red">\u092F\u0939 \u0908\u092E\u0947\u0932 \u0906\u0908\u0921\u0940 \u092A\u0939\u0932\u0947 \u0938\u0947 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0939\u0948! \u0915\u0943\u092A\u092F\u093E <strong>Login</strong> \u091F\u0948\u092C \u092E\u0947\u0902 \u091C\u093E\u0915\u0930 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964</div>`;
+          return;
+        }
+      } catch (e) {}
+
       justSignedUp = true;
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
-      await setDoc(doc(db, "users", cred.user.uid), {
-        fullName,
-        primaryPhone: phone,
-        email,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-
-      // Send Email Verification Link & start 24h cooldown timer
-      await sendEmailVerification(cred.user);
-      setLastResendMs(email, Date.now());
+      try {
+        await Promise.all([
+          setDoc(doc(db, "users", cred.user.uid), {
+            fullName,
+            primaryPhone: phone,
+            email,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          }, { merge: true }),
+          setDoc(doc(db, "phone_lookup", phone), {
+            email,
+            createdAt: serverTimestamp()
+          }),
+          setDoc(doc(db, "email_lookup", email), {
+            exists: true,
+            createdAt: serverTimestamp()
+          })
+        ]);
+      } catch (dbErr) {
+        // Rollback newly created Auth account so no orphan/half-created user gets stuck
+        try { await cred.user.delete(); } catch (delErr) { await signOut(auth).catch(() => {}); }
+        throw dbErr;
+      }
 
       await signOut(auth);
       justSignedUp = false;
 
-      signupEmailBlocked = true;
-      btnSignup.disabled = true;
-      btnSignup.textContent = "Sign Up पूरा हुआ";
-      msg.innerHTML = `<div class="alert alert-green"><strong>आपका साइन-अप पूरा हो चुका है और अकाउंट बन चुका है!</strong><br/>आपके ईमेल (<strong>${email}</strong>) पर <strong>वेरिफिकेशन लिंक</strong> भेजा जा चुका है। कृपया अपना ईमेल खोलकर अकाउंट वेरीफाई करें, उसके बाद <strong>Login</strong> टैब में जाकर लॉगिन करें।</div>`;
+      // Pre-fill login phone/email convenience & clear signup form
+      const createdUser = signupEmailUser.value.trim().toLowerCase();
+      const createdDomain = signupEmailDomain.value;
+      signupNameInput.value = "";
+      signupPhoneInput.value = "";
+      signupPhoneStatus.innerHTML = "";
+      signupEmailUser.value = "";
+      signupEmailStatus.innerHTML = "";
+      document.getElementById("signup-password").value = "";
+      signupEmailBlocked = false;
+      signupPhoneBlocked = false;
+      btnSignup.disabled = false;
+      btnSignup.textContent = "Sign Up \u0915\u0930\u0947\u0902";
+
+      loginPhoneInput.value = "";
+      loginPhoneStatus.innerHTML = "";
+      loginEmailUser.value = createdUser;
+      loginEmailDomain.value = createdDomain;
+      loginEmailStatus.innerHTML = `<span style="color:#15803d; font-weight:600;">\u2714 \u0906\u092A\u0915\u093E \u0905\u0915\u093E\u0909\u0902\u091F \u0924\u0948\u092F\u093E\u0930 \u0939\u0948! \u0928\u0940\u091A\u0947 \u092A\u093E\u0938\u0935\u0930\u094D\u0921 \u0921\u093E\u0932\u0947\u0902 (\u092F\u093E \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0938\u0947 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902)\u0964</span>`;
+      msg.innerHTML = "";
+
+      const signupModal = document.getElementById("signup-success-modal");
+      signupModal.classList.remove("hidden");
+      document.getElementById("btn-signup-go-login").onclick = () => {
+        signupModal.classList.add("hidden");
+        showAuthWindow("login");
+        loginPassInput.focus();
+      };
     } catch (e) {
       justSignedUp = false;
       if (e.code === "auth/email-already-in-use") {
         signupEmailBlocked = true;
         btnSignup.disabled = true;
-        msg.innerHTML = `<div class="alert alert-red">यह ईमेल आईडी पहले से रजिस्टर्ड है! कृपया <strong>Login</strong> टैब में जाकर लॉगिन करें।</div>`;
+        btnSignup.textContent = "Sign Up \u0915\u0930\u0947\u0902";
+        msg.innerHTML = `<div class="alert alert-red">\u092F\u0939 \u0908\u092E\u0947\u0932 \u0906\u0908\u0921\u0940 \u092A\u0939\u0932\u0947 \u0938\u0947 \u0930\u091C\u093F\u0938\u094D\u091F\u0930\u094D\u0921 \u0939\u0948! \u0915\u0943\u092A\u092F\u093E <strong>Login</strong> \u091F\u0948\u092C \u092E\u0947\u0902 \u091C\u093E\u0915\u0930 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964</div>`;
       } else {
         btnSignup.disabled = false;
-        btnSignup.textContent = "Sign Up करें";
-        msg.innerHTML = `<div class="alert alert-red">${e.message}</div>`;
+        btnSignup.textContent = "Sign Up \u0915\u0930\u0947\u0902";
+        msg.innerHTML = `<div class="alert alert-red">${esc(e.message)}</div>`;
       }
     }
   };
 
-  document.getElementById("btn-logout").onclick = () => signOut(auth);
+  document.getElementById("btn-logout").onclick = async () => {
+    if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; }
+    cart = {};
+    localStorage.removeItem("momo_adda_cart");
+    localStorage.removeItem("momo_adda_active_shop");
+    activeShopId = null;
+    updateCartBadge();
+    await signOut(auth);
+  };
 
   // LOAD CONFIG, SHOPS, PRODUCTS
   async function loadAppConfig() {
@@ -1634,7 +1909,7 @@
       const underMaintenance = storeSettings.maintenanceMode === true;
       if (mScreen) {
         mScreen.style.display = underMaintenance ? "flex" : "none";
-        if (underMaintenance) document.getElementById("maintenance-text").textContent = storeSettings.maintenanceMessage || "थोड़ी देर में वापस आते हैं!";
+        if (underMaintenance) document.getElementById("maintenance-text").textContent = storeSettings.maintenanceMessage || "\u0925\u094B\u0921\u093C\u0940 \u0926\u0947\u0930 \u092E\u0947\u0902 \u0935\u093E\u092A\u0938 \u0906\u0924\u0947 \u0939\u0948\u0902!";
       }
     });
 
@@ -1671,7 +1946,7 @@
       if (changed.length) {
         const names = changed.map(id => allProducts.find(p => p.id === id).name).join(", ");
         const box = document.getElementById("checkout-alert");
-        if (box) box.innerHTML = `<div class="alert alert-amber">⚠ दाम बदल गया है: <strong>${esc(names)}</strong>। कार्ट का टोटल नए दाम से अपडेट हो गया है। पेमेंट करने से पहले नया अमाउंट देख लें।</div>`;
+        if (box) box.innerHTML = `<div class="alert alert-amber">\u26A0 \u0926\u093E\u092E \u092C\u0926\u0932 \u0917\u092F\u093E \u0939\u0948: <strong>${esc(names)}</strong>\u0964 \u0915\u093E\u0930\u094D\u091F \u0915\u093E \u091F\u094B\u091F\u0932 \u0928\u090F \u0926\u093E\u092E \u0938\u0947 \u0905\u092A\u0921\u0947\u091F \u0939\u094B \u0917\u092F\u093E \u0939\u0948\u0964 \u092A\u0947\u092E\u0947\u0902\u091F \u0915\u0930\u0928\u0947 \u0938\u0947 \u092A\u0939\u0932\u0947 \u0928\u092F\u093E \u0905\u092E\u093E\u0909\u0902\u091F \u0926\u0947\u0916 \u0932\u0947\u0902\u0964</div>`;
       }
     });
   }
@@ -1679,12 +1954,23 @@
   function applyPaymentMethodSwitches() {
     const payNowBtn = document.getElementById("btn-method-paynow");
     const codBtn = document.getElementById("btn-method-cod");
+    const placeBtn = document.getElementById("btn-place-order");
+    const alertBox = document.getElementById("checkout-alert");
     const enablePayNow = storeSettings.enablePayNow !== false;
     const enableCOD = storeSettings.enableCOD !== false;
     payNowBtn.classList.toggle("hidden", !enablePayNow);
     codBtn.classList.toggle("hidden", !enableCOD);
+
+    if (!enablePayNow && !enableCOD) {
+      document.getElementById("paynow-box").classList.add("hidden");
+      document.getElementById("cod-box").classList.add("hidden");
+      if (placeBtn) placeBtn.disabled = true;
+      if (alertBox) alertBox.innerHTML = `<div class="alert alert-red">\u092B\u093F\u0932\u0939\u093E\u0932 Pay Now \u0914\u0930 COD \u0926\u094B\u0928\u094B\u0902 \u092A\u0947\u092E\u0947\u0902\u091F \u0935\u093F\u0915\u0932\u094D\u092A \u092C\u0902\u0926 \u0939\u0948\u0902\u0964 \u0915\u0943\u092A\u092F\u093E \u0925\u094B\u0921\u093C\u0940 \u0926\u0947\u0930 \u092C\u093E\u0926 \u0915\u094B\u0936\u093F\u0936 \u0915\u0930\u0947\u0902\u0964</div>`;
+      return;
+    }
+    if (placeBtn) placeBtn.disabled = false;
+
     // Only switch the customer's choice if the method they picked has been turned OFF by admin.
-    // (Before: every admin save reset the customer back to "Pay Now".)
     const chosenStillAllowed =
       (selectedPaymentMethod === "Pay Now" && enablePayNow) ||
       (selectedPaymentMethod === "COD" && enableCOD);
@@ -1706,24 +1992,26 @@
 
   function renderRoadDropdown() {
     const sel = document.getElementById("addr-road");
+    const prevVal = sel.value;
     if (!dynamicRoads.length) {
-      sel.innerHTML = `<option value="सलथुआ रोड">सलथुआ रोड</option><option value="कुदरा रोड">कुदरा रोड</option><option value="मोहनिया रोड">मोहनिया रोड</option>`;
-      return;
+      sel.innerHTML = `<option value="\u0938\u0932\u0925\u0941\u0906 \u0930\u094B\u0921">\u0938\u0932\u0925\u0941\u0906 \u0930\u094B\u0921</option><option value="\u0915\u0941\u0926\u0930\u093E \u0930\u094B\u0921">\u0915\u0941\u0926\u0930\u093E \u0930\u094B\u0921</option><option value="\u092E\u094B\u0939\u0928\u093F\u092F\u093E \u0930\u094B\u0921">\u092E\u094B\u0939\u0928\u093F\u092F\u093E \u0930\u094B\u0921</option>`;
+    } else {
+      sel.innerHTML = `<option value="">\u0930\u094B\u0921 / \u0926\u093F\u0936\u093E \u091A\u0941\u0928\u0947\u0902</option>` + dynamicRoads.map(r => `<option value="${esc(r.name)}">${esc(r.name)}</option>`).join("");
     }
-    sel.innerHTML = `<option value="">रोड / दिशा चुनें</option>` + dynamicRoads.map(r => `<option value="${esc(r.name)}">${esc(r.name)}</option>`).join("");
+    if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) sel.value = prevVal;
   }
 
   function renderShopCards() {
     const box = document.getElementById("shop-cards-list");
     if (!allShops.length) {
-      box.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">अभी कोई शॉप उपलब्ध नहीं है। एडमिन पैनल के Create Shop टैब से शॉप जोड़ें।</div>`;
+      box.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">\u0905\u092D\u0940 \u0915\u094B\u0908 \u0936\u0949\u092A \u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u090F\u0921\u092E\u093F\u0928 \u092A\u0948\u0928\u0932 \u0915\u0947 Create Shop \u091F\u0948\u092C \u0938\u0947 \u0936\u0949\u092A \u091C\u094B\u0921\u093C\u0947\u0902\u0964</div>`;
       return;
     }
     const THEME_GRADIENTS = {
-      momo: { bg: "linear-gradient(135deg,#b91c1c,#f97316)", icon: "🥟" },
-      farm: { bg: "linear-gradient(135deg,#065f46,#10b981)", icon: "🐓" },
-      grocery: { bg: "linear-gradient(135deg,#1d4ed8,#0ea5e9)", icon: "🛒" },
-      sweet: { bg: "linear-gradient(135deg,#6d28d9,#ec4899)", icon: "🍬" }
+      momo: { bg: "linear-gradient(135deg,#b91c1c,#f97316)", icon: "\uD83E\uDD5F" },
+      farm: { bg: "linear-gradient(135deg,#065f46,#10b981)", icon: "\uD83D\uDC13" },
+      grocery: { bg: "linear-gradient(135deg,#1d4ed8,#0ea5e9)", icon: "\uD83D\uDED2" },
+      sweet: { bg: "linear-gradient(135deg,#6d28d9,#ec4899)", icon: "\uD83C\uDF6C" }
     };
     box.innerHTML = allShops.map(s => {
       const isOpen = s.isOpen !== false;
@@ -1738,26 +2026,26 @@
                 <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.62), rgba(0,0,0,0.1)); display:flex; align-items:flex-end; padding:10px 14px;">
                   <div style="color:#fff; font-weight:900; font-size:19px; text-shadow:0 2px 6px rgba(0,0,0,0.45);">${esc(s.name)}</div>
                 </div>
-                <span class="shop-status-badge ${isOpen ? "status-open" : "status-closed"}" style="position:absolute; top:10px; right:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">${isOpen ? "● OPEN" : "CLOSED"}</span>
+                <span class="shop-status-badge ${isOpen ? "status-open" : "status-closed"}" style="position:absolute; top:10px; right:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">${isOpen ? "\u25CF OPEN" : "CLOSED"}</span>
                </div>`
             : `<div class="shop-banner-fallback" style="background:${theme.bg}; position:relative;">
                 <div>
                   <div style="font-size:21px; font-weight:900; text-shadow:0 2px 6px rgba(0,0,0,0.28);">${esc(s.name)}</div>
-                  ${s.timing ? `<div style="font-size:11.5px; opacity:0.92; margin-top:4px;">🕒 ${esc(s.timing)}</div>` : ""}
+                  ${s.timing ? `<div style="font-size:11.5px; opacity:0.92; margin-top:4px;">\uD83D\uDD52 ${esc(s.timing)}</div>` : ""}
                 </div>
                 <div style="font-size:48px; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.25));">${theme.icon}</div>
-                <span class="shop-status-badge ${isOpen ? "status-open" : "status-closed"}" style="position:absolute; top:10px; right:10px;">${isOpen ? "● OPEN" : "CLOSED"}</span>
+                <span class="shop-status-badge ${isOpen ? "status-open" : "status-closed"}" style="position:absolute; top:10px; right:10px;">${isOpen ? "\u25CF OPEN" : "CLOSED"}</span>
                </div>`
           }
           <div class="shop-banner-body">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="font-weight:800; font-size:16px; color:var(--text);">${esc(s.name)}</div>
-              <span style="font-size:11.5px; font-weight:700; color:#fff; background:var(--primary); padding:4px 10px; border-radius:20px;">मेनू देखें →</span>
+              <span style="font-size:11.5px; font-weight:700; color:#fff; background:var(--primary); padding:4px 10px; border-radius:20px;">\u092E\u0947\u0928\u0942 \u0926\u0947\u0916\u0947\u0902 \u2192</span>
             </div>
             ${s.description ? `<div style="font-size:12px; color:var(--muted); margin-top:5px;">${esc(s.description)}</div>` : ""}
             <div style="font-size:11.5px; color:#4b5563; margin-top:6px; display:flex; gap:10px; flex-wrap:wrap;">
-              ${s.location ? `<span>📍 ${esc(s.location)}</span>` : ""}
-              ${s.timing ? `<span>🕒 ${esc(s.timing)}</span>` : ""}
+              ${s.location ? `<span>\uD83D\uDCCD ${esc(s.location)}</span>` : ""}
+              ${s.timing ? `<span>\uD83D\uDD52 ${esc(s.timing)}</span>` : ""}
             </div>
           </div>
         </div>`;
@@ -1766,7 +2054,13 @@
 
   window.openShop = (shopId) => {
     const shop = allShops.find(s => s.id === shopId);
-    if (!shop) return;
+    if (!shop) {
+      activeShopId = null;
+      localStorage.removeItem("momo_adda_active_shop");
+      document.getElementById("shop-products-view").classList.add("hidden");
+      document.getElementById("shops-home-view").classList.remove("hidden");
+      return;
+    }
     activeShopId = shopId;
     localStorage.setItem("momo_adda_active_shop", shopId);
     const isOpen = shop.isOpen !== false;
@@ -1777,7 +2071,7 @@
     badge.textContent = isOpen ? "OPEN" : "CLOSED";
     badge.className = `shop-status-badge ${isOpen ? "status-open" : "status-closed"}`;
     document.getElementById("active-shop-desc").textContent = shop.description || "";
-    document.getElementById("active-shop-meta").innerHTML = `${shop.location ? `<span>📍 ${esc(shop.location)}</span>` : ""} ${shop.timing ? `<span>🕒 ${esc(shop.timing)}</span>` : ""}`;
+    document.getElementById("active-shop-meta").innerHTML = `${shop.location ? `<span>\uD83D\uDCCD ${esc(shop.location)}</span>` : ""} ${shop.timing ? `<span>\uD83D\uDD52 ${esc(shop.timing)}</span>` : ""}`;
     document.getElementById("active-shop-closed-alert").classList.toggle("hidden", isOpen);
     renderProducts();
   };
@@ -1803,9 +2097,17 @@
     const shop = allShops.find(s => s.id === activeShopId);
     const shopOpen = shop ? shop.isOpen !== false : true;
     const byShop = allProducts.filter(p => p.shopId === activeShopId);
+    // Top 3 most ordered products in this shop get the "- Most Popular" badge
+    const topPopularIds = new Set(
+      byShop
+        .filter(x => Number(x.orderCount || 0) > 0)
+        .sort((a, b) => Number(b.orderCount || 0) - Number(a.orderCount || 0))
+        .slice(0, 3)
+        .map(x => x.id)
+    );
     const filtered = activeFilter === "all" ? byShop : byShop.filter(p => p.category === activeFilter);
     if (!filtered.length) {
-      list.innerHTML = `<div class="card" style="text-align:center;">इस शॉप / कैटेगरी में कोई आइटम उपलब्ध नहीं है।</div>`;
+      list.innerHTML = `<div class="card" style="text-align:center;">\u0907\u0938 \u0936\u0949\u092A / \u0915\u0948\u091F\u0947\u0917\u0930\u0940 \u092E\u0947\u0902 \u0915\u094B\u0908 \u0906\u0907\u091F\u092E \u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</div>`;
       return;
     }
     list.innerHTML = filtered.map(p => {
@@ -1816,11 +2118,35 @@
       let ctrlHtml = "";
       if (!inStock) ctrlHtml = `<span class="badge badge-oos" style="width:100%; text-align:center;">Out of Stock</span>`;
       else if (!shopOpen) ctrlHtml = `<button class="btn btn-sm btn-gray" style="width:100%;" disabled>Closed</button>`;
-      else if (qty === 0) ctrlHtml = `<button class="btn btn-sm" style="width:100%;" onclick="window.addToCart('${p.id}')">+ जोड़ें</button>`;
-      else ctrlHtml = `<div class="qty-ctrl" style="justify-content:space-between; width:100%;"><button onclick="window.updateQty('${p.id}', -1)">−</button><span style="font-weight:700;">${qty}</span><button onclick="window.updateQty('${p.id}', 1)">+</button></div>`;
+      else if (qty === 0) ctrlHtml = `<button class="btn btn-sm" style="width:100%;" onclick="window.addToCart('${p.id}')">+ \u091C\u094B\u0921\u093C\u0947\u0902</button>`;
+      else ctrlHtml = `<div class="qty-ctrl" style="justify-content:space-between; width:100%;"><button onclick="window.updateQty('${p.id}', -1)">\u2212</button><span style="font-weight:700;">${qty}</span><button onclick="window.updateQty('${p.id}', 1)">+</button></div>`;
+      const offPct = Number(p.offerPercent || 0);
+      const mrp = Number(p.mrp || p.price || 0);
+      const offerBadgeHtml = offPct > 0
+        ? `<span style="position:absolute; top:6px; left:6px; background:#d62828; color:#fff; font-size:10px; font-weight:800; padding:3px 7px; border-radius:6px; z-index:2; box-shadow:0 2px 5px rgba(0,0,0,0.25);">${offPct}% OFF</span>`
+        : "";
+      const popularBadgeHtml = topPopularIds.has(p.id)
+        ? `<span class="popular-badge">\uD83D\uDD25 Most Popular</span>`
+        : "";
       const imgHtml = p.imageBase64
-        ? `<div class="prod-img-wrap"><img src="${p.imageBase64}" alt="${esc(p.name)}" /></div>`
-        : `<div class="prod-img-wrap" style="display:flex;align-items:center;justify-content:center;font-size:38px;background:#fef2f2;">🥟</div>`;
+        ? `<div class="prod-img-wrap" style="position:relative;">${offerBadgeHtml}${popularBadgeHtml}<img src="${p.imageBase64}" alt="${esc(p.name)}" /></div>`
+        : `<div class="prod-img-wrap" style="position:relative; display:flex;align-items:center;justify-content:center;font-size:38px;background:#fef2f2;">${offerBadgeHtml}${popularBadgeHtml}\uD83E\uDD5F</div>`;
+      const priceHtml = offPct > 0
+        ? `<div class="price" style="font-size:14.5px; margin-bottom:5px;"><span style="text-decoration:line-through; color:#6b7280; font-size:12px; font-weight:600; margin-right:5px;">\u20B9${mrp}</span><span style="color:#15803d;">\u20B9${p.price}</span></div>`
+        : `<div class="price" style="font-size:14.5px; margin-bottom:5px;">\u20B9${p.price}</div>`;
+
+      // Product displayed rating (uses Admin override if set, else real customer average) + review count
+      const realCount = Number(p.ratingCount || 0);
+      const realAvg = realCount > 0 ? (Number(p.ratingSum || 0) / realCount) : 0;
+      const hasOverride = p.overrideRating != null && Number(p.overrideRating) > 0;
+      const dispRating = hasOverride ? Number(p.overrideRating) : realAvg;
+      const dispCount = (p.overrideRatingCount != null && p.overrideRatingCount !== "" && Number(p.overrideRatingCount) >= 0)
+        ? Number(p.overrideRatingCount)
+        : realCount;
+      const ratingHtml = dispRating > 0
+        ? `<div class="prod-rating-row">\u2B50 ${dispRating.toFixed(1)}${dispCount > 0 ? ` <span style="color:#6b7280; font-weight:600;">(${dispCount})</span>` : ""}</div>`
+        : "";
+
       return `
         <div class="product-card-v7" style="${inStock ? "" : "opacity:0.65;"}">
           ${imgHtml}
@@ -1828,10 +2154,11 @@
             <div>
               <span class="badge ${badgeClass}">${badgeText}</span>
               <div style="font-weight:700; font-size:13.5px; line-height:1.25; margin-top:2px;">${esc(p.name)}</div>
+              ${ratingHtml}
               ${p.description ? `<div class="prod-desc" style="font-size:10.5px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${esc(p.description)}</div>` : ""}
             </div>
             <div style="margin-top:6px;">
-              <div class="price" style="font-size:14.5px; margin-bottom:5px;">₹${p.price}</div>
+              ${priceHtml}
               ${ctrlHtml}
             </div>
           </div>
@@ -1843,13 +2170,15 @@
     const prod = allProducts.find(p => p.id === id);
     if (!prod || prod.available === false) return;
     const shop = allShops.find(s => s.id === prod.shopId);
-    if (shop && shop.isOpen === false) return alert("यह शॉप अभी बंद है।");
+    if (shop && shop.isOpen === false) return alert("\u092F\u0939 \u0936\u0949\u092A \u0905\u092D\u0940 \u092C\u0902\u0926 \u0939\u0948\u0964");
     cart[id] = 1;
     saveCart();
   };
   window.updateQty = (id, delta) => {
-    cart[id] = (cart[id] || 0) + delta;
-    if (cart[id] <= 0) delete cart[id];
+    const cur = Math.max(0, Math.floor(Number(cart[id]) || 0));
+    const next = Math.min(50, cur + delta);
+    if (next <= 0) delete cart[id];
+    else cart[id] = next;
     saveCart();
   };
   function saveCart() {
@@ -1868,7 +2197,9 @@
     const groups = {};
     let grandTotal = 0;
     let cleaned = false;
-    Object.entries(cart).forEach(([id, qty]) => {
+    Object.entries(cart).forEach(([id, rawQty]) => {
+      const qty = Math.min(50, Math.max(0, Math.floor(Number(rawQty) || 0)));
+      if (qty <= 0) { delete cart[id]; cleaned = true; return; }
       const p = allProducts.find(x => x.id === id);
       if (!p) {
         if (allProducts.length > 0) { delete cart[id]; cleaned = true; }
@@ -1879,7 +2210,7 @@
       const sName = shopObj ? shopObj.name : (p.shopName || "Other Shop");
       if (!groups[sId]) groups[sId] = { shopId: sId, shopName: sName, items: [], subtotal: 0 };
       const lineTotal = p.price * qty;
-      groups[sId].items.push({ id, name: p.name, price: p.price, qty, shopId: sId, shopName: sName });
+      groups[sId].items.push({ id, name: p.name, price: p.price, mrp: Number(p.mrp || p.price), offerPercent: Number(p.offerPercent || 0), qty, shopId: sId, shopName: sName });
       groups[sId].subtotal += lineTotal;
       grandTotal += lineTotal;
     });
@@ -1892,31 +2223,31 @@
     const checkoutSec = document.getElementById("checkout-section");
     const { groups, grandTotal } = getGroupedCart();
     if (!groups.length) {
-      box.innerHTML = `<p class="hint">आपका कार्ट खाली है। होम से किसी भी शॉप के आइटम जोड़ें।</p>`;
-      document.getElementById("cart-total").textContent = "₹0";
+      box.innerHTML = `<p class="hint">\u0906\u092A\u0915\u093E \u0915\u093E\u0930\u094D\u091F \u0916\u093E\u0932\u0940 \u0939\u0948\u0964 \u0939\u094B\u092E \u0938\u0947 \u0915\u093F\u0938\u0940 \u092D\u0940 \u0936\u0949\u092A \u0915\u0947 \u0906\u0907\u091F\u092E \u091C\u094B\u0921\u093C\u0947\u0902\u0964</p>`;
+      document.getElementById("cart-total").textContent = "\u20B90";
       checkoutSec.classList.add("hidden");
       return;
     }
     box.innerHTML = groups.map(g => `
       <div class="cart-shop-group">
         <div class="cart-shop-head">
-          <span>🏪 ${esc(g.shopName)}</span>
-          <span>Subtotal: ₹${g.subtotal}</span>
+          <span>\uD83C\uDFEA ${esc(g.shopName)}</span>
+          <span>Subtotal: \u20B9${g.subtotal}</span>
         </div>
         ${g.items.map(i => `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <div>
               <div style="font-weight:600; font-size:14px;">${esc(i.name)}</div>
-              <div class="hint">₹${i.price} × ${i.qty} = ₹${i.price * i.qty}</div>
+              <div class="hint">\u20B9${i.price} \u00D7 ${i.qty} = \u20B9${i.price * i.qty}</div>
             </div>
             <div class="qty-ctrl">
-              <button onclick="window.updateQty('${i.id}', -1)">−</button>
+              <button onclick="window.updateQty('${i.id}', -1)">\u2212</button>
               <span>${i.qty}</span>
               <button onclick="window.updateQty('${i.id}', 1)">+</button>
             </div>
           </div>`).join("")}
       </div>`).join("");
-    document.getElementById("cart-total").textContent = `₹${grandTotal}`;
+    document.getElementById("cart-total").textContent = `\u20B9${grandTotal}`;
     checkoutSec.classList.remove("hidden");
     renderCheckoutAddresses();
     updatePaymentUI(grandTotal);
@@ -1925,7 +2256,7 @@
   function renderCheckoutAddresses() {
     const box = document.getElementById("checkout-addresses");
     if (!savedAddresses.length) {
-      box.innerHTML = `<div class="alert alert-amber">कृपया पहले एक डिलीवरी एड्रेस जोड़ें। बिना एड्रेस के ऑर्डर प्लेस नहीं होगा।</div>`;
+      box.innerHTML = `<div class="alert alert-amber">\u0915\u0943\u092A\u092F\u093E \u092A\u0939\u0932\u0947 \u090F\u0915 \u0921\u093F\u0932\u0940\u0935\u0930\u0940 \u090F\u0921\u094D\u0930\u0947\u0938 \u091C\u094B\u0921\u093C\u0947\u0902\u0964 \u092C\u093F\u0928\u093E \u090F\u0921\u094D\u0930\u0947\u0938 \u0915\u0947 \u0911\u0930\u094D\u0921\u0930 \u092A\u094D\u0932\u0947\u0938 \u0928\u0939\u0940\u0902 \u0939\u094B\u0917\u093E\u0964</div>`;
       return;
     }
     if (!selectedAddressId) {
@@ -1935,17 +2266,23 @@
     box.innerHTML = savedAddresses.map(a => `
       <div class="addr-item ${a.id === selectedAddressId ? "selected" : ""}" onclick="window.selectAddress('${a.id}')" style="cursor:pointer;">
         <div style="font-weight:700; font-size:13px;">${esc(a.tag || "Address")} <span class="pill">${esc(a.pincode)}</span></div>
-        <div style="font-size:12px; margin-top:2px;">${esc(a.road)}, ${esc(a.area)}, ${esc(a.district)}, ${esc(a.state)}</div>
+        <div style="font-size:12px; margin-top:2px;">${[a.road, a.area, a.district, a.state].filter(Boolean).map(esc).join(", ")}</div>
         <div class="hint">${esc(a.detail)}</div>
       </div>`).join("");
   }
 
   function syncOrderMapToAddress(addr) {
     if (!addr) return;
-    if (addr.gmapsLink) document.getElementById("order-gmaps-link").value = addr.gmapsLink;
-    if (addr.lat == null || addr.lng == null) return;
-    orderLat = addr.lat; orderLng = addr.lng;
-    if (orderMap) orderMap.setView([orderLat, orderLng], 15);
+    document.getElementById("order-gmaps-link").value = addr.gmapsLink || "";
+    if (addr.lat != null && addr.lng != null) {
+      orderLat = Number(addr.lat);
+      orderLng = Number(addr.lng);
+      if (orderMap) orderMap.setView([orderLat, orderLng], 15);
+    } else {
+      orderLat = CENTER_LAT;
+      orderLng = CENTER_LNG;
+      if (orderMap) orderMap.setView([orderLat, orderLng], 12);
+    }
     updateOrderMapInfo();
   }
   window.selectAddress = (id) => {
@@ -1961,14 +2298,14 @@
     const upiUrl = `upi://pay?pa=${upiId}&pn=${pn}&am=${total}&cu=INR&tn=${encodeURIComponent("MomoAdda Order")}`;
     const link = document.getElementById("upi-deep-link");
     link.href = upiUrl;
-    link.textContent = `Pay ₹${total} using any UPI App`;
+    link.textContent = `Pay \u20B9${total} using any UPI App`;
     document.getElementById("display-upi-id").textContent = upiId;
     document.getElementById("pay-amount").value = total;
     const qrDiv = document.getElementById("qrcode");
     qrDiv.innerHTML = "";
     new QRCode(qrDiv, { text: upiUrl, width: 160, height: 160 });
   }
-  document.getElementById("btn-copy-upi").onclick = () => { navigator.clipboard.writeText(storeSettings.upiId || ""); alert("UPI ID कॉपी हो गई!"); };
+  document.getElementById("btn-copy-upi").onclick = () => { navigator.clipboard.writeText(storeSettings.upiId || ""); alert("UPI ID \u0915\u0949\u092A\u0940 \u0939\u094B \u0917\u0908!"); };
 
   // Profile
   async function loadProfile() {
@@ -1984,6 +2321,19 @@
       document.getElementById("prof-dob").value = d.dob || "";
       document.getElementById("prof-phone2").value = d.phone2 || "";
       document.getElementById("prof-phone3").value = d.phone3 || "";
+      // v25 Auto-sync: ensure older accounts also get mobile-number & email lookup entries
+      const uEmail = String(d.email || currentUser.email || "").trim().toLowerCase();
+      const uPhone = String(d.primaryPhone || "").trim();
+      if (uEmail) {
+        getDoc(doc(db, "email_lookup", uEmail)).then(s => {
+          if (!s.exists()) setDoc(doc(db, "email_lookup", uEmail), { exists: true, createdAt: serverTimestamp() }).catch(() => {});
+        }).catch(() => {});
+      }
+      if (/^[6-9]\d{9}$/.test(uPhone) && uEmail) {
+        getDoc(doc(db, "phone_lookup", uPhone)).then(s => {
+          if (!s.exists()) setDoc(doc(db, "phone_lookup", uPhone), { email: uEmail, createdAt: serverTimestamp() }).catch(() => {});
+        }).catch(() => {});
+      }
     }
   }
   ["prof-phone2", "prof-phone3"].forEach(id => {
@@ -1993,15 +2343,15 @@
     });
   });
   document.getElementById("btn-save-profile").onclick = async () => {
-    if (!currentUser) return alert("पहले लॉगिन करें।");
+    if (!currentUser) return alert("\u092A\u0939\u0932\u0947 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964");
     const p2 = document.getElementById("prof-phone2").value.trim();
     const p3 = document.getElementById("prof-phone3").value.trim();
     if (p2 && !/^[6-9]\d{9}$/.test(p2)) {
-      document.getElementById("profile-msg").innerHTML = `<div class="alert alert-red">दूसरा मोबाइल नंबर सही 10 अंकों का होना चाहिए (6, 7, 8 या 9 से शुरू)।</div>`;
+      document.getElementById("profile-msg").innerHTML = `<div class="alert alert-red">\u0926\u0942\u0938\u0930\u093E \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0938\u0939\u0940 10 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E \u0939\u094B\u0928\u093E \u091A\u093E\u0939\u093F\u090F (6, 7, 8 \u092F\u093E 9 \u0938\u0947 \u0936\u0941\u0930\u0942)\u0964</div>`;
       return;
     }
     if (p3 && !/^[6-9]\d{9}$/.test(p3)) {
-      document.getElementById("profile-msg").innerHTML = `<div class="alert alert-red">तीसरा मोबाइल नंबर सही 10 अंकों का होना चाहिए (6, 7, 8 या 9 से शुरू)।</div>`;
+      document.getElementById("profile-msg").innerHTML = `<div class="alert alert-red">\u0924\u0940\u0938\u0930\u093E \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0938\u0939\u0940 10 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E \u0939\u094B\u0928\u093E \u091A\u093E\u0939\u093F\u090F (6, 7, 8 \u092F\u093E 9 \u0938\u0947 \u0936\u0941\u0930\u0942)\u0964</div>`;
       return;
     }
     await setDoc(doc(db, "users", currentUser.uid), {
@@ -2010,7 +2360,7 @@
       phone3: p3,
       updatedAt: serverTimestamp()
     }, { merge: true });
-    document.getElementById("profile-msg").innerHTML = `<div class="alert alert-green">प्रोफाइल सेव हो गई!</div>`;
+    document.getElementById("profile-msg").innerHTML = `<div class="alert alert-green">\u092A\u094D\u0930\u094B\u092B\u093E\u0907\u0932 \u0938\u0947\u0935 \u0939\u094B \u0917\u0908!</div>`;
   };
 
   // ============================================
@@ -2047,12 +2397,12 @@
           const res = await fetch(url);
           const data = await res.json();
           if (!data.length) {
-            list.innerHTML = `<div class="suggest-item" style="color:var(--muted);">कोई मिलता-जुलता स्थान नहीं मिला</div>`;
+            list.innerHTML = `<div class="suggest-item" style="color:var(--muted);">\u0915\u094B\u0908 \u092E\u093F\u0932\u0924\u093E-\u091C\u0941\u0932\u0924\u093E \u0938\u094D\u0925\u093E\u0928 \u0928\u0939\u0940\u0902 \u092E\u093F\u0932\u093E</div>`;
             list.classList.remove("hidden");
             return;
           }
           list.innerHTML = data.map((d, i) =>
-            `<div class="suggest-item" data-idx="${i}">${d.display_name}</div>`
+            `<div class="suggest-item" data-idx="${i}">${esc(d.display_name)}</div>`
           ).join("");
           list.classList.remove("hidden");
           list.querySelectorAll(".suggest-item").forEach(el => {
@@ -2078,10 +2428,10 @@
     const badge = document.getElementById(badgeElId);
     if (dist <= DELIVERY_RADIUS_KM) {
       badge.style.color = "var(--green)";
-      badge.textContent = `✔ In Delivery Zone (~${dist.toFixed(1)} km from परसथुआ)`;
+      badge.textContent = `\u2714 In Delivery Zone (~${dist.toFixed(1)} km from \u092A\u0930\u0938\u0925\u0941\u0906)`;
     } else {
       badge.style.color = "var(--primary)";
-      badge.textContent = `⚠ Out of Range (~${dist.toFixed(1)} km • मैक्स ${DELIVERY_RADIUS_KM} km)`;
+      badge.textContent = `\u26A0 Out of Range (~${dist.toFixed(1)} km \u2022 \u092E\u0948\u0915\u094D\u0938 ${DELIVERY_RADIUS_KM} km)`;
     }
     if (forcedName) {
       document.getElementById(nameElId).textContent = forcedName.split(",").slice(0, 3).join(", ");
@@ -2109,7 +2459,7 @@
       maxBounds: LOCAL_BOUNDS,
       maxBoundsViscosity: 1.0
     });
-    addrTileLayer = L.tileLayer(TILE_VOYAGER, { attribution: "© OpenStreetMap" }).addTo(addrMap);
+    addrTileLayer = L.tileLayer(TILE_VOYAGER, { attribution: "\u00A9 OpenStreetMap" }).addTo(addrMap);
     L.circle([CENTER_LAT, CENTER_LNG], {
       radius: DELIVERY_RADIUS_KM * 1000,
       color: "#d62828",
@@ -2118,7 +2468,7 @@
       weight: 1.5,
       dashArray: "6 6"
     }).addTo(addrMap);
-    L.marker([CENTER_LAT, CENTER_LNG]).addTo(addrMap).bindPopup("<strong>Madhuban Sweets, परसथुआ (Momo Adda Hub)</strong>");
+    L.marker([CENTER_LAT, CENTER_LNG]).addTo(addrMap).bindPopup("<strong>Madhuban Sweets, \u092A\u0930\u0938\u0925\u0941\u0906 (Momo Adda Hub)</strong>");
 
     const pinEl = document.getElementById("addr-center-pin");
     addrMap.on("movestart", () => pinEl.classList.add("moving"));
@@ -2138,11 +2488,11 @@
     if (!addrMap) return;
     addrIsSat = !addrIsSat;
     addrTileLayer.setUrl(addrIsSat ? TILE_SATELLITE : TILE_VOYAGER);
-    document.getElementById("btn-addr-map-toggle").textContent = addrIsSat ? "🗺 Map" : "🛰 Satellite";
+    document.getElementById("btn-addr-map-toggle").textContent = addrIsSat ? "\uD83D\uDDFA Map" : "\uD83D\uDEF0 Satellite";
   };
   document.getElementById("btn-my-location").onclick = async () => {
     const loc = await captureDeviceLocationOnce();
-    if (!loc) return alert("लोकेशन परमिशन Allow करें।");
+    if (!loc) return alert("\u0932\u094B\u0915\u0947\u0936\u0928 \u092A\u0930\u092E\u093F\u0936\u0928 Allow \u0915\u0930\u0947\u0902\u0964");
     selectedLat = loc.lat; selectedLng = loc.lng;
     hasExplicitMapPin = true;
     if (addrMap) addrMap.setView([selectedLat, selectedLng], 16);
@@ -2154,7 +2504,7 @@
       selectedLat = c.lat; selectedLng = c.lng;
       hasExplicitMapPin = true;
       if (addrMap) addrMap.setView([selectedLat, selectedLng], 16);
-      updateAddrMapInfo("Google Maps लिंक से सेट किया गया स्थान");
+      updateAddrMapInfo("Google Maps \u0932\u093F\u0902\u0915 \u0938\u0947 \u0938\u0947\u091F \u0915\u093F\u092F\u093E \u0917\u092F\u093E \u0938\u094D\u0925\u093E\u0928");
     }
   });
   setupAutocomplete("addr-map-search", "addr-suggest-list", (lat, lng, name) => {
@@ -2180,7 +2530,7 @@
       maxBounds: LOCAL_BOUNDS,
       maxBoundsViscosity: 1.0
     });
-    orderTileLayer = L.tileLayer(TILE_VOYAGER, { attribution: "© OpenStreetMap" }).addTo(orderMap);
+    orderTileLayer = L.tileLayer(TILE_VOYAGER, { attribution: "\u00A9 OpenStreetMap" }).addTo(orderMap);
     L.circle([CENTER_LAT, CENTER_LNG], {
       radius: DELIVERY_RADIUS_KM * 1000,
       color: "#d62828",
@@ -2189,7 +2539,7 @@
       weight: 1.5,
       dashArray: "6 6"
     }).addTo(orderMap);
-    L.marker([CENTER_LAT, CENTER_LNG]).addTo(orderMap).bindPopup("<strong>Madhuban Sweets, परसथुआ (Momo Adda Hub)</strong>");
+    L.marker([CENTER_LAT, CENTER_LNG]).addTo(orderMap).bindPopup("<strong>Madhuban Sweets, \u092A\u0930\u0938\u0925\u0941\u0906 (Momo Adda Hub)</strong>");
 
     const pinEl = document.getElementById("order-center-pin");
     orderMap.on("movestart", () => pinEl.classList.add("moving"));
@@ -2208,11 +2558,11 @@
     if (!orderMap) return;
     orderIsSat = !orderIsSat;
     orderTileLayer.setUrl(orderIsSat ? TILE_SATELLITE : TILE_VOYAGER);
-    document.getElementById("btn-order-map-toggle").textContent = orderIsSat ? "🗺 Map" : "🛰 Satellite";
+    document.getElementById("btn-order-map-toggle").textContent = orderIsSat ? "\uD83D\uDDFA Map" : "\uD83D\uDEF0 Satellite";
   };
   document.getElementById("btn-order-my-location").onclick = async () => {
     const loc = await captureDeviceLocationOnce();
-    if (!loc) return alert("लोकेशन परमिशन Allow करें।");
+    if (!loc) return alert("\u0932\u094B\u0915\u0947\u0936\u0928 \u092A\u0930\u092E\u093F\u0936\u0928 Allow \u0915\u0930\u0947\u0902\u0964");
     orderLat = loc.lat; orderLng = loc.lng;
     if (orderMap) orderMap.setView([orderLat, orderLng], 16);
     updateOrderMapInfo();
@@ -2222,7 +2572,7 @@
     if (c) {
       orderLat = c.lat; orderLng = c.lng;
       if (orderMap) orderMap.setView([orderLat, orderLng], 16);
-      updateOrderMapInfo("Google Maps लिंक से सेट किया गया स्थान");
+      updateOrderMapInfo("Google Maps \u0932\u093F\u0902\u0915 \u0938\u0947 \u0938\u0947\u091F \u0915\u093F\u092F\u093E \u0917\u092F\u093E \u0938\u094D\u0925\u093E\u0928");
     }
   });
   setupAutocomplete("order-map-search", "order-suggest-list", (lat, lng, name) => {
@@ -2249,42 +2599,36 @@
     const pin = e.target.value.replace(/\D/g, "").slice(0, 6);
     e.target.value = pin;
     const status = document.getElementById("pin-status");
-    const areaSel = document.getElementById("addr-area");
     pinVerified = false;
     document.getElementById("addr-state").value = "";
     document.getElementById("addr-district").value = "";
 
     if (pin.length < 6) {
-      status.innerHTML = `6 अंकों का पिन कोड लिखते ही ऑटो-वेरीफाई होगा (${pin.length}/6)।`;
-      areaSel.innerHTML = `<option value="">पहले 6 अंकों का पिन कोड डालें</option>`;
+      status.innerHTML = `6 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E \u092A\u093F\u0928 \u0915\u094B\u0921 \u0932\u093F\u0916\u0924\u0947 \u0939\u0940 \u0911\u091F\u094B-\u0935\u0947\u0930\u0940\u092B\u093E\u0908 \u0939\u094B\u0917\u093E (${pin.length}/6)\u0964`;
       return;
     }
 
     clearTimeout(pinCheckTimer);
     pinCheckTimer = setTimeout(async () => {
       if (serviceablePincodes.length > 0 && !serviceablePincodes.includes(pin)) {
-        status.innerHTML = `<span style="color:#dc2626; font-weight:700;">✖ क्षमा करें, यह पिन कोड (${pin}) अभी Serviceable नहीं है।</span>`;
-        areaSel.innerHTML = `<option value="">डिलीवरी उपलब्ध नहीं</option>`;
+        status.innerHTML = `<span style="color:#dc2626; font-weight:700;">\u2716 \u0915\u094D\u0937\u092E\u093E \u0915\u0930\u0947\u0902, \u092F\u0939 \u092A\u093F\u0928 \u0915\u094B\u0921 (${pin}) \u0905\u092D\u0940 Serviceable \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</span>`;
         return;
       }
-      status.textContent = "पिन कोड ऑटो-वेरीफाई हो रहा है...";
+      status.textContent = "\u092A\u093F\u0928 \u0915\u094B\u0921 \u0911\u091F\u094B-\u0935\u0947\u0930\u0940\u092B\u093E\u0908 \u0939\u094B \u0930\u0939\u093E \u0939\u0948...";
       try {
         const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
         const data = await res.json();
         if (data[0]?.Status !== "Success" || !data[0].PostOffice?.length) {
-          status.innerHTML = `<span style="color:#dc2626; font-weight:700;">✖ यह वैध भारतीय पिन कोड नहीं है।</span>`;
+          status.innerHTML = `<span style="color:#dc2626; font-weight:700;">\u2716 \u092F\u0939 \u0935\u0948\u0927 \u092D\u093E\u0930\u0924\u0940\u092F \u092A\u093F\u0928 \u0915\u094B\u0921 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</span>`;
           return;
         }
         const pos = data[0].PostOffice;
         document.getElementById("addr-state").value = pos[0].State;
         document.getElementById("addr-district").value = pos[0].District;
-        document.getElementById("addr-country").value = "India";
-        areaSel.innerHTML = `<option value="">गाँव / एरिया चुनें</option>` +
-          pos.map(po => `<option value="${po.Name}">${po.Name}</option>`).join("");
         pinVerified = true;
-        status.innerHTML = `<span style="color:#15803d; font-weight:700;">✔ Serviceable! (${pos[0].District}, ${pos[0].State})</span>`;
+        status.innerHTML = `<span style="color:#15803d; font-weight:700;">\u2714 Serviceable! (${pos[0].District}, ${pos[0].State})</span>`;
       } catch (err) {
-        status.innerHTML = `<span style="color:#dc2626;">वेरिफिकेशन में समस्या आई, इंटरनेट जांचें।</span>`;
+        status.innerHTML = `<span style="color:#dc2626;">\u0935\u0947\u0930\u093F\u092B\u093F\u0915\u0947\u0936\u0928 \u092E\u0947\u0902 \u0938\u092E\u0938\u094D\u092F\u093E \u0906\u0908, \u0907\u0902\u091F\u0930\u0928\u0947\u091F \u091C\u093E\u0902\u091A\u0947\u0902\u0964</span>`;
       }
     }, 250);
   });
@@ -2294,8 +2638,8 @@
     document.getElementById("addr-list-view").classList.remove("hidden");
     document.getElementById("addr-form-view").classList.add("hidden");
     document.getElementById("edit-addr-id").value = "";
-    document.getElementById("addr-form-title").textContent = "नया एड्रेस जोड़ें";
-    document.getElementById("btn-save-address").textContent = "एड्रेस सेव करें";
+    document.getElementById("addr-form-title").textContent = "\u0928\u092F\u093E \u090F\u0921\u094D\u0930\u0947\u0938 \u091C\u094B\u0921\u093C\u0947\u0902";
+    document.getElementById("btn-save-address").textContent = "\u090F\u0921\u094D\u0930\u0947\u0938 \u0938\u0947\u0935 \u0915\u0930\u0947\u0902";
     document.getElementById("addr-msg").innerHTML = "";
   }
   function showAddressFormView(scrollToMap = false) {
@@ -2311,19 +2655,18 @@
   }
   document.getElementById("btn-open-add-addr").onclick = () => {
     document.getElementById("edit-addr-id").value = "";
-    document.getElementById("addr-form-title").textContent = "नया एड्रेस जोड़ें";
-    document.getElementById("btn-save-address").textContent = "एड्रेस सेव करें";
+    document.getElementById("addr-form-title").textContent = "\u0928\u092F\u093E \u090F\u0921\u094D\u0930\u0947\u0938 \u091C\u094B\u0921\u093C\u0947\u0902";
+    document.getElementById("btn-save-address").textContent = "\u090F\u0921\u094D\u0930\u0947\u0938 \u0938\u0947\u0935 \u0915\u0930\u0947\u0902";
     document.getElementById("addr-tag-select").value = "";
     document.getElementById("addr-tag-custom").value = "";
     document.getElementById("addr-tag-custom").classList.add("hidden");
     document.getElementById("addr-pincode").value = "";
     document.getElementById("addr-state").value = "";
     document.getElementById("addr-district").value = "";
-    document.getElementById("addr-area").innerHTML = `<option value="">पहले 6 अंकों का पिन कोड डालें</option>`;
     document.getElementById("addr-road").value = "";
     document.getElementById("addr-detail").value = "";
     document.getElementById("addr-gmaps-link").value = "";
-    document.getElementById("pin-status").textContent = "6 अंकों का पिन कोड लिखते ही राज्य और जिला अपने-आप भर जाएंगे।";
+    document.getElementById("pin-status").textContent = "6 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E \u092A\u093F\u0928 \u0915\u094B\u0921 \u0932\u093F\u0916\u0924\u0947 \u0939\u0940 \u0930\u093E\u091C\u094D\u092F \u0914\u0930 \u091C\u093F\u0932\u093E \u0905\u092A\u0928\u0947-\u0906\u092A \u092D\u0930 \u091C\u093E\u090F\u0902\u0917\u0947\u0964";
     pinVerified = false;
     selectedLat = CENTER_LAT; selectedLng = CENTER_LNG;
     hasExplicitMapPin = false;
@@ -2350,8 +2693,8 @@
     if (!a) return;
     document.querySelectorAll(".addr-dropdown-menu").forEach(m => m.classList.add("hidden"));
     document.getElementById("edit-addr-id").value = a.id;
-    document.getElementById("addr-form-title").textContent = "एड्रेस एडिट करें (Edit Address)";
-    document.getElementById("btn-save-address").textContent = "अपडेट करें (Update Address)";
+    document.getElementById("addr-form-title").textContent = "\u090F\u0921\u094D\u0930\u0947\u0938 \u090F\u0921\u093F\u091F \u0915\u0930\u0947\u0902 (Edit Address)";
+    document.getElementById("btn-save-address").textContent = "\u0905\u092A\u0921\u0947\u091F \u0915\u0930\u0947\u0902 (Update Address)";
 
     const tagSel = document.getElementById("addr-tag-select");
     const knownTags = Array.from(tagSel.options).map(o => o.value);
@@ -2359,31 +2702,18 @@
       tagSel.value = a.tag;
       document.getElementById("addr-tag-custom").classList.add("hidden");
     } else {
-      tagSel.value = "अन्य (Other)";
+      tagSel.value = "\u0905\u0928\u094D\u092F (Other)";
       document.getElementById("addr-tag-custom").value = a.tag || "";
       document.getElementById("addr-tag-custom").classList.remove("hidden");
     }
     document.getElementById("addr-pincode").value = a.pincode || "";
     document.getElementById("addr-state").value = a.state || "";
     document.getElementById("addr-district").value = a.district || "";
-    document.getElementById("addr-area").innerHTML = `<option value="${esc(a.area || "")}">${esc(a.area || "")}</option>`;
-    // v20: Fetch all post offices for this pincode so user can change area while editing
-    if (a.pincode && /^\d{6}$/.test(a.pincode)) {
-      fetch(`https://api.postalpincode.in/pincode/${esc(a.pincode)}`)
-        .then(r => r.json())
-        .then(data => {
-          const pos = data[0]?.PostOffice || [];
-          if (pos.length) {
-            const areaSel = document.getElementById("addr-area");
-            areaSel.innerHTML = `<option value="">गाँव / एरिया चुनें</option>` +
-              pos.map(po => `<option value="${po.Name}" ${po.Name === a.area ? "selected" : ""}>${po.Name}</option>`).join("");
-          }
-        }).catch(() => {});
-    }
+
     document.getElementById("addr-road").value = a.road || "";
     document.getElementById("addr-detail").value = a.detail || "";
     document.getElementById("addr-gmaps-link").value = a.gmapsLink || "";
-    document.getElementById("pin-status").innerHTML = `<span style="color:#15803d; font-weight:700;">✔ Verified (${esc(a.district || "")}, ${esc(a.state || "")})</span>`;
+    document.getElementById("pin-status").innerHTML = `<span style="color:#15803d; font-weight:700;">\u2714 Verified (${esc(a.district || "")}, ${esc(a.state || "")})</span>`;
     pinVerified = true;
     if (a.lat != null && a.lng != null) {
       selectedLat = Number(a.lat); selectedLng = Number(a.lng);
@@ -2398,28 +2728,28 @@
 
   // Save / Update Address
   document.getElementById("btn-save-address").onclick = async () => {
-    if (!currentUser) return alert("पहले लॉगिन करें।");
+    if (!currentUser) return alert("\u092A\u0939\u0932\u0947 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964");
     const editId = document.getElementById("edit-addr-id").value;
     const tagSel = document.getElementById("addr-tag-select").value;
     const tagCustom = document.getElementById("addr-tag-custom").value.trim();
-    const finalTag = tagSel === "अन्य (Other)" ? (tagCustom || "Other") : tagSel;
+    const finalTag = tagSel === "\u0905\u0928\u094D\u092F (Other)" ? (tagCustom || "Other") : tagSel;
     const pincode = document.getElementById("addr-pincode").value.trim();
-    const area = document.getElementById("addr-area").value;
+    const area = "";
     const road = document.getElementById("addr-road").value;
     const detail = document.getElementById("addr-detail").value.trim();
     const gmapsLink = document.getElementById("addr-gmaps-link").value.trim();
     const msg = document.getElementById("addr-msg");
 
     if (!finalTag) {
-      msg.innerHTML = `<div class="alert alert-red">कृपया एड्रेस टैग (घर/ऑफिस/दुकान आदि) चुनें।</div>`;
+      msg.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u090F\u0921\u094D\u0930\u0947\u0938 \u091F\u0948\u0917 (\u0918\u0930/\u0911\u092B\u093F\u0938/\u0926\u0941\u0915\u093E\u0928 \u0906\u0926\u093F) \u091A\u0941\u0928\u0947\u0902\u0964</div>`;
       return;
     }
     if (!pinVerified) {
-      msg.innerHTML = `<div class="alert alert-red">यह पिन कोड वैध या Serviceable नहीं है। कृपया सही 6 अंकों का Serviceable पिन कोड डालें।</div>`;
+      msg.innerHTML = `<div class="alert alert-red">\u092F\u0939 \u092A\u093F\u0928 \u0915\u094B\u0921 \u0935\u0948\u0927 \u092F\u093E Serviceable \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 6 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E Serviceable \u092A\u093F\u0928 \u0915\u094B\u0921 \u0921\u093E\u0932\u0947\u0902\u0964</div>`;
       return;
     }
-    if (!area || !road || !detail) {
-      msg.innerHTML = `<div class="alert alert-red">एरिया, रोड और बारीक पता भरना अनिवार्य है।</div>`;
+    if (!road || !detail) {
+      msg.innerHTML = `<div class="alert alert-red">\u0930\u094B\u0921 \u0914\u0930 \u092C\u093E\u0930\u0940\u0915 \u092A\u0924\u093E \u092D\u0930\u0928\u093E \u0905\u0928\u093F\u0935\u093E\u0930\u094D\u092F \u0939\u0948\u0964</div>`;
       return;
     }
 
@@ -2453,7 +2783,7 @@
     savedAddresses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     const box = document.getElementById("saved-addresses-list");
     if (!savedAddresses.length) {
-      box.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">अभी कोई एड्रेस सेव नहीं है। ऊपर <strong>+ Add new address</strong> दबाकर जोड़ें।</div>`;
+      box.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">\u0905\u092D\u0940 \u0915\u094B\u0908 \u090F\u0921\u094D\u0930\u0947\u0938 \u0938\u0947\u0935 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u090A\u092A\u0930 <strong>+ Add new address</strong> \u0926\u092C\u093E\u0915\u0930 \u091C\u094B\u0921\u093C\u0947\u0902\u0964</div>`;
       return;
     }
     box.innerHTML = savedAddresses.map(a => {
@@ -2461,33 +2791,34 @@
       return `
         <div class="addr-card-v19">
           <div class="addr-card-top">
-            <span class="addr-check-icon">✓</span>
+            <span class="addr-check-icon">\u2713</span>
             <div class="addr-card-body">
               <div class="addr-card-title">${esc(a.tag || "Saved Address")}</div>
-              <div class="addr-card-text">${a.detail ? `${esc(a.detail)}, ` : ""}${esc(a.road || "")}, ${esc(a.area || "")}, ${esc(a.district || "")}, ${esc(a.pincode || "")}</div>
+              <div class="addr-card-text">${[a.detail, a.road, a.area, a.district, a.pincode].filter(Boolean).map(esc).join(", ")}</div>
             </div>
             <div class="addr-more-wrap">
-              <button type="button" class="addr-more-btn" onclick="window.toggleAddrMenu('${a.id}', event)" aria-label="Options">⋮</button>
+              <button type="button" class="addr-more-btn" onclick="window.toggleAddrMenu('${a.id}', event)" aria-label="Options">\u22EE</button>
               <div id="addr-menu-${a.id}" class="addr-dropdown-menu hidden">
-                <button type="button" onclick="window.editAddress('${a.id}', false)">✏️ Edit</button>
-                <button type="button" class="del-opt" onclick="window.deleteAddress('${a.id}')">🗑️ Delete</button>
+                <button type="button" onclick="window.editAddress('${a.id}', false)">\u270F\uFE0F Edit</button>
+                <button type="button" class="del-opt" onclick="window.deleteAddress('${a.id}')">\uD83D\uDDD1\uFE0F Delete</button>
               </div>
             </div>
           </div>
           <div class="addr-map-strip ${hasMap ? "added" : ""}" onclick="window.editAddress('${a.id}', true)">
             <div class="addr-map-strip-left">
-              <span class="plus-circle-icon" style="width:20px; height:20px; font-size:13px; border-color:${hasMap ? "#166534" : "#374151"};">${hasMap ? "✓" : "+"}</span>
-              <span>${hasMap ? "📍 Map location added (टैप करके बदलें)" : "Add map location to help us reach you easily"}</span>
+              <span class="plus-circle-icon" style="width:20px; height:20px; font-size:13px; border-color:${hasMap ? "#166534" : "#374151"};">${hasMap ? "\u2713" : "+"}</span>
+              <span>${hasMap ? "\uD83D\uDCCD Map location added (\u091F\u0948\u092A \u0915\u0930\u0915\u0947 \u092C\u0926\u0932\u0947\u0902)" : "Add map location to help us reach you easily"}</span>
             </div>
-            <span class="addr-map-arrow">→</span>
+            <span class="addr-map-arrow">\u2192</span>
           </div>
         </div>`;
     }).join("");
   }
   window.deleteAddress = async (id) => {
     document.querySelectorAll(".addr-dropdown-menu").forEach(m => m.classList.add("hidden"));
-    if (!confirm("क्या आप यह एड्रेस हटाना चाहते हैं?")) return;
+    if (!confirm("\u0915\u094D\u092F\u093E \u0906\u092A \u092F\u0939 \u090F\u0921\u094D\u0930\u0947\u0938 \u0939\u091F\u093E\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902?")) return;
     await deleteDoc(doc(db, "users", currentUser.uid, "addresses", id));
+    if (selectedAddressId === id) selectedAddressId = null;
     await loadSavedAddresses();
   };
 
@@ -2504,23 +2835,26 @@
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const opts = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
         ? { mimeType: "audio/webm;codecs=opus", audioBitsPerSecond: 16000 }
-        : { audioBitsPerSecond: 16000 };
+        : (MediaRecorder.isTypeSupported("audio/mp4")
+            ? { mimeType: "audio/mp4", audioBitsPerSecond: 16000 }
+            : { audioBitsPerSecond: 16000 });
       orderMediaRecorder = new MediaRecorder(stream, opts);
       orderAudioChunks = [];
-      orderMediaRecorder.ondataavailable = e => orderAudioChunks.push(e.data);
+      orderMediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) orderAudioChunks.push(e.data); };
       orderMediaRecorder.onstop = () => {
         clearInterval(voiceTickTimer);
         clearTimeout(voiceStopTimer);
         btnOrderVoice.classList.remove("recording");
-        btnOrderVoice.textContent = "🎤 दोबारा रिकॉर्ड करें";
-        const blob = new Blob(orderAudioChunks, { type: "audio/webm" });
+        btnOrderVoice.textContent = "\uD83C\uDFA4 \u0926\u094B\u092C\u093E\u0930\u093E \u0930\u093F\u0915\u0949\u0930\u094D\u0921 \u0915\u0930\u0947\u0902";
+        const recMime = (orderMediaRecorder && orderMediaRecorder.mimeType) || (opts.mimeType || "audio/webm");
+        const blob = new Blob(orderAudioChunks, { type: recMime });
         const reader = new FileReader();
         reader.onloadend = () => {
           orderVoiceBase64 = reader.result;
           document.getElementById("order-voice-audio").src = orderVoiceBase64;
           document.getElementById("order-voice-preview").classList.remove("hidden");
           const kb = Math.round((orderVoiceBase64.length * 3) / 4 / 1024);
-          document.getElementById("order-voice-size").textContent = `वॉइस नोट तैयार है (~${kb} KB Base64)`;
+          document.getElementById("order-voice-size").textContent = `\u0935\u0949\u0907\u0938 \u0928\u094B\u091F \u0924\u0948\u092F\u093E\u0930 \u0939\u0948 (~${kb} KB Base64)`;
         };
         reader.readAsDataURL(blob);
         stream.getTracks().forEach(t => t.stop());
@@ -2528,22 +2862,22 @@
       orderMediaRecorder.start();
       btnOrderVoice.classList.add("recording");
       let secLeft = VOICE_MAX_SECONDS;
-      btnOrderVoice.textContent = `⏹ रिकॉर्डिंग बंद करने के लिए दबाएं... (${secLeft} सेकंड बाकी)`;
+      btnOrderVoice.textContent = `\u23F9 \u0930\u093F\u0915\u0949\u0930\u094D\u0921\u093F\u0902\u0917 \u092C\u0902\u0926 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0926\u092C\u093E\u090F\u0902... (${secLeft} \u0938\u0947\u0915\u0902\u0921 \u092C\u093E\u0915\u0940)`;
       voiceTickTimer = setInterval(() => {
         secLeft--;
-        if (secLeft > 0) btnOrderVoice.textContent = `⏹ रिकॉर्डिंग बंद करने के लिए दबाएं... (${secLeft} सेकंड बाकी)`;
+        if (secLeft > 0) btnOrderVoice.textContent = `\u23F9 \u0930\u093F\u0915\u0949\u0930\u094D\u0921\u093F\u0902\u0917 \u092C\u0902\u0926 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0926\u092C\u093E\u090F\u0902... (${secLeft} \u0938\u0947\u0915\u0902\u0921 \u092C\u093E\u0915\u0940)`;
       }, 1000);
       voiceStopTimer = setTimeout(() => {
         if (orderMediaRecorder && orderMediaRecorder.state === "recording") orderMediaRecorder.stop();
       }, VOICE_MAX_SECONDS * 1000);
-    } catch (e) { alert("माइक्रोफोन परमिशन Allow करें।"); }
+    } catch (e) { alert("\u092E\u093E\u0907\u0915\u094D\u0930\u094B\u092B\u094B\u0928 \u092A\u0930\u092E\u093F\u0936\u0928 Allow \u0915\u0930\u0947\u0902\u0964"); }
   };
   document.getElementById("btn-order-delete-voice").onclick = () => {
     orderVoiceBase64 = "";
     document.getElementById("order-voice-audio").src = "";
     document.getElementById("order-voice-preview").classList.add("hidden");
     document.getElementById("order-voice-size").textContent = "";
-    btnOrderVoice.textContent = "🎤 दबाकर बोलें / रिकॉर्ड करें";
+    btnOrderVoice.textContent = "\uD83C\uDFA4 \u0926\u092C\u093E\u0915\u0930 \u092C\u094B\u0932\u0947\u0902 / \u0930\u093F\u0915\u0949\u0930\u094D\u0921 \u0915\u0930\u0947\u0902";
   };
 
   // Compress Payment Screenshot
@@ -2573,11 +2907,11 @@
     if (!file) return;
     const status = document.getElementById("ocr-status");
     const sizeEl = document.getElementById("screenshot-size");
-    status.textContent = "स्क्रीनशॉट कंप्रेस और स्कैन हो रहा है...";
+    status.textContent = "\u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F \u0915\u0902\u092A\u094D\u0930\u0947\u0938 \u0914\u0930 \u0938\u094D\u0915\u0948\u0928 \u0939\u094B \u0930\u0939\u093E \u0939\u0948...";
     try {
       compressedScreenshotBase64 = await compressImageToBase64(file, 720, 0.55);
-      sizeEl.textContent = `कंप्रेस्ड स्क्रीनशॉट तैयार (~${Math.round((compressedScreenshotBase64.length * 3) / 4 / 1024)} KB Base64)`;
-    } catch (err) { sizeEl.textContent = "कंप्रेस करने में समस्या आई।"; }
+      sizeEl.textContent = `\u0915\u0902\u092A\u094D\u0930\u0947\u0938\u094D\u0921 \u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F \u0924\u0948\u092F\u093E\u0930 (~${Math.round((compressedScreenshotBase64.length * 3) / 4 / 1024)} KB Base64)`;
+    } catch (err) { sizeEl.textContent = "\u0915\u0902\u092A\u094D\u0930\u0947\u0938 \u0915\u0930\u0928\u0947 \u092E\u0947\u0902 \u0938\u092E\u0938\u094D\u092F\u093E \u0906\u0908\u0964"; }
     try {
       const { data: { text } } = await Tesseract.recognize(file, "eng");
       const utrMatch = text.match(/\b(\d{12})\b/);
@@ -2588,9 +2922,9 @@
       if (txnMatch) document.getElementById("pay-txnid").value = txnMatch[1];
       if (dateMatch) document.getElementById("pay-date").value = dateMatch[1];
       if (timeMatch) document.getElementById("pay-time").value = timeMatch[1];
-      status.innerHTML = `<span style="color:#15803d;">✔ स्कैन पूरा हुआ! कृपया UTR और अन्य डिटेल एक बार जांच लें।</span>`;
+      status.innerHTML = `<span style="color:#15803d;">\u2714 \u0938\u094D\u0915\u0948\u0928 \u092A\u0942\u0930\u093E \u0939\u0941\u0906! \u0915\u0943\u092A\u092F\u093E UTR \u0914\u0930 \u0905\u0928\u094D\u092F \u0921\u093F\u091F\u0947\u0932 \u090F\u0915 \u092C\u093E\u0930 \u091C\u093E\u0902\u091A \u0932\u0947\u0902\u0964</span>`;
     } catch (err) {
-      status.innerHTML = `<span style="color:#b45309;">OCR स्कैन पूरा नहीं हो सका, कृपया UTR नंबर खुद से टाइप करें।</span>`;
+      status.innerHTML = `<span style="color:#b45309;">OCR \u0938\u094D\u0915\u0948\u0928 \u092A\u0942\u0930\u093E \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u093E, \u0915\u0943\u092A\u092F\u093E UTR \u0928\u0902\u092C\u0930 \u0916\u0941\u0926 \u0938\u0947 \u091F\u093E\u0907\u092A \u0915\u0930\u0947\u0902\u0964</span>`;
     }
   });
 
@@ -2598,42 +2932,46 @@
   document.getElementById("btn-place-order").onclick = async () => {
     const alertBox = document.getElementById("checkout-alert");
     alertBox.innerHTML = "";
-    if (!currentUser) return alert("पहले लॉगिन करें।");
-    if (storeSettings.maintenanceMode === true) return alert("अभी मेंटेनेंस चल रहा है, कृपया थोड़ी देर बाद ऑर्डर करें।");
+    if (!currentUser) return alert("\u092A\u0939\u0932\u0947 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964");
+    if (storeSettings.maintenanceMode === true) return alert("\u0905\u092D\u0940 \u092E\u0947\u0902\u091F\u0947\u0928\u0947\u0902\u0938 \u091A\u0932 \u0930\u0939\u093E \u0939\u0948, \u0915\u0943\u092A\u092F\u093E \u0925\u094B\u0921\u093C\u0940 \u0926\u0947\u0930 \u092C\u093E\u0926 \u0911\u0930\u094D\u0921\u0930 \u0915\u0930\u0947\u0902\u0964");
+    if (storeSettings.enablePayNow === false && storeSettings.enableCOD === false) {
+      alertBox.innerHTML = `<div class="alert alert-red">\u092B\u093F\u0932\u0939\u093E\u0932 Pay Now \u0914\u0930 COD \u0926\u094B\u0928\u094B\u0902 \u092A\u0947\u092E\u0947\u0902\u091F \u0935\u093F\u0915\u0932\u094D\u092A \u092C\u0902\u0926 \u0939\u0948\u0902\u0964</div>`;
+      return;
+    }
     const addr = savedAddresses.find(a => a.id === selectedAddressId);
     if (!addr) {
-      alertBox.innerHTML = `<div class="alert alert-red">कृपया ऑर्डर करने से पहले एक सेव्ड एड्रेस चुनें।</div>`;
+      alertBox.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u0911\u0930\u094D\u0921\u0930 \u0915\u0930\u0928\u0947 \u0938\u0947 \u092A\u0939\u0932\u0947 \u090F\u0915 \u0938\u0947\u0935\u094D\u0921 \u090F\u0921\u094D\u0930\u0947\u0938 \u091A\u0941\u0928\u0947\u0902\u0964</div>`;
       return;
     }
     const { groups, grandTotal } = getGroupedCart();
     if (!groups.length) {
-      alertBox.innerHTML = `<div class="alert alert-red">आपका कार्ट खाली है।</div>`;
+      alertBox.innerHTML = `<div class="alert alert-red">\u0906\u092A\u0915\u093E \u0915\u093E\u0930\u094D\u091F \u0916\u093E\u0932\u0940 \u0939\u0948\u0964</div>`;
       return;
     }
     // v20: Live check that all shops in cart are OPEN and all items are In Stock
     for (const g of groups) {
       const shopObj = allShops.find(s => s.id === g.shopId);
       if (shopObj && shopObj.isOpen === false) {
-        alertBox.innerHTML = `<div class="alert alert-red">क्षमा करें, <strong>${esc(g.shopName)}</strong> अभी CLOSED है। कृपया ऑर्डर करने के लिए उसके आइटम कार्ट से हटाएं।</div>`;
+        alertBox.innerHTML = `<div class="alert alert-red">\u0915\u094D\u0937\u092E\u093E \u0915\u0930\u0947\u0902, <strong>${esc(g.shopName)}</strong> \u0905\u092D\u0940 CLOSED \u0939\u0948\u0964 \u0915\u0943\u092A\u092F\u093E \u0911\u0930\u094D\u0921\u0930 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0909\u0938\u0915\u0947 \u0906\u0907\u091F\u092E \u0915\u093E\u0930\u094D\u091F \u0938\u0947 \u0939\u091F\u093E\u090F\u0902\u0964</div>`;
         return;
       }
       for (const it of g.items) {
         const prodObj = allProducts.find(p => p.id === it.id);
         if (!prodObj || prodObj.available === false) {
-          alertBox.innerHTML = `<div class="alert alert-red">क्षमा करें, <strong>${esc(it.name)}</strong> अभी Out of Stock है। कृपया उसे कार्ट से हटाएं।</div>`;
+          alertBox.innerHTML = `<div class="alert alert-red">\u0915\u094D\u0937\u092E\u093E \u0915\u0930\u0947\u0902, <strong>${esc(it.name)}</strong> \u0905\u092D\u0940 Out of Stock \u0939\u0948\u0964 \u0915\u0943\u092A\u092F\u093E \u0909\u0938\u0947 \u0915\u093E\u0930\u094D\u091F \u0938\u0947 \u0939\u091F\u093E\u090F\u0902\u0964</div>`;
           return;
         }
       }
     }
     const utr = document.getElementById("pay-utr").value.trim();
     if (selectedPaymentMethod === "Pay Now" && !/^\d{12}$/.test(utr)) {
-      alertBox.innerHTML = `<div class="alert alert-red">कृपया सही 12 अंकों का UTR / Ref नंबर डालें।</div>`;
+      alertBox.innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 12 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E UTR / Ref \u0928\u0902\u092C\u0930 \u0921\u093E\u0932\u0947\u0902\u0964</div>`;
       return;
     }
 
     const btn = document.getElementById("btn-place-order");
     btn.disabled = true;
-    btn.textContent = "ऑर्डर वेरीफाई हो रहा है...";
+    btn.textContent = "\u0911\u0930\u094D\u0921\u0930 \u0935\u0947\u0930\u0940\u092B\u093E\u0908 \u0939\u094B \u0930\u0939\u093E \u0939\u0948...";
     try {
       let utrRef = null;
       let duplicateUtrInfo = null;   // set when this UTR was already used in an earlier order
@@ -2664,8 +3002,8 @@
         const payAmt = Number(document.getElementById("pay-amount").value || 0);
         const payDate = document.getElementById("pay-date").value.trim();
         const payTime = document.getElementById("pay-time").value.trim();
-        if (!compressedScreenshotBase64) { ocrVerificationFlag = true; ocrVerificationNote = "पेमेंट स्क्रीनशॉट अपलोड नहीं किया गया"; }
-        else if (payAmt !== grandTotal) { ocrVerificationFlag = true; ocrVerificationNote = `Amount mismatch (₹${payAmt} vs ₹${grandTotal})`; }
+        if (!compressedScreenshotBase64) { ocrVerificationFlag = true; ocrVerificationNote = "\u092A\u0947\u092E\u0947\u0902\u091F \u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F \u0905\u092A\u0932\u094B\u0921 \u0928\u0939\u0940\u0902 \u0915\u093F\u092F\u093E \u0917\u092F\u093E"; }
+        else if (payAmt !== grandTotal) { ocrVerificationFlag = true; ocrVerificationNote = `Amount mismatch (\u20B9${payAmt} vs \u20B9${grandTotal})`; }
         // Date/Time are only extra information now (OCR often cannot read them), so they no longer raise a flag.
       }
 
@@ -2721,29 +3059,68 @@
           customerPhone: prof.primaryPhone || "", customerEmail: currentUser.email || "",
           attemptedUtr: utr, previousOrderId: duplicateUtrInfo.previousOrderId,
           previousUserId: duplicateUtrInfo.previousUserId,
-          note: "यह UTR पहले भी इस्तेमाल हो चुका है", createdAt: serverTimestamp(), type: "DUPLICATE_UTR"
+          note: "\u092F\u0939 UTR \u092A\u0939\u0932\u0947 \u092D\u0940 \u0907\u0938\u094D\u0924\u0947\u092E\u093E\u0932 \u0939\u094B \u091A\u0941\u0915\u093E \u0939\u0948", createdAt: serverTimestamp(), type: "DUPLICATE_UTR"
         });
       } else if (utrRef) {
         await setDoc(utrRef, { orderId: orderRef.id, userId: currentUser.uid, amount: grandTotal, usedAt: serverTimestamp() });
       }
 
+      // v24: Increment orderCount for each distinct product ordered (for Most Popular & Admin stats)
+      const uniqueProdIds = [...new Set(flatItems.map(i => i.id).filter(Boolean))];
+      await Promise.all(uniqueProdIds.map(pid =>
+        updateDoc(doc(db, "products", pid), { orderCount: increment(1) }).catch(() => {})
+      ));
+
+      // v26: Record exact local placement time to handle phone clock skew for 3-min cancel timer
+      try {
+        const lMap = JSON.parse(sessionStorage.getItem("momo_local_order_times") || "{}");
+        lMap[orderRef.id] = Date.now();
+        sessionStorage.setItem("momo_local_order_times", JSON.stringify(lMap));
+      } catch (e) {}
+
       cart = {}; orderVoiceBase64 = ""; compressedScreenshotBase64 = "";
+      document.getElementById("order-voice-audio").src = "";
       document.getElementById("order-voice-preview").classList.add("hidden");
       document.getElementById("order-voice-size").textContent = "";
+      btnOrderVoice.textContent = "\uD83C\uDFA4 \u0926\u092C\u093E\u0915\u0930 \u092C\u094B\u0932\u0947\u0902 / \u0930\u093F\u0915\u0949\u0930\u094D\u0921 \u0915\u0930\u0947\u0902";
       document.getElementById("screenshot-size").textContent = "";
+      document.getElementById("ocr-status").textContent = "";
       document.getElementById("payment-screenshot").value = "";
       document.getElementById("pay-utr").value = "";
+      document.getElementById("pay-txnid").value = "";
+      document.getElementById("pay-date").value = "";
+      document.getElementById("pay-time").value = "";
+      document.getElementById("order-gmaps-link").value = "";
       saveCart();
-      switchTab("account"); switchAccTab("orders");
+      function triggerCelebration() {
+        const colors = ["#d62828", "#15803d", "#f59e0b", "#1d4ed8", "#ec4899"];
+        for (let i = 0; i < 45; i++) {
+          const el = document.createElement("div");
+          el.className = "confetti-piece";
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.background = colors[i % colors.length];
+          el.style.animationDelay = (Math.random() * 0.6) + "s";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3200);
+        }
+      }
+      document.getElementById("order-success-modal").classList.remove("hidden");
+      triggerCelebration();
+      document.getElementById("btn-go-my-orders").onclick = () => {
+        document.getElementById("order-success-modal").classList.add("hidden");
+        switchTab("account");
+        switchAccTab("orders");
+      };
     } catch (e) {
-      alertBox.innerHTML = `<div class="alert alert-red">ऑर्डर सेव करने में त्रुटि: ${e.message}</div>`;
+      alertBox.innerHTML = `<div class="alert alert-red">\u0911\u0930\u094D\u0921\u0930 \u0938\u0947\u0935 \u0915\u0930\u0928\u0947 \u092E\u0947\u0902 \u0924\u094D\u0930\u0941\u091F\u093F: ${esc(e.message)}</div>`;
     } finally {
-      btn.disabled = false; btn.textContent = "ऑर्डर प्लेस करें (Place Order)";
+      btn.disabled = false; btn.textContent = "\u0911\u0930\u094D\u0921\u0930 \u092A\u094D\u0932\u0947\u0938 \u0915\u0930\u0947\u0902 (Place Order)";
     }
   };
   window.goSupport = () => { switchTab("account"); switchAccTab("support"); };
 
   let ordersUnsub = null;
+  let currentUserOrders = [];
   function loadOrders() {
     if (!currentUser) return;
     if (ordersUnsub) ordersUnsub();
@@ -2752,17 +3129,37 @@
       const box = document.getElementById("orders-list");
       const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (b.serverCreatedAt?.seconds || 0) - (a.serverCreatedAt?.seconds || 0));
-      if (!orders.length) { box.innerHTML = `<p class="hint">अभी तक कोई ऑर्डर नहीं है।</p>`; return; }
+      currentUserOrders = orders;
+      if (!orders.length) { box.innerHTML = `<p class="hint">\u0905\u092D\u0940 \u0924\u0915 \u0915\u094B\u0908 \u0911\u0930\u094D\u0921\u0930 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`; return; }
       box.innerHTML = orders.map(o => {
         const stage = o.stageIndex || 0;
+        let localPlacedMs = 0;
+        try {
+          const lMap = JSON.parse(sessionStorage.getItem("momo_local_order_times") || "{}");
+          localPlacedMs = Number(lMap[o.id] || 0);
+        } catch (e) {}
+        const serverMs = o.serverCreatedAt?.seconds ? o.serverCreatedAt.seconds * 1000 : 0;
+        // Prefer local placement clock when order was just placed on this device (prevents phone clock skew hiding Cancel button)
+        const createdMs = localPlacedMs || serverMs || Date.now();
+        const expiresMs = createdMs + (3 * 60 * 1000);
+        const canCancel = o.status === "active" && stage <= 1 && Date.now() < expiresMs;
+        const isCancelled = o.status === "cancelled";
+        const isDelivered = o.status === "active" && stage >= 5;
+        const canRate = isDelivered && !o.feedbackSubmitted;
+        const ratedHtml = (o.feedbackSubmitted && o.feedback)
+          ? `<div class="alert alert-green" style="margin:8px 0 0; padding:7px 10px; font-size:12px;">\u2705 \u0906\u092A\u0915\u0940 \u0930\u0947\u091F\u093F\u0902\u0917 \u0938\u0947\u0935 \u0939\u0948 \u2014 \uD83D\uDEF5 \u0921\u093F\u0932\u0940\u0935\u0930\u0940: <strong>${esc(o.feedback.deliveryRating)}\u2605</strong> | \uD83E\uDD5F \u0916\u093E\u0928\u093E: <strong>${Number(o.feedback.foodRating || 0).toFixed(1)}\u2605</strong></div>`
+          : "";
+        const rateBtnHtml = canRate
+          ? `<button type="button" class="btn btn-sm" style="margin-top:8px; width:100%; background:#f59e0b; color:#111827; font-weight:800;" onclick="window.openFeedbackModal('${o.id}')">\u2B50 \u0911\u0930\u094D\u0921\u0930 \u0915\u094B \u0930\u0947\u091F \u0915\u0930\u0947\u0902 (Rate Delivery &amp; Food)</button>`
+          : "";
         const groupsHtml = (o.shopGroups && o.shopGroups.length)
-          ? o.shopGroups.map(g => `<div class="hint" style="margin-top:3px;"><strong>🏪 ${esc(g.shopName)}:</strong> ${g.items.map(i => `${esc(i.name)} × ${i.qty}`).join(", ")} (₹${g.subtotal})</div>`).join("")
-          : `<div class="hint">${(o.items || []).map(i => `${esc(i.name)} × ${i.qty}`).join(", ")}</div>`;
+          ? o.shopGroups.map(g => `<div class="hint" style="margin-top:3px;"><strong>\uD83C\uDFEA ${esc(g.shopName)}:</strong> ${g.items.map(i => `${esc(i.name)} \u00D7 ${i.qty}${Number(i.offerPercent) > 0 ? ` (${i.offerPercent}% OFF)` : ""}`).join(", ")} (\u20B9${g.subtotal})</div>`).join("")
+          : `<div class="hint">${(o.items || []).map(i => `${esc(i.name)} \u00D7 ${i.qty}`).join(", ")}</div>`;
         return `
-          <div class="addr-item">
+          <div class="addr-item" style="${isCancelled ? 'background:#fef2f2; border-color:#f87171;' : ''}">
             <div style="display:flex; justify-content:space-between; font-size:13px;">
-              <strong>ऑर्डर #${o.id.slice(-6).toUpperCase()}</strong>
-              <strong>₹${o.total}</strong>
+              <strong>\u0911\u0930\u094D\u0921\u0930 #${o.id.slice(-6).toUpperCase()} ${isCancelled ? '<span style="color:#b91c1c;">(CANCELLED)</span>' : ''}</strong>
+              <strong>\u20B9${o.total}</strong>
             </div>
             ${groupsHtml}
             <div class="hint">${o.paymentMethod === "COD" ? "COD (Cash on Delivery)" : `UTR: ${o.payment?.utr || "-"}`}</div>
@@ -2772,17 +3169,24 @@
                   <div class="tracker-dot"></div><span>${esc(name)}</span>
                 </div>`).join("")}
             </div>
+            ${canCancel ? `<div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="cancel-timer hint" data-expires="${expiresMs}" style="color:#b91c1c; font-weight:700;">\u0915\u0948\u0902\u0938\u093F\u0932 \u0915\u0930\u0928\u0947 \u0915\u093E \u0938\u092E\u092F...</span>
+              <button type="button" class="btn btn-sm" style="background:#dc2626;" onclick="window.cancelOrder('${o.id}', ${expiresMs})">Cancel Order</button>
+            </div>` : (isCancelled ? `<div class="alert alert-red" style="margin:6px 0 0; padding:6px 10px; font-size:12px;">\u092F\u0939 \u0911\u0930\u094D\u0921\u0930 \u0915\u0948\u0902\u0938\u093F\u0932 \u0915\u0930 \u0926\u093F\u092F\u093E \u0917\u092F\u093E \u0939\u0948\u0964</div>` : "")}
+            ${rateBtnHtml}
+            ${ratedHtml}
           </div>`;
       }).join("");
+      updateCancelTimers();
     });
   }
 
   document.getElementById("btn-raise-ticket").onclick = async () => {
-    if (!currentUser) return alert("पहले लॉगिन करें।");
+    if (!currentUser) return alert("\u092A\u0939\u0932\u0947 \u0932\u0949\u0917\u093F\u0928 \u0915\u0930\u0947\u0902\u0964");
     const subject = document.getElementById("ticket-subject").value.trim();
     const message = document.getElementById("ticket-message").value.trim();
     if (!subject || !message) {
-      document.getElementById("ticket-msg").innerHTML = `<div class="alert alert-red">कृपया विषय और समस्या लिखें।</div>`;
+      document.getElementById("ticket-msg").innerHTML = `<div class="alert alert-red">\u0915\u0943\u092A\u092F\u093E \u0935\u093F\u0937\u092F \u0914\u0930 \u0938\u092E\u0938\u094D\u092F\u093E \u0932\u093F\u0916\u0947\u0902\u0964</div>`;
       return;
     }
     const profDoc = await getDoc(doc(db, "users", currentUser.uid));
@@ -2793,7 +3197,332 @@
     });
     document.getElementById("ticket-subject").value = "";
     document.getElementById("ticket-message").value = "";
-    document.getElementById("ticket-msg").innerHTML = `<div class="alert alert-green">टिकट रेज़ हो गया! एडमिन टीम जल्द ही आपको कॉल करेगी।</div>`;
+    document.getElementById("ticket-msg").innerHTML = `<div class="alert alert-green">\u091F\u093F\u0915\u091F \u0930\u0947\u091C\u093C \u0939\u094B \u0917\u092F\u093E! \u090F\u0921\u092E\u093F\u0928 \u091F\u0940\u092E \u091C\u0932\u094D\u0926 \u0939\u0940 \u0906\u092A\u0915\u094B \u0915\u0949\u0932 \u0915\u0930\u0947\u0917\u0940\u0964</div>`;
+  };
+
+
+  function updateCancelTimers() {
+    document.querySelectorAll(".cancel-timer").forEach(el => {
+      const left = Math.max(0, Number(el.dataset.expires) - Date.now());
+      if (left <= 0) {
+        const parent = el.parentElement;
+        if (parent) parent.remove();
+      } else {
+        const m = Math.floor(left / 60000);
+        const s = Math.floor((left % 60000) / 1000);
+        el.textContent = `\u0915\u0948\u0902\u0938\u093F\u0932 \u0915\u0930\u0928\u0947 \u0915\u093E \u0938\u092E\u092F: ${m}:${String(s).padStart(2, "0")}`;
+      }
+    });
+  }
+
+  window.cancelOrder = async (orderId, expiresMs) => {
+    if (expiresMs && Date.now() >= expiresMs) {
+      updateCancelTimers();
+      alert("3 \u092E\u093F\u0928\u091F \u0915\u093E \u0938\u092E\u092F \u092A\u0942\u0930\u093E \u0939\u094B \u091A\u0941\u0915\u093E \u0939\u0948\u0964 \u0905\u092C \u092F\u0939 \u0911\u0930\u094D\u0921\u0930 \u0915\u0948\u0902\u0938\u093F\u0932 \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u0924\u093E\u0964");
+      return;
+    }
+    if (!confirm("\u0915\u094D\u092F\u093E \u0906\u092A \u0935\u093E\u0915\u0908 \u092F\u0939 \u0911\u0930\u094D\u0921\u0930 \u0915\u0948\u0902\u0938\u093F\u0932 \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902?")) return;
+    if (expiresMs && Date.now() >= expiresMs) {
+      updateCancelTimers();
+      alert("3 \u092E\u093F\u0928\u091F \u0915\u093E \u0938\u092E\u092F \u092A\u0942\u0930\u093E \u0939\u094B \u091A\u0941\u0915\u093E \u0939\u0948\u0964 \u0905\u092C \u092F\u0939 \u0911\u0930\u094D\u0921\u0930 \u0915\u0948\u0902\u0938\u093F\u0932 \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u0924\u093E\u0964");
+      return;
+    }
+    try {
+      await setDoc(doc(db, "orders", orderId), { status: "cancelled" }, { merge: true });
+      // v24: Decrement orderCount for cancelled order products
+      const cancelledOrd = currentUserOrders.find(x => x.id === orderId);
+      if (cancelledOrd && Array.isArray(cancelledOrd.items)) {
+        const pids = [...new Set(cancelledOrd.items.map(i => i.id).filter(Boolean))];
+        await Promise.all(pids.map(pid =>
+          updateDoc(doc(db, "products", pid), { orderCount: increment(-1) }).catch(() => {})
+        ));
+      }
+    } catch (e) {
+      if (e.code === "permission-denied") {
+        alert("\u0915\u0948\u0902\u0938\u093F\u0932 \u0915\u0930\u0928\u0947 \u0915\u093E 3 \u092E\u093F\u0928\u091F \u0915\u093E \u0938\u092E\u092F \u0938\u092E\u093E\u092A\u094D\u0924 \u0939\u094B \u0917\u092F\u093E \u0939\u0948 \u092F\u093E \u0911\u0930\u094D\u0921\u0930 \u092C\u0928\u0928\u093E \u0936\u0941\u0930\u0942 \u0939\u094B \u091A\u0941\u0915\u093E \u0939\u0948\u0964");
+      } else {
+        alert("\u0911\u0930\u094D\u0921\u0930 \u0915\u0948\u0902\u0938\u093F\u0932 \u0915\u0930\u0928\u0947 \u092E\u0947\u0902 \u0924\u094D\u0930\u0941\u091F\u093F: " + e.message);
+      }
+    }
+  };
+
+  setInterval(updateCancelTimers, 1000);
+
+
+  // ============================================
+  // v24 POST-DELIVERY RATING, FEEDBACK & ANTI-SCRIPT SECURITY
+  // ============================================
+  const DELIVERY_EMOJIS = {
+    1: { emoji: "\uD83D\uDE21", text: "\u092C\u0939\u0941\u0924 \u0916\u0930\u093E\u092C \u0905\u0928\u0941\u092D\u0935" },
+    2: { emoji: "\uD83D\uDE1E", text: "\u0909\u092E\u094D\u092E\u0940\u0926 \u0938\u0947 \u0915\u092E" },
+    3: { emoji: "\uD83D\uDE10", text: "\u0920\u0940\u0915-\u0920\u093E\u0915 \u0930\u0939\u093E" },
+    4: { emoji: "\uD83D\uDE42", text: "\u092C\u0922\u093C\u093F\u092F\u093E \u0921\u093F\u0932\u0940\u0935\u0930\u0940" },
+    5: { emoji: "\uD83E\uDD29", text: "\u0932\u093E\u091C\u0935\u093E\u092C \u0938\u0930\u094D\u0935\u093F\u0938!" }
+  };
+  const FOOD_EMOJIS = {
+    1: { emoji: "\uD83D\uDE21", text: "\u090F\u0915\u0926\u092E \u092C\u0947\u0915\u093E\u0930" },
+    2: { emoji: "\uD83D\uDE1E", text: "\u092A\u0938\u0902\u0926 \u0928\u0939\u0940\u0902 \u0906\u092F\u093E" },
+    3: { emoji: "\uD83D\uDE10", text: "\u0914\u0938\u0924 / \u0920\u0940\u0915-\u0920\u093E\u0915" },
+    4: { emoji: "\uD83D\uDE42", text: "\u092C\u0939\u0941\u0924 \u0938\u094D\u0935\u093E\u0926\u093F\u0937\u094D\u091F" },
+    5: { emoji: "\uD83E\uDD29", text: "\u090F\u0915\u0926\u092E \u092E\u091C\u093C\u093E \u0906 \u0917\u092F\u093E!" }
+  };
+  const DELIVERY_CHIPS = {
+    high: [
+      "\u26A1 \u0938\u092E\u092F \u092A\u0930 \u0921\u093F\u0932\u0940\u0935\u0930\u0940",
+      "\uD83D\uDE0A \u0905\u091A\u094D\u091B\u093E \u0914\u0930 \u0935\u093F\u0928\u092E\u094D\u0930 \u0935\u094D\u092F\u0935\u0939\u093E\u0930",
+      "\uD83D\uDCE6 \u0938\u0939\u0940 \u0914\u0930 \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u092A\u0948\u0915\u093F\u0902\u0917",
+      "\uD83D\uDCCD \u092C\u093F\u0928\u093E \u092D\u091F\u0915\u0947 \u0938\u0939\u0940 \u092A\u0924\u0947 \u092A\u0930 \u092A\u0939\u0941\u0901\u091A\u0947"
+    ],
+    mid: [
+      "\u23F1 \u0925\u094B\u0921\u093C\u0940 \u0926\u0947\u0930\u0940 \u0938\u0947 \u092A\u0939\u0941\u0901\u091A\u0947",
+      "\uD83D\uDCE6 \u092A\u0948\u0915\u093F\u0902\u0917 \u0914\u0930 \u092C\u0947\u0939\u0924\u0930 \u0939\u094B \u0938\u0915\u0924\u0940 \u0925\u0940",
+      "\uD83D\uDCDE \u0930\u093E\u0938\u094D\u0924\u093E \u092C\u0924\u093E\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0915\u0908 \u092C\u093E\u0930 \u0915\u0949\u0932 \u0915\u0930\u0928\u093E \u092A\u0921\u093C\u093E",
+      "\uD83D\uDE42 \u0935\u094D\u092F\u0935\u0939\u093E\u0930 \u0920\u0940\u0915 \u0925\u093E"
+    ],
+    low: [
+      "\uD83D\uDC22 \u092C\u0939\u0941\u0924 \u091C\u093C\u094D\u092F\u093E\u0926\u093E \u0932\u0947\u091F \u0921\u093F\u0932\u0940\u0935\u0930\u0940",
+      "\uD83D\uDE20 \u0921\u093F\u0932\u0940\u0935\u0930\u0940 \u092C\u0949\u092F \u0915\u093E \u0935\u094D\u092F\u0935\u0939\u093E\u0930 \u0920\u0940\u0915 \u0928\u0939\u0940\u0902 \u0925\u093E",
+      "\uD83D\uDCA5 \u092A\u0948\u0915\u093F\u0902\u0917 \u092B\u091F\u0940 \u0939\u0941\u0908 / \u0916\u093E\u0928\u093E \u092C\u093F\u0916\u0930\u093E \u0925\u093E",
+      "\u274C \u0932\u094B\u0915\u0947\u0936\u0928 \u0922\u0942\u0901\u0922\u0928\u0947 \u092E\u0947\u0902 \u092C\u0939\u0941\u0924 \u0926\u093F\u0915\u094D\u0915\u0924 \u0939\u0941\u0908"
+    ]
+  };
+  const FOOD_CHIPS = {
+    high: [
+      "\uD83D\uDE0B \u0916\u093E\u0928\u093E \u092C\u0939\u0941\u0924 \u0938\u094D\u0935\u093E\u0926\u093F\u0937\u094D\u091F \u0925\u093E",
+      "\uD83C\uDF71 \u0915\u094D\u0935\u093E\u0902\u091F\u093F\u091F\u0940 \u092C\u0922\u093C\u093F\u092F\u093E \u0925\u0940",
+      "\uD83D\uDCB0 \u0926\u093E\u092E \u090F\u0915\u0926\u092E \u0935\u093E\u091C\u093F\u092C (Affordable)",
+      "\uD83D\uDD25 \u0917\u0930\u092E\u093E-\u0917\u0930\u092E \u0914\u0930 \u0924\u093E\u091C\u093C\u093E",
+      "\uD83C\uDF36\uFE0F \u091A\u091F\u0928\u0940 / \u092E\u0938\u093E\u0932\u093E \u0932\u093E\u091C\u0935\u093E\u092C"
+    ],
+    mid: [
+      "\uD83D\uDE10 \u0938\u094D\u0935\u093E\u0926 \u0920\u0940\u0915-\u0920\u093E\u0915 \u0925\u093E",
+      "\uD83E\uDD63 \u0915\u094D\u0935\u093E\u0902\u091F\u093F\u091F\u0940 \u0925\u094B\u0921\u093C\u0940 \u0915\u092E \u0932\u0917\u0940",
+      "\u2744\uFE0F \u0916\u093E\u0928\u093E \u0925\u094B\u0921\u093C\u093E \u0920\u0902\u0921\u093E \u0939\u094B \u0917\u092F\u093E \u0925\u093E",
+      "\uD83D\uDCB8 \u0926\u093E\u092E \u0925\u094B\u0921\u093C\u093E \u091C\u093C\u094D\u092F\u093E\u0926\u093E \u0932\u0917\u093E"
+    ],
+    low: [
+      "\uD83D\uDCB8 \u092A\u0948\u0938\u0947 \u0915\u0940 \u092A\u0942\u0930\u0940 \u092C\u0930\u094D\u092C\u093E\u0926\u0940 (Waste of Money)",
+      "\uD83D\uDC4E \u0938\u094D\u0935\u093E\u0926 \u092C\u0939\u0941\u0924 \u092C\u0947\u0915\u093E\u0930 \u0925\u093E",
+      "\uD83E\uDD76 \u092C\u093F\u0932\u094D\u0915\u0941\u0932 \u0920\u0902\u0921\u093E / \u092C\u093E\u0938\u0940 \u0916\u093E\u0928\u093E",
+      "\uD83E\uDD0F \u0915\u094D\u0935\u093E\u0902\u091F\u093F\u091F\u0940 \u092C\u0939\u0941\u0924 \u0915\u092E \u0925\u0940",
+      "\uD83E\uDDC2 \u0928\u092E\u0915 \u092F\u093E \u092E\u0938\u093E\u0932\u093E \u092C\u0939\u0941\u0924 \u0917\u0921\u093C\u092C\u0921\u093C \u0925\u093E"
+    ]
+  };
+
+  let fbState = {
+    orderId: "",
+    deliveryRating: 0,
+    deliveryTags: new Set(),
+    products: [], // [{ productId, name, rating }]
+    foodTags: new Set()
+  };
+
+  function getRatingTier(val) {
+    if (val >= 4) return "high";
+    if (val >= 3) return "mid";
+    if (val >= 1) return "low";
+    return null;
+  }
+
+  // Strict Anti-XSS / Anti-Code Injection Sanitizer for customer feedback comment
+  function sanitizeFeedbackComment(raw) {
+    let s = String(raw || "");
+    // Strip HTML tags completely
+    s = s.replace(/<[^>]*>/g, "");
+    // Strip dangerous code/script keywords
+    s = s.replace(/(?:<\/?script|javascript|vbscript|onerror|onload|onclick|onmouseover|onfocus|onblur|eval\s*\(|Function\s*\(|document\.|window\.|alert\s*\(|fetch\s*\(|localStorage|sessionStorage|cookie|http:\/\/|https:\/\/)/gi, "");
+    // Allow ONLY Hindi/Devanagari, English letters, digits, spaces, and basic safe punctuation
+    s = s.replace(/[^\u0900-\u097FA-Za-z0-9\s.,!?()'\/&+:\-\u2014\u20B9\u0964]/g, "");
+    // Normalize whitespace & limit length to 250 chars
+    s = s.replace(/[ 	]{2,}/g, " ").slice(0, 250);
+    return s;
+  }
+
+  const fbCommentInput = document.getElementById("fb-comment");
+  fbCommentInput.addEventListener("input", () => {
+    const raw = fbCommentInput.value;
+    const cleaned = sanitizeFeedbackComment(raw);
+    const warnEl = document.getElementById("fb-sec-warn");
+    if (raw !== cleaned) {
+      fbCommentInput.value = cleaned;
+      warnEl.textContent = "\u0938\u0941\u0930\u0915\u094D\u0937\u093E \u0915\u093E\u0930\u0923\u094B\u0902 \u0938\u0947 \u0915\u094B\u0921 \u092F\u093E \u0938\u094D\u092A\u0947\u0936\u0932 \u0938\u093F\u0902\u092C\u0932 \u0915\u0940 \u0905\u0928\u0941\u092E\u0924\u093F \u0928\u0939\u0940\u0902 \u0939\u0948\u0964";
+    } else {
+      warnEl.textContent = "";
+    }
+    document.getElementById("fb-comment-count").textContent = `${cleaned.length}/250`;
+  });
+
+  function renderFbDeliveryUI() {
+    const starsBox = document.getElementById("fb-delivery-stars");
+    starsBox.innerHTML = [1, 2, 3, 4, 5].map(n =>
+      `<button type="button" class="star-btn ${n <= fbState.deliveryRating ? 'lit' : ''}" onclick="window.setFbDeliveryStar(${n})">\u2605</button>`
+    ).join("");
+    const emojiBox = document.getElementById("fb-delivery-emoji-box");
+    const info = DELIVERY_EMOJIS[fbState.deliveryRating];
+    emojiBox.innerHTML = info
+      ? `<div class="fb-emoji-big">${info.emoji}</div><div class="fb-emoji-label">${info.text} (${fbState.deliveryRating}\u2605)</div>`
+      : `<div class="fb-emoji-big">\uD83D\uDEF5</div><div class="fb-emoji-label">\u0915\u0943\u092A\u092F\u093E 1 \u0938\u0947 5 \u0938\u094D\u091F\u093E\u0930 \u091A\u0941\u0928\u0947\u0902</div>`;
+
+    const tier = getRatingTier(fbState.deliveryRating);
+    const chipsBox = document.getElementById("fb-delivery-chips");
+    if (!tier) {
+      chipsBox.innerHTML = `<span class="hint">\u092A\u0939\u0932\u0947 \u090A\u092A\u0930 \u0938\u094D\u091F\u093E\u0930 \u091A\u0941\u0928\u0947\u0902, \u092B\u093F\u0930 \u091F\u0948\u092C\u094D\u0938 \u0926\u093F\u0916\u0947\u0902\u0917\u0947\u0964</span>`;
+      return;
+    }
+    const list = DELIVERY_CHIPS[tier];
+    // Drop previously selected chips that don't belong to the new tier
+    fbState.deliveryTags = new Set([...fbState.deliveryTags].filter(t => list.includes(t)));
+    chipsBox.innerHTML = list.map((tag, i) =>
+      `<button type="button" class="fb-chip ${fbState.deliveryTags.has(tag) ? 'selected' : ''}" onclick="window.toggleFbDeliveryTag(${i})">${esc(tag)}</button>`
+    ).join("");
+  }
+
+  function renderFbProductsUI() {
+    const prodBox = document.getElementById("fb-products-container");
+    prodBox.innerHTML = fbState.products.map((p, idx) => {
+      const info = FOOD_EMOJIS[p.rating];
+      return `
+        <div class="fb-prod-row">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <strong style="font-size:13px;">${esc(p.name)}</strong>
+            <span style="font-size:13px;">${info ? `${info.emoji} ${p.rating}\u2605` : ""}</span>
+          </div>
+          <div class="star-row" style="justify-content:flex-start; gap:5px; margin:4px 0 0;">
+            ${[1, 2, 3, 4, 5].map(n =>
+              `<button type="button" class="star-btn star-btn-sm ${n <= p.rating ? 'lit' : ''}" onclick="window.setFbProdStar(${idx}, ${n})">\u2605</button>`
+            ).join("")}
+          </div>
+        </div>`;
+    }).join("");
+
+    const rated = fbState.products.filter(p => p.rating > 0);
+    const avg = rated.length ? (rated.reduce((s, x) => s + x.rating, 0) / rated.length) : 0;
+    const rounded = avg > 0 ? Math.max(1, Math.min(5, Math.round(avg))) : 0;
+    const fInfo = FOOD_EMOJIS[rounded];
+    document.getElementById("fb-food-emoji-box").innerHTML = fInfo
+      ? `<div class="fb-emoji-big">${fInfo.emoji}</div><div class="fb-emoji-label">${fInfo.text} (\u0914\u0938\u0924 ${avg.toFixed(1)}\u2605)</div>`
+      : `<div class="fb-emoji-big">\uD83C\uDF7D\uFE0F</div><div class="fb-emoji-label">\u0939\u0930 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0915\u094B 1 \u0938\u0947 5 \u0938\u094D\u091F\u093E\u0930 \u0926\u0947\u0902</div>`;
+
+    const tier = getRatingTier(rounded);
+    const chipsBox = document.getElementById("fb-food-chips");
+    if (!tier) {
+      chipsBox.innerHTML = `<span class="hint">\u092A\u0939\u0932\u0947 \u090A\u092A\u0930 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0915\u094B \u0938\u094D\u091F\u093E\u0930 \u0926\u0947\u0902, \u092B\u093F\u0930 \u091F\u0948\u092C\u094D\u0938 \u0926\u093F\u0916\u0947\u0902\u0917\u0947\u0964</span>`;
+      return;
+    }
+    const list = FOOD_CHIPS[tier];
+    fbState.foodTags = new Set([...fbState.foodTags].filter(t => list.includes(t)));
+    chipsBox.innerHTML = list.map((tag, i) =>
+      `<button type="button" class="fb-chip ${fbState.foodTags.has(tag) ? 'selected' : ''}" onclick="window.toggleFbFoodTag(${i})">${esc(tag)}</button>`
+    ).join("");
+  }
+
+  window.openFeedbackModal = (orderId) => {
+    const o = currentUserOrders.find(x => x.id === orderId);
+    if (!o) return;
+    const uniq = [];
+    const seen = new Set();
+    (o.items || []).forEach(it => {
+      const pid = it.id || it.name;
+      if (!seen.has(pid)) {
+        seen.add(pid);
+        uniq.push({ productId: it.id || "", name: it.name || "Product", rating: 0 });
+      }
+    });
+    fbState = {
+      orderId,
+      deliveryRating: 0,
+      deliveryTags: new Set(),
+      products: uniq,
+      foodTags: new Set()
+    };
+    document.getElementById("fb-order-id").value = orderId;
+    document.getElementById("fb-comment").value = "";
+    document.getElementById("fb-comment-count").textContent = "0/250";
+    document.getElementById("fb-sec-warn").textContent = "";
+    document.getElementById("fb-msg").innerHTML = "";
+    renderFbDeliveryUI();
+    renderFbProductsUI();
+    document.getElementById("feedback-modal").classList.remove("hidden");
+  };
+
+  window.setFbDeliveryStar = (n) => { fbState.deliveryRating = n; renderFbDeliveryUI(); };
+  window.toggleFbDeliveryTag = (idx) => {
+    const tier = getRatingTier(fbState.deliveryRating);
+    if (!tier) return;
+    const tag = DELIVERY_CHIPS[tier][idx];
+    if (fbState.deliveryTags.has(tag)) fbState.deliveryTags.delete(tag);
+    else fbState.deliveryTags.add(tag);
+    renderFbDeliveryUI();
+  };
+  window.setFbProdStar = (prodIdx, n) => {
+    if (fbState.products[prodIdx]) {
+      fbState.products[prodIdx].rating = n;
+      renderFbProductsUI();
+    }
+  };
+  window.toggleFbFoodTag = (idx) => {
+    const rated = fbState.products.filter(p => p.rating > 0);
+    if (!rated.length) return;
+    const avg = rated.reduce((s, x) => s + x.rating, 0) / rated.length;
+    const tier = getRatingTier(Math.round(avg));
+    if (!tier) return;
+    const tag = FOOD_CHIPS[tier][idx];
+    if (fbState.foodTags.has(tag)) fbState.foodTags.delete(tag);
+    else fbState.foodTags.add(tag);
+    renderFbProductsUI();
+  };
+
+  function closeFbModal() {
+    document.getElementById("feedback-modal").classList.add("hidden");
+  }
+  document.getElementById("btn-close-fb").onclick = closeFbModal;
+  document.getElementById("btn-cancel-fb").onclick = closeFbModal;
+
+  document.getElementById("btn-submit-fb").onclick = async () => {
+    const msgBox = document.getElementById("fb-msg");
+    msgBox.innerHTML = "";
+    if (!fbState.deliveryRating) {
+      msgBox.innerHTML = `<div class="alert alert-red" style="margin:0;">\u0915\u0943\u092A\u092F\u093E \u0921\u093F\u0932\u0940\u0935\u0930\u0940 \u0915\u0947 \u0932\u093F\u090F 1 \u0938\u0947 5 \u0938\u094D\u091F\u093E\u0930 \u091A\u0941\u0928\u0947\u0902\u0964</div>`;
+      return;
+    }
+    if (!fbState.products.length || fbState.products.some(p => !p.rating)) {
+      msgBox.innerHTML = `<div class="alert alert-red" style="margin:0;">\u0915\u0943\u092A\u092F\u093E \u0911\u0930\u094D\u0921\u0930 \u0915\u093F\u090F \u0917\u090F \u0939\u0930 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0915\u094B 1 \u0938\u0947 5 \u0938\u094D\u091F\u093E\u0930 \u0926\u0947\u0902\u0964</div>`;
+      return;
+    }
+    const cleanComment = sanitizeFeedbackComment(document.getElementById("fb-comment").value).trim();
+    const avgFood = Number((fbState.products.reduce((s, p) => s + p.rating, 0) / fbState.products.length).toFixed(1));
+    const btn = document.getElementById("btn-submit-fb");
+    btn.disabled = true;
+    btn.textContent = "\u0938\u0947\u0935 \u0939\u094B \u0930\u0939\u093E \u0939\u0948...";
+    try {
+      const feedbackPayload = {
+        deliveryRating: fbState.deliveryRating,
+        deliveryTags: [...fbState.deliveryTags],
+        foodRating: avgFood,
+        foodTags: [...fbState.foodTags],
+        productRatings: fbState.products.map(p => ({ productId: p.productId, name: p.name, rating: p.rating })),
+        comment: cleanComment,
+        submittedAtMs: Date.now()
+      };
+      await updateDoc(doc(db, "orders", fbState.orderId), {
+        feedbackSubmitted: true,
+        feedback: feedbackPayload
+      });
+      // Atomically update real customer ratingSum & ratingCount on each rated product
+      await Promise.all(fbState.products.filter(p => p.productId).map(p =>
+        updateDoc(doc(db, "products", p.productId), {
+          ratingSum: increment(p.rating),
+          ratingCount: increment(1)
+        }).catch(() => {})
+      ));
+      closeFbModal();
+      alert("\uD83C\uDF89 \u0927\u0928\u094D\u092F\u0935\u093E\u0926! \u0906\u092A\u0915\u0940 \u0930\u0947\u091F\u093F\u0902\u0917 \u0914\u0930 \u092B\u0940\u0921\u092C\u0948\u0915 \u0938\u0947\u0935 \u0939\u094B \u0917\u092F\u093E \u0939\u0948\u0964");
+    } catch (e) {
+      msgBox.innerHTML = `<div class="alert alert-red" style="margin:0;">\u0938\u0947\u0935 \u0915\u0930\u0928\u0947 \u092E\u0947\u0902 \u0924\u094D\u0930\u0941\u091F\u093F: ${esc(e.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "\u092B\u0940\u0921\u092C\u0948\u0915 \u0938\u092C\u092E\u093F\u091F \u0915\u0930\u0947\u0902";
+    }
   };
 
   window.__momoStarted = true;
@@ -2817,11 +3546,11 @@
     if (!inp) return;
     if (inp.type === "password") {
       inp.type = "text";
-      btn.textContent = "🙈";
+      btn.textContent = "\uD83D\uDE48";
       btn.setAttribute("aria-label", "Hide password");
     } else {
       inp.type = "password";
-      btn.textContent = "👁️";
+      btn.textContent = "\uD83D\uDC41\uFE0F";
       btn.setAttribute("aria-label", "Show password");
     }
   }
