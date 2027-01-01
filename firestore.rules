@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ---------- Auth Helpers ----------
+    // ---------- Auth & Identity Helpers ----------
     function isSignedIn() {
       return request.auth != null;
     }
@@ -12,9 +12,34 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return hasAuthEmail() && request.auth.token.email in [
+      return hasAuthEmail() && request.auth.token.email.lower() in [
         "nadeem786akhter@gmail.com"
       ];
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidIndianPhone(phone) {
+      return phone.matches("^[6-9][0-9]{9}$");
+    }
+
+    // ---------- User Profile Update Helper (Point #6 Email Verification + Read-Only Lock) ----------
+    function isValidUserSelfUpdate(userId) {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return isOwner(userId)
+        && changed.hasOnly([
+          'dob', 'phone2', 'phone3', 'updatedAt',
+          'emailVerified', 'emailVerifiedAt', 'verificationSentAt'
+        ])
+        && (
+          !changed.hasAny(['emailVerified', 'emailVerifiedAt'])
+          || (
+            request.auth.token.email_verified == true
+            && request.resource.data.emailVerified == true
+          )
+        );
     }
 
     // ---------- Product Update Helpers ----------
@@ -125,7 +150,7 @@ service cloud.firestore {
         && isSafeFeedbackComment(request.resource.data.feedback);
     }
 
-    // ---------- Collections ----------
+    // ---------- Public Storefront Collections ----------
     match /settings/{docId} {
       allow read: if true;
       allow write: if isAdmin();
@@ -154,46 +179,47 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Lookup tables for Email / Mobile Number Login & Duplicate Sign-Up Check
+    // ---------- Lookup Tables (v27 Point #2 & #11: Admin full sync + safe user create) ----------
     match /phone_lookup/{phone} {
-      allow get: if phone.matches("^[6-9][0-9]{9}$");
+      allow get: if isValidIndianPhone(phone) || isAdmin();
       allow list: if isAdmin();
-      allow create: if hasAuthEmail()
-        && phone.matches("^[6-9][0-9]{9}$")
+      allow create: if isAdmin() || (
+        hasAuthEmail()
+        && isValidIndianPhone(phone)
         && request.resource.data.keys().hasOnly(['email', 'createdAt'])
         && request.resource.data.email is string
-        && request.resource.data.email.lower() == request.auth.token.email.lower();
+        && request.resource.data.email.lower() == request.auth.token.email.lower()
+      );
       allow update, delete: if isAdmin();
     }
 
     match /email_lookup/{email} {
       allow get: if true;
       allow list: if isAdmin();
-      allow create: if hasAuthEmail()
+      allow create: if isAdmin() || (
+        hasAuthEmail()
         && email.lower() == request.auth.token.email.lower()
         && request.resource.data.keys().hasOnly(['exists', 'createdAt'])
-        && request.resource.data.exists == true;
+        && request.resource.data.exists == true
+      );
       allow update, delete: if isAdmin();
     }
 
+    // ---------- Customer Profiles & Saved Addresses ----------
     match /users/{userId} {
-      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
-      allow create: if isSignedIn() && request.auth.uid == userId;
-      // Customers can ONLY update optional profile fields; fullName, primaryPhone, email are permanently read-only
-      allow update: if isAdmin()
-        || (isSignedIn()
-            && request.auth.uid == userId
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dob', 'phone2', 'phone3', 'updatedAt']));
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) || isAdmin();
+      allow update: if isAdmin() || isValidUserSelfUpdate(userId);
       allow delete: if isAdmin();
 
       match /addresses/{addrId} {
-        allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
-        allow write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+        allow read, write: if isOwner(userId) || isAdmin();
       }
     }
 
+    // ---------- Orders ----------
     match /orders/{orderId} {
-      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
       allow create: if isSignedIn()
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.stageIndex == 0
@@ -210,6 +236,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---------- Anti-Fraud & Support Collections ----------
     match /used_utrs/{utr} {
       allow read: if isSignedIn();
       allow create: if isSignedIn()
@@ -225,8 +252,37 @@ service cloud.firestore {
 
     match /support_tickets/{ticketId} {
       allow create: if isSignedIn();
-      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
       allow update, delete: if isAdmin();
+    }
+
+    // ---------- Customer App Feedback & Product Demands (v28 Point #6) ----------
+    match /app_feedback/{fbId} {
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.type in ["demand", "feedback"]
+        && request.resource.data.category in ["demand", "food", "delivery", "app", "pricing", "general"]
+        && request.resource.data.subTags is list
+        && request.resource.data.subTags.size() <= 10
+        && request.resource.data.requestedItem is string
+        && request.resource.data.requestedItem.size() <= 100
+        && hasNoCodeChars(request.resource.data.requestedItem)
+        && hasNoScriptKeywords(request.resource.data.requestedItem.lower())
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 300
+        && hasNoCodeChars(request.resource.data.message)
+        && hasNoScriptKeywords(request.resource.data.message.lower())
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 0
+        && request.resource.data.rating <= 5
+        && request.resource.data.status == "new"
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Deny any unknown collection by default
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

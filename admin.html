@@ -15,6 +15,7 @@
     .tab-btn { white-space: nowrap; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-sm { padding: 5px 9px; font-size: 12px; }
     .btn-green { background: var(--green); }
     .btn-gray { background: #4b5563; }
@@ -30,45 +31,25 @@
     .badge-amber { background: #fef3c7; color: #92400e; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
     .alert-box { background: #fee2e2; border: 1px solid #f87171; color: #991b1b; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; }
+    .success-box { background: #f0fdf4; border: 1px solid #86efac; color: #166534; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; }
     .reminder-box { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 12px; border-radius: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
-    .item-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
+    .item-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #fafafa; position: relative; }
     .shop-group-box { border: 1px solid #e5e7eb; background: #fff; border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
     .shop-group-title { font-weight: 800; font-size: 12px; color: #b91c1c; margin-bottom: 3px; display: flex; justify-content: space-between; }
     .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: #f9fafb; }
     .switch-toggle { width: auto; transform: scale(1.3); cursor: pointer; }
     .shot-thumb { max-width: 220px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; display: block; }
-    .prod-thumb-sm { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
-  
+    .prod-thumb-sm { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; }
+
     /* v11 Password Eye Toggle */
-    .pwd-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      width: 100%;
-    }
-    .pwd-wrap input {
-      width: 100%;
-      padding-right: 42px !important;
-      margin-bottom: 0 !important;
-    }
+    .pwd-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .pwd-wrap input { width: 100%; padding-right: 42px !important; margin-bottom: 0 !important; }
     .pwd-toggle-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      font-size: 18px;
-      padding: 4px;
-      line-height: 1;
-      color: #6b7280;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: none; cursor: pointer; font-size: 18px;
+      padding: 4px; line-height: 1; color: #6b7280; display: flex; align-items: center; justify-content: center;
     }
     .pwd-toggle-btn:focus { outline: none; }
-
 
     /* v24 Reviews & Product Stats Styles */
     .stat-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 12px; }
@@ -78,6 +59,304 @@
     .fb-chip-ro { display: inline-block; background: #fff; border: 1px solid #d1d5db; border-radius: 14px; padding: 2px 8px; font-size: 11px; font-weight: 600; margin: 2px 3px 2px 0; color: #374151; }
     .rating-override-bar { margin-top: 8px; padding: 8px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
     .rating-override-bar input { width: 88px; padding: 5px 7px; font-size: 12px; }
+
+    /* v27 Collapsible Form Panels (Points #8 & #9) */
+    .form-drawer {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .form-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .section-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* v27 Triple-Dot Action Menu (Point #10) */
+    .admin-more-wrap { position: relative; flex-shrink: 0; }
+    .admin-more-btn {
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #1f2937;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .admin-more-btn:hover { background: #f3f4f6; }
+    .admin-dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: 38px;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+      z-index: 350;
+      min-width: 165px;
+      overflow: hidden;
+    }
+    .admin-dropdown-menu button {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: none;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: block;
+      color: #1f2937;
+    }
+    .admin-dropdown-menu button:hover { background: #f3f4f6; }
+    .admin-dropdown-menu button.menu-toggle-opt { border-top: 1px solid #f1f5f9; color: #92400e; }
+    .admin-dropdown-menu button.menu-del-opt { border-top: 1px solid #f1f5f9; color: #b91c1c; }
+
+    /* v27 Compact Create Offers Layout (Point #12) */
+    .offers-filter-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .offer-compact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .offer-compact-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .offer-card-left {
+      flex: 1;
+      min-width: 0;
+    }
+    .offer-prod-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.3;
+      word-wrap: break-word;
+    }
+    .offer-shop-name {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+    .offer-card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .offer-mrp-line {
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+    }
+    .offer-badge-active {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .offer-badge-mrp {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .offer-select-dd {
+      width: auto;
+      min-width: 148px;
+      max-width: 168px;
+      padding: 5px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #f9fafb;
+      color: #111827;
+      cursor: pointer;
+    }
+    .offer-select-dd:focus { border-color: var(--primary); background: #fff; outline: none; }
+    .offer-select-dd:disabled { opacity: 0.6; cursor: wait; }
+
+    /* v28 Manual Override Warning Banner (Point #3) */
+    .manual-warn-box {
+      background: #fef2f2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+    .manual-warn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 5px 0;
+      border-top: 1px dashed #fca5a5;
+    }
+    .manual-warn-row:first-child { border-top: none; padding-top: 0; }
+
+    /* v28 Customer-Style Shop Banner Cards in My Shops (Point #5) */
+    .admin-shop-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      overflow: visible;
+    }
+    .admin-shop-banner-wrap {
+      border-radius: 13px 13px 0 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .admin-shop-banner-img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+    }
+    .admin-shop-banner-fallback {
+      width: 100%;
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      color: #fff;
+      position: relative;
+    }
+    .admin-shop-card-body {
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .shop-badge-overlay {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    /* v28 Offer Card Thumbnail (Point #4) */
+    .offer-left-flex {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .offer-prod-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: #fef2f2;
+    }
+    .offer-prod-thumb-ph {
+      width: 52px;
+      height: 52px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fef2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    /* v28 Reviews & Feedback 3 Sub-Tabs (Point #6) */
+    .subtab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      background: #f3f4f6;
+      padding: 5px;
+      border-radius: 10px;
+    }
+    .subtab-btn {
+      padding: 9px 8px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #4b5563;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .subtab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .demand-highlight-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-top: 6px;
+      font-size: 13px;
+      color: #92400e;
+    }
+
+    @media (max-width: 520px) {
+      .row-3 { grid-template-columns: 1fr; }
+      .offers-filter-bar { grid-template-columns: 1fr; }
+      .subtab-bar { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -97,12 +376,12 @@
   <div id="admin-login-card" class="card" style="max-width:400px; margin:40px auto;">
     <h3 style="margin-bottom:8px;">Admin Login</h3>
     <label>Admin Email</label>
-    <input type="email" id="admin-email" placeholder="nadeem786akhter@gmail.com" />
+    <input type="email" id="admin-email" placeholder="nadeem786akhter@gmail.com" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
     <label>Password</label>
     <div class="pwd-wrap">
-        <input type="password" id="admin-pass" placeholder="Password" />
-        <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('admin-pass', this)" aria-label="Show password">&#x1F441;&#xFE0F;</button>
-      </div>
+      <input type="password" id="admin-pass" placeholder="Password" autocomplete="off" />
+      <button type="button" class="pwd-toggle-btn" id="btn-admin-pass-eye" onclick="togglePasswordVisibility('admin-pass', this)" aria-label="Show password">&#x1F441;&#xFE0F;</button>
+    </div>
     <button class="btn" id="btn-admin-login" style="width:100%; margin-top:12px;">Login to Admin Panel</button>
     <div id="admin-login-msg" style="margin-top:8px;"></div>
   </div>
@@ -116,18 +395,20 @@
       <button class="btn btn-sm" id="btn-banner-cleanup">Clean Now</button>
     </div>
 
-    <div style="font-size:11px; color:#6b7280;">Version v26</div>
+    <div id="manual-shop-warning-banner" class="manual-warn-box hidden"></div>
+
+    <div style="font-size:11px; color:#6b7280; margin-bottom:4px;">Version v28</div>
     <div class="tabs" id="admin-main-tabs">
       <button class="tab-btn active" data-tab="orders">&#x1F4E6; Orders</button>
       <button class="tab-btn" data-tab="offers">&#x1F3F7;&#xFE0F; Create Offers</button>
-      <button class="tab-btn" data-tab="reviews">&#x2B50; Reviews (<span id="reviews-count-badge">0</span>)</button>
+      <button class="tab-btn" data-tab="reviews">&#x2B50; Reviews &amp; Feedback (<span id="reviews-count-badge">0</span>)</button>
       <button class="tab-btn" data-tab="maintenance">&#x1F6E0; Maintenance</button>
       <button class="tab-btn" data-tab="customers">&#x1F465; Customers (<span id="cust-count-badge">0</span>)</button>
       <button class="tab-btn" data-tab="fraud">&#x1F6A8; Fraud Alerts (<span id="fraud-count">0</span>)</button>
-      <button class="tab-btn" data-tab="shops">&#x1F3EA; Create Shop</button>
-      <button class="tab-btn" data-tab="products">&#x1F95F; Products & Menu</button>
-      <button class="tab-btn" data-tab="roads">&#x1F6E3; Roads & Pincodes</button>
-      <button class="tab-btn" data-tab="settings">&#x2699; Payment & UPI Switches</button>
+      <button class="tab-btn" data-tab="shops">&#x1F3EA; My Shops (<span id="shops-count-badge">0</span>)</button>
+      <button class="tab-btn" data-tab="products">&#x1F95F; Products &amp; Menu</button>
+      <button class="tab-btn" data-tab="roads">&#x1F6E3; Roads &amp; Pincodes</button>
+      <button class="tab-btn" data-tab="settings">&#x2699; Payment &amp; UPI Switches</button>
       <button class="tab-btn" data-tab="support">&#x1F4DE; Support Tickets</button>
     </div>
 
@@ -139,7 +420,7 @@
           <div style="font-size:12px; color:var(--muted);" id="last-cleanup-label">&#x906;&#x916;&#x93F;&#x930;&#x940; &#x915;&#x94D;&#x932;&#x940;&#x928;&#x905;&#x92A;: &#x905;&#x92D;&#x940; &#x924;&#x915; &#x928;&#x939;&#x940;&#x902; &#x939;&#x941;&#x906;</div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-sm" id="btn-cleanup-media">&#x1F9F9; Clean Voice Notes & Screenshots</button>
+          <button class="btn btn-sm" id="btn-cleanup-media">&#x1F9F9; Clean Voice Notes &amp; Screenshots</button>
           <button class="btn btn-sm btn-gray" id="btn-refresh-orders">Refresh</button>
         </div>
       </div>
@@ -157,7 +438,7 @@
       <div id="admin-orders-list">Loading orders...</div>
     </div>
 
-    <!-- 2. CUSTOMERS -->
+    <!-- 2. CUSTOMERS (v27 Point #11 Enhanced Sync) -->
     <div id="tab-customers" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <h3>&#x915;&#x941;&#x932; &#x915;&#x938;&#x94D;&#x91F;&#x92E;&#x930;&#x94D;&#x938; (Total Customers: <span id="total-customers-num">0</span>)</h3>
@@ -172,109 +453,152 @@
 
     <!-- 3. FRAUD -->
     <div id="tab-fraud" class="card hidden">
-      <h3 style="margin-bottom:8px;">Fraud & Verification Alerts</h3>
+      <h3 style="margin-bottom:8px;">Fraud &amp; Verification Alerts</h3>
       <div id="admin-fraud-list"></div>
     </div>
 
-    <!-- 3B. CREATE SHOP -->
+    <!-- 3B. MY SHOPS (v27 Point #8 + Point #10) -->
     <div id="tab-shops" class="card hidden">
-      <h3 style="margin-bottom:8px;">&#x1F3EA; Create / Edit / Manage Shops</h3>
-      <input type="hidden" id="edit-shop-id" />
-      <div class="row-2">
-        <div>
-          <label>Shop Name *</label>
-          <input type="text" id="new-shop-name" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: Momo Adda Shop 1" />
-        </div>
-        <div>
-          <label>Shop Location / Landmark</label>
-          <input type="text" id="new-shop-location" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: &#x92A;&#x930;&#x938;&#x925;&#x941;&#x906; &#x92E;&#x947;&#x928; &#x92C;&#x93E;&#x91C;&#x93E;&#x930;" />
-        </div>
+      <div class="section-top-bar">
+        <h3>&#x1F3EA; &#x92E;&#x947;&#x930;&#x940; &#x936;&#x949;&#x92A;&#x94D;&#x938; (My Shops)</h3>
+        <button type="button" class="btn btn-sm btn-green" id="btn-open-add-shop">+ Add New Shop</button>
       </div>
-      <div class="row-2">
-        <div>
-          <label>Shop Timing</label>
-          <input type="text" id="new-shop-timing" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: &#x936;&#x93E;&#x92E; 4:00 &#x938;&#x947; &#x930;&#x93E;&#x924; 10:00 &#x92C;&#x91C;&#x947; &#x924;&#x915;" />
+      <div id="shop-msg" style="margin-bottom:8px;"></div>
+
+      <div id="shop-form-panel" class="form-drawer hidden">
+        <div class="form-drawer-head">
+          <strong id="shop-form-title" style="font-size:14px;">+ &#x928;&#x908; &#x936;&#x949;&#x92A; &#x91C;&#x94B;&#x921;&#x93C;&#x947;&#x902; (Add New Shop)</strong>
+          <button type="button" class="btn btn-sm btn-gray" id="btn-close-shop-form">&#x2715; &#x92C;&#x902;&#x926; &#x915;&#x930;&#x947;&#x902;</button>
         </div>
-        <div>
-          <label>Status</label>
-          <select id="new-shop-status">
-            <option value="open">OPEN (&#x911;&#x930;&#x94D;&#x921;&#x930; &#x91A;&#x93E;&#x932;&#x942;)</option>
-            <option value="closed">CLOSED (&#x911;&#x930;&#x94D;&#x921;&#x930; &#x92C;&#x902;&#x926;)</option>
-          </select>
-        </div>
-      </div>
-      <label>Shop Description (2&#x2013;3 &#x932;&#x93E;&#x907;&#x928; &#x2014; &#x915;&#x94D;&#x92F;&#x93E; &#x92E;&#x93F;&#x932;&#x924;&#x93E; &#x939;&#x948; / &#x916;&#x93E;&#x938;&#x93F;&#x92F;&#x924;)</label>
-      <textarea id="new-shop-desc" rows="2" placeholder="&#x938;&#x94D;&#x92A;&#x947;&#x936;&#x932; &#x938;&#x94D;&#x91F;&#x940;&#x92E;, &#x92B;&#x94D;&#x930;&#x93E;&#x907;&#x921; &#x914;&#x930; &#x915;&#x941;&#x930;&#x915;&#x941;&#x930;&#x947; &#x92E;&#x94B;&#x92E;&#x94B;&#x91C;&#x93C; &#x2022; &#x92A;&#x94D;&#x92F;&#x94B;&#x930; &#x935;&#x947;&#x91C; &#x935; &#x928;&#x949;&#x928;-&#x935;&#x947;&#x91C; &#x909;&#x92A;&#x932;&#x92C;&#x94D;&#x927;"></textarea>
-      <div class="row-2">
-        <div>
-          <label>Shop Banner Image (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x2014; &#x91A;&#x94C;&#x921;&#x93C;&#x940; &#x92B;&#x93C;&#x94B;&#x91F;&#x94B;, &#x911;&#x91F;&#x94B;-&#x915;&#x902;&#x92A;&#x94D;&#x930;&#x947;&#x938;)</label>
-          <input type="file" id="shop-banner-file" accept="image/*" />
-          <div id="shop-banner-preview-wrap" class="hidden" style="margin-top:6px; display:flex; align-items:center; gap:8px;">
-            <img id="shop-banner-preview" style="width:110px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" alt="Banner Preview" />
-            <span id="shop-banner-size" style="font-size:11px; color:var(--muted);"></span>
-            <button type="button" class="btn btn-sm btn-gray" id="btn-clear-shop-banner">&#x939;&#x91F;&#x93E;&#x90F;&#x902;</button>
+        <input type="hidden" id="edit-shop-id" />
+        <div class="row-2">
+          <div>
+            <label>Shop Name *</label>
+            <input type="text" id="new-shop-name" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: Momo Adda Shop 1" />
+          </div>
+          <div>
+            <label>Shop Location / Landmark</label>
+            <input type="text" id="new-shop-location" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: &#x92A;&#x930;&#x938;&#x925;&#x941;&#x906; &#x92E;&#x947;&#x928; &#x92C;&#x93E;&#x91C;&#x93E;&#x930;" />
           </div>
         </div>
-        <div>
-          <label>Banner Theme (&#x905;&#x917;&#x930; &#x92B;&#x93C;&#x94B;&#x91F;&#x94B; &#x928; &#x932;&#x917;&#x93E;&#x90F;&#x902;)</label>
-          <select id="new-shop-theme">
-            <option value="auto">Auto (&#x928;&#x93E;&#x92E; &#x915;&#x947; &#x939;&#x93F;&#x938;&#x93E;&#x92C; &#x938;&#x947;)</option>
-            <option value="momo">Red-Orange (Momo / Fast Food)</option>
-            <option value="farm">Green-Gold (Poultry / Egg / Farm)</option>
-            <option value="grocery">Blue (Kirana / Grocery)</option>
-            <option value="sweet">Purple-Pink (Sweets / Drinks)</option>
-          </select>
+        <div class="row-3">
+          <div>
+            <label>Opening Time (&#x936;&#x949;&#x92A; &#x916;&#x941;&#x932;&#x928;&#x947; &#x915;&#x93E; &#x938;&#x92E;&#x92F;)</label>
+            <input type="time" id="new-shop-open-time" value="16:00" />
+          </div>
+          <div>
+            <label>Closing Time (&#x936;&#x949;&#x92A; &#x92C;&#x902;&#x926; &#x939;&#x94B;&#x928;&#x947; &#x915;&#x93E; &#x938;&#x92E;&#x92F;)</label>
+            <input type="time" id="new-shop-close-time" value="22:00" />
+          </div>
+          <div>
+            <label>Schedule Mode (&#x936;&#x949;&#x92A; &#x92E;&#x94B;&#x921;)</label>
+            <select id="new-shop-mode">
+              <option value="auto">&#x1F504; Auto (&#x91F;&#x93E;&#x907;&#x92E; &#x915;&#x947; &#x905;&#x928;&#x941;&#x938;&#x93E;&#x930;)</option>
+              <option value="today_closed">&#x1F319; &#x906;&#x91C; &#x915;&#x947; &#x932;&#x93F;&#x90F; &#x92C;&#x902;&#x926; (Close for Today)</option>
+              <option value="manual_open">&#x1F7E2; Manual Open (&#x92B;&#x94B;&#x930;&#x94D;&#x938; &#x913;&#x92A;&#x928;)</option>
+              <option value="manual_closed">&#x1F534; Manual Closed (&#x91B;&#x941;&#x91F;&#x94D;&#x91F;&#x940; / &#x92C;&#x902;&#x926;)</option>
+            </select>
+          </div>
+        </div>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">
+          Auto &#x92E;&#x94B;&#x921; &#x92E;&#x947;&#x902; &#x936;&#x949;&#x92A; &#x92D;&#x93E;&#x930;&#x924;&#x940;&#x92F; &#x938;&#x92E;&#x92F; (IST) &#x915;&#x947; &#x905;&#x928;&#x941;&#x938;&#x93E;&#x930; &#x905;&#x92A;&#x928;&#x947; &#x906;&#x92A; &#x916;&#x941;&#x932;&#x947;&#x917;&#x940; &#x914;&#x930; &#x92C;&#x902;&#x926; &#x939;&#x94B;&#x917;&#x940; (&#x930;&#x93E;&#x924; 12 &#x92C;&#x91C;&#x947; &#x915;&#x947; &#x92C;&#x93E;&#x926; &#x915;&#x947; &#x938;&#x94D;&#x932;&#x949;&#x91F; &#x92D;&#x940; &#x938;&#x92A;&#x94B;&#x930;&#x94D;&#x91F;&#x947;&#x921; &#x939;&#x948;&#x902;)&#x964; Manual Open / Closed &#x91A;&#x941;&#x928;&#x928;&#x947; &#x92A;&#x930; &#x911;&#x91F;&#x94B; &#x91F;&#x93E;&#x907;&#x92E;&#x930; &#x930;&#x941;&#x915; &#x91C;&#x93E;&#x90F;&#x917;&#x93E;&#x964;
+        </div>
+        <label>Shop Description (2&#x2013;3 &#x932;&#x93E;&#x907;&#x928; &#x2014; &#x915;&#x94D;&#x92F;&#x93E; &#x92E;&#x93F;&#x932;&#x924;&#x93E; &#x939;&#x948; / &#x916;&#x93E;&#x938;&#x93F;&#x92F;&#x924;)</label>
+        <textarea id="new-shop-desc" rows="2" placeholder="&#x938;&#x94D;&#x92A;&#x947;&#x936;&#x932; &#x938;&#x94D;&#x91F;&#x940;&#x92E;, &#x92B;&#x94D;&#x930;&#x93E;&#x907;&#x921; &#x914;&#x930; &#x915;&#x941;&#x930;&#x915;&#x941;&#x930;&#x947; &#x92E;&#x94B;&#x92E;&#x94B;&#x91C;&#x93C; &#x2022; &#x92A;&#x94D;&#x92F;&#x94B;&#x930; &#x935;&#x947;&#x91C; &#x935; &#x928;&#x949;&#x928;-&#x935;&#x947;&#x91C; &#x909;&#x92A;&#x932;&#x92C;&#x94D;&#x927;"></textarea>
+        <div class="row-2">
+          <div>
+            <label>Shop Banner Image (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x2014; &#x91A;&#x94C;&#x921;&#x93C;&#x940; &#x92B;&#x93C;&#x94B;&#x91F;&#x94B;, &#x911;&#x91F;&#x94B;-&#x915;&#x902;&#x92A;&#x94D;&#x930;&#x947;&#x938;)</label>
+            <input type="file" id="shop-banner-file" accept="image/*" />
+            <div id="shop-banner-preview-wrap" class="hidden" style="margin-top:6px; display:flex; align-items:center; gap:8px;">
+              <img id="shop-banner-preview" style="width:110px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" alt="Banner Preview" />
+              <span id="shop-banner-size" style="font-size:11px; color:var(--muted);"></span>
+              <button type="button" class="btn btn-sm btn-gray" id="btn-clear-shop-banner">&#x939;&#x91F;&#x93E;&#x90F;&#x901;</button>
+            </div>
+          </div>
+          <div>
+            <label>Banner Theme (&#x905;&#x917;&#x930; &#x92B;&#x93C;&#x94B;&#x91F;&#x94B; &#x928; &#x932;&#x917;&#x93E;&#x90F;&#x901;)</label>
+            <select id="new-shop-theme">
+              <option value="auto">Auto (&#x928;&#x93E;&#x92E; &#x915;&#x947; &#x939;&#x93F;&#x938;&#x93E;&#x92C; &#x938;&#x947;)</option>
+              <option value="momo">Red-Orange (Momo / Fast Food)</option>
+              <option value="farm">Green-Gold (Poultry / Egg / Farm)</option>
+              <option value="grocery">Blue (Kirana / Grocery)</option>
+              <option value="sweet">Purple-Pink (Sweets / Drinks)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="button" class="btn btn-green" id="btn-save-shop">+ Save Shop</button>
+          <button type="button" class="btn btn-gray" id="btn-cancel-shop-edit">Cancel</button>
         </div>
       </div>
-      <div style="display:flex; gap:8px; margin-top:10px;">
-        <button class="btn btn-green" id="btn-save-shop">+ Create Shop</button>
-        <button class="btn btn-gray hidden" id="btn-cancel-shop-edit">Cancel Edit</button>
-      </div>
-      <div id="shop-msg" style="margin-top:8px;"></div>
-      <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
-      <h4 style="font-size:14px; margin-bottom:8px;">All Created Shops</h4>
+
       <div id="admin-shops-list">Loading shops...</div>
     </div>
 
-    <!-- 4. PRODUCTS (Shop-wise + Description + Image Base64 + Edit + Stock Toggle) -->
+    <!-- 4. PRODUCTS & MENU (v27 Point #9 + Point #10) -->
     <div id="tab-products" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-        <h3>Add / Edit Products (Shop-wise)</h3>
-        <button class="btn btn-sm btn-green" id="btn-sync-stats-prods">&#x1F504; Sync Order Counts &amp; Ratings</button>
+      <div class="section-top-bar">
+        <h3>&#x1F95F; Products &amp; Menu</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-green" id="btn-open-add-prod">+ Add New Product</button>
+          <button type="button" class="btn btn-sm btn-gray" id="btn-sync-stats-prods">&#x1F504; Sync Stats</button>
+        </div>
       </div>
       <div id="prod-sync-msg" style="margin-bottom:6px;"></div>
-      <label>1. Select Shop *</label>
-      <select id="prod-shop-select" style="margin-bottom:10px;">
-        <option value="">-- &#x92A;&#x939;&#x932;&#x947; &#x936;&#x949;&#x92A; &#x91A;&#x941;&#x928;&#x947;&#x902; --</option>
-      </select>
-      <input type="hidden" id="edit-prod-id" />
-      <div class="row-3">
-        <input type="text" id="prod-name" placeholder="Product Name" />
-        <input type="number" id="prod-price" placeholder="MRP / Price (&#x20B9;)" />
-        <select id="prod-cat">
-          <option value="veg">Pure Veg</option>
-          <option value="nonveg">Pure Non-Veg</option>
-          <option value="egg">Veg + Egg</option>
+      <div id="prod-msg" style="margin-bottom:8px;"></div>
+
+      <div id="prod-form-panel" class="form-drawer hidden">
+        <div class="form-drawer-head">
+          <strong id="prod-form-title" style="font-size:14px;">+ &#x928;&#x92F;&#x93E; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F; &#x91C;&#x94B;&#x921;&#x93C;&#x947;&#x902; (Add New Product)</strong>
+          <button type="button" class="btn btn-sm btn-gray" id="btn-close-prod-form">&#x2715; &#x92C;&#x902;&#x926; &#x915;&#x930;&#x947;&#x902;</button>
+        </div>
+        <input type="hidden" id="edit-prod-id" />
+        <label style="margin-top:0;">1. Select Shop *</label>
+        <select id="prod-shop-select" style="margin-bottom:10px;">
+          <option value="">-- &#x92A;&#x939;&#x932;&#x947; &#x936;&#x949;&#x92A; &#x91A;&#x941;&#x928;&#x947;&#x902; --</option>
         </select>
-      </div>
-      <label>Product Description (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x2014; &#x915;&#x93F;&#x924;&#x928;&#x93E; &#x92A;&#x940;&#x938;, &#x935;&#x91C;&#x928; &#x906;&#x926;&#x93F;)</label>
-      <input type="text" id="prod-desc" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: 8 &#x92A;&#x940;&#x938;, &#x932;&#x917;&#x92D;&#x917; 200 &#x917;&#x94D;&#x930;&#x93E;&#x92E; &#x2022; &#x924;&#x940;&#x916;&#x940; &#x932;&#x93E;&#x932; &#x91A;&#x91F;&#x928;&#x940; &#x914;&#x930; &#x92E;&#x947;&#x92F;&#x94B;&#x928;&#x940;&#x91C;&#x93C; &#x915;&#x947; &#x938;&#x93E;&#x925;" />
-      <label>Product Image (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x2014; &#x911;&#x91F;&#x94B;-&#x915;&#x902;&#x92A;&#x94D;&#x930;&#x947;&#x938; &#x939;&#x94B;&#x915;&#x930; ~30&#x2013;50 KB Base64 &#x92E;&#x947;&#x902; &#x938;&#x947;&#x935; &#x939;&#x94B;&#x917;&#x940;)</label>
-      <input type="file" id="prod-image-file" accept="image/*" />
-      <div id="prod-image-preview-wrap" class="hidden" style="margin-top:6px; display:flex; align-items:center; gap:8px;">
-        <img id="prod-image-preview" class="prod-thumb-sm" alt="Preview" />
-        <span id="prod-image-size" style="font-size:11px; color:var(--muted);"></span>
-        <button type="button" class="btn btn-sm btn-gray" id="btn-clear-prod-img">&#x939;&#x91F;&#x93E;&#x90F;&#x902;</button>
+        <div class="row-3">
+          <div>
+            <label style="margin-top:0;">Product Name *</label>
+            <input type="text" id="prod-name" placeholder="Product Name" />
+          </div>
+          <div>
+            <label style="margin-top:0;">MRP / Price (&#x20B9;) *</label>
+            <input type="number" id="prod-price" placeholder="MRP / Price (&#x20B9;)" />
+          </div>
+          <div>
+            <label style="margin-top:0;">Category</label>
+            <select id="prod-cat">
+              <option value="veg">Pure Veg</option>
+              <option value="nonveg">Pure Non-Veg</option>
+              <option value="egg">Veg + Egg</option>
+            </select>
+          </div>
+        </div>
+        <label>Product Description (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x2014; &#x915;&#x93F;&#x924;&#x928;&#x93E; &#x92A;&#x940;&#x938;, &#x935;&#x91C;&#x928; &#x906;&#x926;&#x93F;)</label>
+        <input type="text" id="prod-desc" placeholder="&#x909;&#x926;&#x93E;&#x939;&#x930;&#x923;: 8 &#x92A;&#x940;&#x938;, &#x932;&#x917;&#x92D;&#x917; 200 &#x917;&#x94D;&#x930;&#x93E;&#x92E; &#x2022; &#x924;&#x940;&#x916;&#x940; &#x932;&#x93E;&#x932; &#x91A;&#x91F;&#x928;&#x940; &#x914;&#x930; &#x92E;&#x947;&#x92F;&#x94B;&#x928;&#x940;&#x91C;&#x93C; &#x915;&#x947; &#x938;&#x93E;&#x925;" />
+        <label>Product Image (&#x935;&#x948;&#x915;&#x932;&#x94D;&#x92A;&#x93F;&#x915; &#x2014; &#x911;&#x91F;&#x94B;-&#x915;&#x902;&#x92A;&#x94D;&#x930;&#x947;&#x938; &#x939;&#x94B;&#x915;&#x930; ~30&#x2013;50 KB Base64 &#x92E;&#x947;&#x902; &#x938;&#x947;&#x935; &#x939;&#x94B;&#x917;&#x940;)</label>
+        <input type="file" id="prod-image-file" accept="image/*" />
+        <div id="prod-image-preview-wrap" class="hidden" style="margin-top:6px; display:flex; align-items:center; gap:8px;">
+          <img id="prod-image-preview" class="prod-thumb-sm" alt="Preview" />
+          <span id="prod-image-size" style="font-size:11px; color:var(--muted);"></span>
+          <button type="button" class="btn btn-sm btn-gray" id="btn-clear-prod-img">&#x939;&#x91F;&#x93E;&#x90F;&#x901;</button>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="button" class="btn btn-green" id="btn-add-prod">+ Save Product</button>
+          <button type="button" class="btn btn-gray" id="btn-cancel-prod-edit">Cancel</button>
+        </div>
       </div>
 
-      <div style="display:flex; gap:8px; margin-top:10px;">
-        <button class="btn btn-green" id="btn-add-prod">+ Add Product to Selected Shop</button>
-        <button class="btn btn-gray hidden" id="btn-cancel-prod-edit">Cancel Edit</button>
+      <div style="margin-bottom:12px;">
+        <label for="prod-shop-filter" style="margin-top:0;">&#x936;&#x949;&#x92A; &#x92B;&#x93C;&#x93F;&#x932;&#x94D;&#x91F;&#x930; (Filter Products by Shop)</label>
+        <select id="prod-shop-filter" style="max-width:360px;">
+          <option value="all">-- &#x938;&#x92D;&#x940; &#x936;&#x949;&#x92A;&#x94D;&#x938; (All Shops) --</option>
+        </select>
       </div>
-      <div id="prod-msg" style="margin-top:8px;"></div>
-      <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
-      <h4 style="font-size:14px; margin-bottom:8px;" id="selected-shop-products-title">Products in Selected Shop</h4>
-      <div id="admin-products-list"><p style="color:var(--muted);">&#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F;&#x94D;&#x938; &#x926;&#x947;&#x916;&#x928;&#x947; &#x914;&#x930; &#x91C;&#x94B;&#x921;&#x93C;&#x928;&#x947; &#x915;&#x947; &#x932;&#x93F;&#x90F; &#x90A;&#x92A;&#x930; &#x921;&#x94D;&#x930;&#x949;&#x92A;&#x921;&#x93E;&#x909;&#x928; &#x938;&#x947; &#x936;&#x949;&#x92A; &#x91A;&#x941;&#x928;&#x947;&#x902;&#x964;</p></div>
+
+      <h4 style="font-size:13.5px; color:var(--muted); margin-bottom:8px;" id="selected-shop-products-title">&#x938;&#x92D;&#x940; &#x936;&#x949;&#x92A;&#x94D;&#x938; &#x915;&#x947; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F;&#x94D;&#x938;</h4>
+      <div id="admin-products-list">&#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x93E; &#x939;&#x948;...</div>
     </div>
 
     <!-- 5. ROADS & PINCODES -->
@@ -299,7 +623,7 @@
       </div>
     </div>
 
-    <!-- 6. SETTINGS -->
+    <!-- 6. MAINTENANCE -->
     <div id="tab-maintenance" class="card hidden">
       <h3 style="margin-bottom:10px;">&#x1F6E0; &#x92E;&#x947;&#x902;&#x91F;&#x947;&#x928;&#x947;&#x902;&#x938; &#x92E;&#x94B;&#x921; (Maintenance Switch)</h3>
       <div class="switch-row">
@@ -312,8 +636,9 @@
       <div id="maintenance-msg" style="margin-top:8px; font-weight:700;"></div>
     </div>
 
+    <!-- 6B. SETTINGS -->
     <div id="tab-settings" class="card hidden">
-      <h3 style="margin-bottom:10px;">&#x92A;&#x947;&#x92E;&#x947;&#x902;&#x91F; &#x938;&#x94D;&#x935;&#x93F;&#x91A; (Pay Now & COD Control)</h3>
+      <h3 style="margin-bottom:10px;">&#x92A;&#x947;&#x92E;&#x947;&#x902;&#x91F; &#x938;&#x94D;&#x935;&#x93F;&#x91A; (Pay Now &amp; COD Control)</h3>
       <div class="switch-row">
         <div><strong>Pay Now (Online UPI / QR)</strong><div style="font-size:12px; color:var(--muted);">&#x91A;&#x93E;&#x932;&#x942; &#x930;&#x916;&#x928;&#x947; &#x92A;&#x930; &#x915;&#x938;&#x94D;&#x91F;&#x92E;&#x930; &#x911;&#x928;&#x932;&#x93E;&#x907;&#x928; &#x92A;&#x947;&#x92E;&#x947;&#x902;&#x91F; &#x915;&#x930; &#x938;&#x915;&#x947;&#x902;&#x917;&#x947;&#x964;</div></div>
         <input type="checkbox" id="toggle-paynow" class="switch-toggle" checked />
@@ -340,42 +665,100 @@
       <div id="admin-tickets-list"></div>
     </div>
 
-    <!-- 8. CREATE OFFERS (5% to 80%, step 5%, Shop Filter, Fast Local Refresh) -->
+    <!-- 8. CREATE OFFERS (v27 Point #12: Compact Card Layout + Per-Product Dropdown) -->
     <div id="tab-offers" class="card hidden">
-      <h3 style="margin-bottom:6px;">&#x1F3F7;&#xFE0F; Create Offers (5% &#x938;&#x947; 80% &#x924;&#x915;)</h3>
+      <h3 style="margin-bottom:4px;">&#x1F3F7;&#xFE0F; Create Offers (5% &#x938;&#x947; 80% &#x924;&#x915;)</h3>
       <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-        &#x936;&#x949;&#x92A; &#x914;&#x930; &#x911;&#x92B;&#x930; &#x915;&#x948;&#x91F;&#x947;&#x917;&#x930;&#x940; &#x91A;&#x941;&#x928;&#x915;&#x930; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F;&#x94D;&#x938; &#x92A;&#x930; &#x90F;&#x915; &#x915;&#x94D;&#x932;&#x93F;&#x915; &#x92E;&#x947;&#x902; &#x921;&#x93F;&#x938;&#x94D;&#x915;&#x93E;&#x909;&#x902;&#x91F; &#x932;&#x917;&#x93E;&#x90F;&#x901; &#x92F;&#x93E; &#x939;&#x91F;&#x93E;&#x90F;&#x901;&#x964; &#x91C;&#x94B; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F; &#x915;&#x93F;&#x938;&#x940; &#x92D;&#x940; &#x911;&#x92B;&#x930; &#x915;&#x948;&#x91F;&#x947;&#x917;&#x930;&#x940; &#x92E;&#x947;&#x902; &#x928;&#x939;&#x940;&#x902; &#x939;&#x948;, &#x935;&#x939; &#x905;&#x92A;&#x928;&#x940; &#x905;&#x938;&#x932;&#x940; MRP &#x92A;&#x930; &#x939;&#x940; &#x930;&#x939;&#x947;&#x917;&#x93E;&#x964;
+        &#x939;&#x930; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F; &#x915;&#x947; &#x926;&#x93E;&#x908;&#x902; &#x924;&#x930;&#x92B; &#x926;&#x93F;&#x90F; &#x917;&#x90F; &#x921;&#x94D;&#x930;&#x949;&#x92A;&#x921;&#x93E;&#x909;&#x928; &#x938;&#x947; &#x938;&#x940;&#x927;&#x947; &#x911;&#x92B;&#x93C;&#x930; &#x91A;&#x941;&#x928;&#x947;&#x902; &#x92F;&#x93E; MRP &#x92A;&#x930; &#x935;&#x93E;&#x92A;&#x938; &#x932;&#x93E;&#x90F;&#x901;&#x964; &#x92C;&#x926;&#x932;&#x93E;&#x935; &#x924;&#x941;&#x930;&#x902;&#x924; &#x932;&#x93E;&#x907;&#x935; &#x939;&#x94B; &#x91C;&#x93E;&#x924;&#x93E; &#x939;&#x948;&#x964;
       </p>
-      <label style="margin-top:0;">&#x936;&#x949;&#x92A; &#x92B;&#x93C;&#x93F;&#x932;&#x94D;&#x91F;&#x930; (Shop Filter)</label>
-      <select id="offer-shop-filter" style="margin-bottom:10px; max-width:340px;">
-        <option value="all">-- &#x938;&#x92D;&#x940; &#x936;&#x949;&#x92A;&#x94D;&#x938; (All Shops) --</option>
-      </select>
-      <div class="tabs" id="offer-sub-tabs" style="margin-bottom:12px;"></div>
-      <div id="admin-offers-list">&#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x93E; &#x939;&#x948;...</div>
+      <div class="offers-filter-bar">
+        <div>
+          <label for="offer-shop-filter" style="margin-top:0;">&#x936;&#x949;&#x92A; &#x92B;&#x93C;&#x93F;&#x932;&#x94D;&#x91F;&#x930; (Shop)</label>
+          <select id="offer-shop-filter">
+            <option value="all">-- &#x938;&#x92D;&#x940; &#x936;&#x949;&#x92A;&#x94D;&#x938; (All Shops) --</option>
+          </select>
+        </div>
+        <div>
+          <label for="offer-status-filter" style="margin-top:0;">&#x911;&#x92B;&#x93C;&#x930; &#x92B;&#x93C;&#x93F;&#x932;&#x94D;&#x91F;&#x930; (Status)</label>
+          <select id="offer-status-filter">
+            <option value="all">&#x938;&#x92D;&#x940; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F;&#x94D;&#x938; (All)</option>
+            <option value="active">&#x938;&#x93F;&#x930;&#x94D;&#x92B;&#x93C; &#x911;&#x92B;&#x93C;&#x930; &#x935;&#x93E;&#x932;&#x947; (On Offer)</option>
+            <option value="mrp">&#x938;&#x93F;&#x930;&#x94D;&#x92B;&#x93C; MRP &#x935;&#x93E;&#x932;&#x947; (No Offer)</option>
+          </select>
+        </div>
+      </div>
+      <div id="offers-msg" style="margin-bottom:8px;"></div>
+      <div id="admin-offers-list" class="offer-compact-list">&#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x93E; &#x939;&#x948;...</div>
     </div>
 
-    <!-- 9. REVIEWS & RATINGS (v24) -->
+    <!-- 9. REVIEWS & FEEDBACK (v28 Point #6: 3 Clean Sub-Tabs) -->
     <div id="tab-reviews" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <div>
-          <h3>&#x2B50; &#x915;&#x938;&#x94D;&#x91F;&#x92E;&#x930; &#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942; &#x914;&#x930; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917;&#x94D;&#x938; (Customer Reviews)</h3>
+      <h3 style="margin-bottom:8px;">&#x2B50; Reviews &amp; Feedback</h3>
+      <div class="subtab-bar" id="rf-subtabs">
+        <button type="button" class="subtab-btn active" data-rfsub="orders">&#x2B50; Order Reviews (<span id="sub-badge-orders">0</span>)</button>
+        <button type="button" class="subtab-btn" data-rfsub="demands">&#x1F6CD;&#xFE0F; Product Demands (<span id="sub-badge-demands">0</span>)</button>
+        <button type="button" class="subtab-btn" data-rfsub="feedback">&#x1F4A1; Service &amp; App Feedback (<span id="sub-badge-feedback">0</span>)</button>
+      </div>
+
+      <!-- Sub-Tab 1: Order Reviews -->
+      <div id="rf-panel-orders">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <div style="font-size:12px; color:var(--muted);">&#x938;&#x92D;&#x940; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930; &#x911;&#x930;&#x94D;&#x921;&#x930;&#x94D;&#x938; &#x915;&#x940; &#x905;&#x938;&#x932;&#x940; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x914;&#x930; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; &#x92F;&#x939;&#x93E;&#x901; &#x930;&#x93F;&#x92F;&#x932;-&#x91F;&#x93E;&#x907;&#x92E; &#x92E;&#x947;&#x902; &#x926;&#x93F;&#x916;&#x924;&#x940; &#x939;&#x948;&#x964;</div>
+          <button class="btn btn-sm btn-green" id="btn-sync-stats-reviews">&#x1F504; Sync Order Counts &amp; Ratings</button>
         </div>
-        <button class="btn btn-sm btn-green" id="btn-sync-stats-reviews">&#x1F504; Sync Order Counts &amp; Ratings</button>
+        <div id="sync-stats-msg" style="margin-bottom:8px;"></div>
+        <div class="stat-grid-4">
+          <div class="stat-card"><div class="stat-val" id="rev-stat-total">0</div><div class="stat-lbl">&#x915;&#x941;&#x932; &#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942;</div></div>
+          <div class="stat-card"><div class="stat-val" id="rev-stat-del" style="color:#1d4ed8;">-</div><div class="stat-lbl">&#x914;&#x938;&#x924; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x2605;</div></div>
+          <div class="stat-card"><div class="stat-val" id="rev-stat-food" style="color:#15803d;">-</div><div class="stat-lbl">&#x914;&#x938;&#x924; &#x916;&#x93E;&#x928;&#x93E; &#x2605;</div></div>
+          <div class="stat-card"><div class="stat-val" id="rev-stat-low" style="color:#b91c1c;">0</div><div class="stat-lbl">&#x915;&#x92E; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; &#x905;&#x932;&#x930;&#x94D;&#x91F; (1&#x2605;&#x2013;2&#x2605;)</div></div>
+        </div>
+        <div class="tabs" id="review-filter-tabs" style="margin-bottom:10px;">
+          <button type="button" class="tab-btn active" data-rf="all">&#x938;&#x92D;&#x940; &#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942; (All)</button>
+          <button type="button" class="tab-btn" data-rf="low">&#x26A0;&#xFE0F; &#x915;&#x92E; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; (1&#x2605;&#x2013;2&#x2605;)</button>
+          <button type="button" class="tab-btn" data-rf="high">&#x1F31F; &#x905;&#x91A;&#x94D;&#x91B;&#x940; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; (4&#x2605;&#x2013;5&#x2605;)</button>
+        </div>
+        <div id="admin-reviews-list">&#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942; &#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x947; &#x939;&#x948;&#x902;...</div>
       </div>
-      <div id="sync-stats-msg" style="margin-bottom:8px;"></div>
-      <div class="stat-grid-4">
-        <div class="stat-card"><div class="stat-val" id="rev-stat-total">0</div><div class="stat-lbl">&#x915;&#x941;&#x932; &#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942;</div></div>
-        <div class="stat-card"><div class="stat-val" id="rev-stat-del" style="color:#1d4ed8;">-</div><div class="stat-lbl">&#x914;&#x938;&#x924; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x2605;</div></div>
-        <div class="stat-card"><div class="stat-val" id="rev-stat-food" style="color:#15803d;">-</div><div class="stat-lbl">&#x914;&#x938;&#x924; &#x916;&#x93E;&#x928;&#x93E; &#x2605;</div></div>
-        <div class="stat-card"><div class="stat-val" id="rev-stat-low" style="color:#b91c1c;">0</div><div class="stat-lbl">&#x915;&#x92E; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; &#x905;&#x932;&#x930;&#x94D;&#x91F; (1&#x2605;&#x2013;2&#x2605;)</div></div>
+
+      <!-- Sub-Tab 2: Product Demands -->
+      <div id="rf-panel-demands" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div style="font-size:12px; color:var(--muted);">&#x915;&#x938;&#x94D;&#x91F;&#x92E;&#x930;&#x94D;&#x938; &#x926;&#x94D;&#x935;&#x93E;&#x930;&#x93E; &#x92E;&#x93E;&#x901;&#x917;&#x947; &#x917;&#x90F; &#x928;&#x90F; &#x92A;&#x94D;&#x930;&#x94B;&#x921;&#x915;&#x94D;&#x91F;&#x94D;&#x938;, &#x921;&#x93F;&#x936; &#x914;&#x930; &#x926;&#x941;&#x915;&#x93E;&#x928;&#x94B;&#x902; &#x915;&#x940; &#x930;&#x93F;&#x915;&#x94D;&#x935;&#x947;&#x938;&#x94D;&#x91F;&#x964;</div>
+          <select id="demand-status-filter" style="width:auto; min-width:150px;">
+            <option value="all">&#x938;&#x92D;&#x940; &#x921;&#x93F;&#x92E;&#x93E;&#x902;&#x921; (All)</option>
+            <option value="new">&#x938;&#x93F;&#x930;&#x94D;&#x92B;&#x93C; &#x928;&#x908; (New)</option>
+            <option value="noted">&#x928;&#x94B;&#x91F; &#x915;&#x940; &#x917;&#x908; (Noted)</option>
+          </select>
+        </div>
+        <div id="admin-demands-list">&#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x93E; &#x939;&#x948;...</div>
       </div>
-      <div class="tabs" id="review-filter-tabs" style="margin-bottom:10px;">
-        <button type="button" class="tab-btn active" data-rf="all">&#x938;&#x92D;&#x940; &#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942; (All)</button>
-        <button type="button" class="tab-btn" data-rf="low">&#x26A0;&#xFE0F; &#x915;&#x92E; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; (1&#x2605;&#x2013;2&#x2605;)</button>
-        <button type="button" class="tab-btn" data-rf="high">&#x1F31F; &#x905;&#x91A;&#x94D;&#x91B;&#x940; &#x930;&#x947;&#x91F;&#x93F;&#x902;&#x917; (4&#x2605;&#x2013;5&#x2605;)</button>
+
+      <!-- Sub-Tab 3: Service & App Feedback -->
+      <div id="rf-panel-feedback" class="hidden">
+        <div class="offers-filter-bar" style="margin-bottom:10px;">
+          <div>
+            <label for="appfb-cat-filter" style="margin-top:0;">&#x915;&#x948;&#x91F;&#x947;&#x917;&#x930;&#x940; &#x92B;&#x93C;&#x93F;&#x932;&#x94D;&#x91F;&#x930;</label>
+            <select id="appfb-cat-filter">
+              <option value="all">&#x938;&#x92D;&#x940; &#x915;&#x948;&#x91F;&#x947;&#x917;&#x930;&#x940; (All)</option>
+              <option value="food">&#x1F95F; &#x916;&#x93E;&#x928;&#x93E;, &#x938;&#x94D;&#x935;&#x93E;&#x926; &#x914;&#x930; &#x92A;&#x948;&#x915;&#x93F;&#x902;&#x917;</option>
+              <option value="delivery">&#x1F6F5; &#x921;&#x93F;&#x932;&#x940;&#x935;&#x930;&#x940; &#x938;&#x930;&#x94D;&#x935;&#x93F;&#x938;</option>
+              <option value="app">&#x1F4F1; &#x910;&#x92A; &#x92E;&#x947;&#x902; &#x926;&#x93F;&#x915;&#x94D;&#x915;&#x924; / &#x928;&#x92F;&#x93E; &#x92B;&#x940;&#x91A;&#x930;</option>
+              <option value="pricing">&#x1F4B0; &#x926;&#x93E;&#x92E; &#x914;&#x930; &#x911;&#x92B;&#x930;&#x94D;&#x938;</option>
+              <option value="general">&#x1F4AC; &#x938;&#x93E;&#x92E;&#x93E;&#x928;&#x94D;&#x92F; &#x938;&#x941;&#x91D;&#x93E;&#x935; / &#x924;&#x93E;&#x930;&#x940;&#x92B;&#x93C;</option>
+            </select>
+          </div>
+          <div>
+            <label for="appfb-status-filter" style="margin-top:0;">&#x938;&#x94D;&#x91F;&#x947;&#x91F;&#x938; &#x92B;&#x93C;&#x93F;&#x932;&#x94D;&#x91F;&#x930;</label>
+            <select id="appfb-status-filter">
+              <option value="all">&#x938;&#x92D;&#x940; (All)</option>
+              <option value="new">&#x938;&#x93F;&#x930;&#x94D;&#x92B;&#x93C; &#x928;&#x90F; (New)</option>
+              <option value="read">&#x92A;&#x922;&#x93C;&#x947; &#x91C;&#x93E; &#x91A;&#x941;&#x915;&#x947; (Read)</option>
+            </select>
+          </div>
+        </div>
+        <div id="admin-appfb-list">&#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x93E; &#x939;&#x948;...</div>
       </div>
-      <div id="admin-reviews-list">&#x930;&#x93F;&#x935;&#x94D;&#x92F;&#x942; &#x932;&#x94B;&#x921; &#x939;&#x94B; &#x930;&#x939;&#x947; &#x939;&#x948;&#x902;...</div>
     </div>
   </div>
 </div>
@@ -389,19 +772,30 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
   import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
 
-  const app = initializeApp(firebaseConfig, "momo-admin")  /* own login session, separate from customer app */;
+  const app = initializeApp(firebaseConfig, "momo-admin");
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  // Security: escape any customer-entered text before putting it into HTML
+  // Security: escape text before putting it into HTML
   function esc(v) {
     return String(v == null ? "" : v)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-  // Only allow http/https links (blocks javascript: links)
   function safeUrl(u) {
     return /^https?:\/\//i.test(String(u || "")) ? esc(u) : "#";
+  }
+
+  // v27 Point #11: Phone normalization & Email validation helpers
+  function normalizePhone(raw) {
+    let d = String(raw || "").replace(/\D/g, "");
+    if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
+    else if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+    return /^[6-9]\d{9}$/.test(d) ? d : "";
+  }
+  function isValidEmailBasic(raw) {
+    const e = String(raw || "").trim().toLowerCase();
+    return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) ? e : "";
   }
 
   const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000;
@@ -409,9 +803,220 @@
     "Payment Confirmation", "Order Accepted", "Order Preparing",
     "Order Prepared", "Out for Delivery", "Delivered"
   ];
+  const OFFER_PERCENTS = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80];
 
-  // Compress product image thumbnail to Base64 (~30-50 KB)
+  // Centralized Listener Registry (v28)
+  let ordersUnsubAdmin = null;
+  let fraudUnsubAdmin = null;
+  let ticketsUnsubAdmin = null;
+  let appFeedbackUnsubAdmin = null;
+  let adminShopClockTimer = null;
+  let allAdminOrders = [];
+  let allAppFeedback = [];
+  let adminShops = [];
+  let allAdminProducts = [];
   let currentProdImgBase64 = "";
+  let currentShopBannerBase64 = "";
+  let activeReviewFilter = "all";
+  let activeRfSubtab = "orders";
+
+  const THEME_GRADIENTS = {
+    momo: { bg: "linear-gradient(135deg,#b91c1c,#f97316)", icon: "\uD83E\uDD5F" },
+    farm: { bg: "linear-gradient(135deg,#065f46,#10b981)", icon: "\uD83D\uDC13" },
+    grocery: { bg: "linear-gradient(135deg,#1d4ed8,#0ea5e9)", icon: "\uD83D\uDED2" },
+    sweet: { bg: "linear-gradient(135deg,#6d28d9,#ec4899)", icon: "\uD83C\uDF6C" }
+  };
+
+  // v28 Point #2: Format Firestore Timestamp / ms in IST
+  function formatIstDateTime(ts) {
+    if (!ts) return "-";
+    let ms = 0;
+    if (typeof ts === "number") ms = ts;
+    else if (ts.seconds != null) ms = ts.seconds * 1000;
+    else if (typeof ts.toMillis === "function") ms = ts.toMillis();
+    if (!ms) return "-";
+    try {
+      return new Date(ms).toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: true
+      });
+    } catch (e) {
+      return new Date(ms).toLocaleString("en-GB");
+    }
+  }
+
+  // v28 Point #3: Shared IST Shop Schedule & 4-Mode Evaluator
+  const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+  function parseHHMM(str) {
+    if (!str || !/^\d{2}:\d{2}$/.test(String(str))) return null;
+    const [h, m] = String(str).split(":").map(Number);
+    if (h < 0 || h > 23 || m < 0 || m > 59) return null;
+    return h * 60 + m;
+  }
+  function formatTime12h(str) {
+    const mins = parseHHMM(str);
+    if (mins == null) return "";
+    const h24 = Math.floor(mins / 60);
+    const m = mins % 60;
+    const ampm = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${h12}:${String(m).padStart(2, "0")} ${ampm}`;
+  }
+  function getShopTimingText(shop) {
+    const o = formatTime12h(shop.openTime);
+    const c = formatTime12h(shop.closeTime);
+    if (o && c) return `${o} \u2013 ${c}`;
+    return shop.timing || "";
+  }
+  function getNextOpeningAfterTodayMs(openTimeStr, nowMs = Date.now()) {
+    const openMin = parseHHMM(openTimeStr);
+    const istNow = new Date(nowMs + IST_OFFSET_MS);
+    const y = istNow.getUTCFullYear();
+    const mo = istNow.getUTCMonth();
+    const d = istNow.getUTCDate();
+    const targetH = openMin != null ? Math.floor(openMin / 60) : 0;
+    const targetM = openMin != null ? (openMin % 60) : 0;
+    // Next calendar day in IST at opening time
+    const tomorrowIstAsUtc = Date.UTC(y, mo, d + 1, targetH, targetM, 0, 0);
+    return tomorrowIstAsUtc - IST_OFFSET_MS;
+  }
+  function evaluateShopStatus(shop, nowMs = Date.now()) {
+    const rawMode = shop.scheduleMode || (shop.isOpen === false ? "manual_closed" : "auto");
+    const openMin = parseHHMM(shop.openTime);
+    const closeMin = parseHHMM(shop.closeTime);
+    const openLabel = formatTime12h(shop.openTime);
+    const hasSchedule = (openMin != null && closeMin != null);
+
+    if (rawMode === "manual_open") {
+      return {
+        isOpen: true,
+        effectiveMode: "manual_open",
+        badgeText: "MANUAL \u2022 OPEN",
+        badgeClass: "badge-green",
+        overlayBg: "#dcfce7",
+        overlayColor: "#166534",
+        isManualOverride: true
+      };
+    }
+    if (rawMode === "manual_closed") {
+      return {
+        isOpen: false,
+        effectiveMode: "manual_closed",
+        badgeText: "MANUAL \u2022 CLOSED",
+        badgeClass: "badge-red",
+        overlayBg: "#fee2e2",
+        overlayColor: "#991b1b",
+        isManualOverride: true
+      };
+    }
+    if (rawMode === "today_closed") {
+      const untilMs = Number(shop.closedUntilMs || 0);
+      if (untilMs > nowMs) {
+        return {
+          isOpen: false,
+          effectiveMode: "today_closed",
+          badgeText: openLabel ? `TODAY CLOSED (${openLabel})` : "TODAY CLOSED",
+          badgeClass: "badge-amber",
+          overlayBg: "#fef3c7",
+          overlayColor: "#92400e",
+          isManualOverride: false
+        };
+      }
+    }
+    // Auto mode (or expired today_closed)
+    let isOpenAuto = shop.isOpen !== false;
+    if (hasSchedule) {
+      const istNow = new Date(nowMs + IST_OFFSET_MS);
+      const curMin = istNow.getUTCHours() * 60 + istNow.getUTCMinutes();
+      if (openMin === closeMin) isOpenAuto = true;
+      else if (openMin < closeMin) isOpenAuto = (curMin >= openMin && curMin < closeMin);
+      else isOpenAuto = (curMin >= openMin || curMin < closeMin);
+    }
+    return {
+      isOpen: isOpenAuto,
+      effectiveMode: "auto",
+      badgeText: isOpenAuto ? "AUTO \u2022 OPEN" : "AUTO \u2022 CLOSED",
+      badgeClass: isOpenAuto ? "badge-green" : "badge-red",
+      overlayBg: isOpenAuto ? "#dcfce7" : "#fee2e2",
+      overlayColor: isOpenAuto ? "#166534" : "#991b1b",
+      isManualOverride: false
+    };
+  }
+
+  function clearAllAdminListeners() {
+    if (ordersUnsubAdmin) { try { ordersUnsubAdmin(); } catch (e) {} ordersUnsubAdmin = null; }
+    if (fraudUnsubAdmin) { try { fraudUnsubAdmin(); } catch (e) {} fraudUnsubAdmin = null; }
+    if (ticketsUnsubAdmin) { try { ticketsUnsubAdmin(); } catch (e) {} ticketsUnsubAdmin = null; }
+    if (appFeedbackUnsubAdmin) { try { appFeedbackUnsubAdmin(); } catch (e) {} appFeedbackUnsubAdmin = null; }
+    if (adminShopClockTimer) { clearInterval(adminShopClockTimer); adminShopClockTimer = null; }
+  }
+
+  function closeAllActionMenus() {
+    document.querySelectorAll(".admin-dropdown-menu").forEach(m => m.classList.add("hidden"));
+  }
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".admin-more-wrap")) closeAllActionMenus();
+  });
+  window.toggleAdminMenu = (menuId, ev) => {
+    if (ev) ev.stopPropagation();
+    const target = document.getElementById(menuId);
+    document.querySelectorAll(".admin-dropdown-menu").forEach(m => {
+      if (m !== target) m.classList.add("hidden");
+    });
+    if (target) target.classList.toggle("hidden");
+  };
+
+  function activateAdminTab(tabName) {
+    document.querySelectorAll("#admin-main-tabs .tab-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.tab === tabName);
+    });
+    ["orders", "offers", "reviews", "customers", "fraud", "shops", "products", "roads", "settings", "support", "maintenance"].forEach(t => {
+      const el = document.getElementById(`tab-${t}`);
+      if (el) el.classList.toggle("hidden", t !== tabName);
+    });
+    closeAllActionMenus();
+  }
+
+  // v27 Point #1: Complete Admin Session Cleanup
+  function cleanupAdminSession() {
+    clearAllAdminListeners();
+    closeAllActionMenus();
+    allAdminOrders = [];
+    allAppFeedback = [];
+    adminShops = [];
+    allAdminProducts = [];
+    currentProdImgBase64 = "";
+    currentShopBannerBase64 = "";
+    activeReviewFilter = "all";
+    activeRfSubtab = "orders";
+    const mwBanner = document.getElementById("manual-shop-warning-banner");
+    if (mwBanner) { mwBanner.innerHTML = ""; mwBanner.classList.add("hidden"); }
+
+    const emailInp = document.getElementById("admin-email");
+    const passInp = document.getElementById("admin-pass");
+    const eyeBtn = document.getElementById("btn-admin-pass-eye");
+    if (emailInp) emailInp.value = "";
+    if (passInp) { passInp.value = ""; passInp.type = "password"; }
+    if (eyeBtn) { eyeBtn.textContent = "\uD83D\uDC41\uFE0F"; eyeBtn.setAttribute("aria-label", "Show password"); }
+
+    const lbl = document.getElementById("admin-email-label");
+    if (lbl) lbl.textContent = "";
+
+    ["cleanup-msg", "cust-sync-msg", "shop-msg", "prod-msg", "prod-sync-msg", "settings-msg", "maintenance-msg", "sync-stats-msg", "offers-msg"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = "";
+    });
+    ["admin-orders-list", "admin-customers-list", "admin-fraud-list", "admin-shops-list", "admin-products-list", "admin-offers-list", "admin-reviews-list", "admin-demands-list", "admin-appfb-list", "admin-tickets-list"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = "";
+    });
+    resetShopForm(true);
+    resetProdForm(true);
+    activateAdminTab("orders");
+  }
+
+  // Compress image helper
   function compressProdImage(file, maxW = 320, quality = 0.65) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -449,17 +1054,12 @@
   };
 
   document.querySelectorAll("#admin-main-tabs .tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#admin-main-tabs .tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      ["orders", "offers", "reviews", "customers", "fraud", "shops", "products", "roads", "settings", "support", "maintenance"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== btn.dataset.tab);
-      });
-    });
+    btn.addEventListener("click", () => activateAdminTab(btn.dataset.tab));
   });
 
   onAuthStateChanged(auth, (user) => {
-    if (user && ADMIN_EMAILS.includes(user.email)) {
+    const isAllowedAdmin = user && user.email && ADMIN_EMAILS.map(e => e.toLowerCase()).includes(user.email.toLowerCase());
+    if (isAllowedAdmin) {
       document.getElementById("admin-login-card").classList.add("hidden");
       document.getElementById("admin-login-msg").innerHTML = "";
       document.getElementById("admin-app").classList.remove("hidden");
@@ -467,26 +1067,66 @@
       document.getElementById("admin-email-label").textContent = user.email;
       initAdminData();
     } else {
-      if (ordersUnsubAdmin) { ordersUnsubAdmin(); ordersUnsubAdmin = null; }
-      if (fraudUnsubAdmin) { fraudUnsubAdmin(); fraudUnsubAdmin = null; }
-      if (ticketsUnsubAdmin) { ticketsUnsubAdmin(); ticketsUnsubAdmin = null; }
+      cleanupAdminSession();
       document.getElementById("admin-login-card").classList.remove("hidden");
       document.getElementById("admin-app").classList.add("hidden");
       document.getElementById("btn-admin-logout").classList.add("hidden");
-      if (user) document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">\u092F\u0939 \u0908\u092E\u0947\u0932 \u090F\u0921\u092E\u093F\u0928 \u0932\u093F\u0938\u094D\u091F \u092E\u0947\u0902 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</div>`;
+      if (user) {
+        document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">\u092F\u0939 \u0908\u092E\u0947\u0932 \u090F\u0921\u092E\u093F\u0928 \u0932\u093F\u0938\u094D\u091F \u092E\u0947\u0902 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</div>`;
+      }
     }
   });
 
+  const adminEmailInp = document.getElementById("admin-email");
+  if (adminEmailInp) {
+    adminEmailInp.addEventListener("input", () => {
+      const start = adminEmailInp.selectionStart;
+      const end = adminEmailInp.selectionEnd;
+      const lower = adminEmailInp.value.replace(/\s+/g, "").toLowerCase();
+      if (adminEmailInp.value !== lower) {
+        adminEmailInp.value = lower;
+        try { adminEmailInp.setSelectionRange(start, end); } catch (e) {}
+      }
+    });
+  }
+
   document.getElementById("btn-admin-login").onclick = async () => {
-    try { await signInWithEmailAndPassword(auth, document.getElementById("admin-email").value.trim(), document.getElementById("admin-pass").value); }
-    catch (e) { document.getElementById("admin-login-msg").innerHTML = `<div class="alert-box">${esc(e.message)}</div>`; }
+    const msgEl = document.getElementById("admin-login-msg");
+    msgEl.innerHTML = "";
+    try {
+      await signInWithEmailAndPassword(
+        auth,
+        document.getElementById("admin-email").value.trim().toLowerCase(),
+        document.getElementById("admin-pass").value
+      );
+    } catch (e) {
+      msgEl.innerHTML = `<div class="alert-box">${esc(e.message)}</div>`;
+    }
   };
-  document.getElementById("btn-admin-logout").onclick = () => signOut(auth);
+
+  document.getElementById("btn-admin-logout").onclick = async () => {
+    cleanupAdminSession();
+    try { await signOut(auth); } catch (e) {}
+  };
 
   async function initAdminData() {
-    loadOrders(); loadCustomers(); loadFraud();
+    loadOrders();
+    loadCustomers();
+    loadFraud();
     await loadShops();
-    loadProducts(); loadOffers(); loadRoadsAndPins(); loadSettings(); loadTickets(); checkCleanupReminder();
+    await loadProducts();
+    loadRoadsAndPins();
+    loadSettings();
+    loadTickets();
+    loadAppFeedback();
+    checkCleanupReminder();
+    if (adminShopClockTimer) clearInterval(adminShopClockTimer);
+    adminShopClockTimer = setInterval(() => {
+      if (adminShops.length) {
+        renderAdminShopsList();
+        renderManualShopWarningBanner();
+      }
+    }, 30000);
   }
 
   async function checkCleanupReminder() {
@@ -507,7 +1147,9 @@
         document.getElementById("cleanup-reminder-text").textContent =
           `\u0906\u0916\u093F\u0930\u0940 \u0915\u094D\u0932\u0940\u0928\u0905\u092A \u0915\u094B ${diffDays} \u0926\u093F\u0928 \u0939\u094B \u091A\u0941\u0915\u0947 \u0939\u0948\u0902! \u0915\u0943\u092A\u092F\u093E \u092A\u0941\u0930\u093E\u0928\u0947 \u0935\u0949\u0907\u0938 \u0928\u094B\u091F\u094D\u0938 \u0914\u0930 \u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F\u094D\u0938 \u0938\u093E\u092B\u093C \u0915\u0930 \u0926\u0947\u0902\u0964`;
         banner.classList.remove("hidden");
-      } else banner.classList.add("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
     } catch (e) {}
   }
 
@@ -526,27 +1168,26 @@
           toClean.push({ ref: d.ref, upd });
         }
       });
-      // Commit in safe chunks of 400 (Firestore max limit is 500 per batch)
       for (let i = 0; i < toClean.length; i += 400) {
         const batch = writeBatch(db);
         toClean.slice(i, i + 400).forEach(item => batch.update(item.ref, item.upd));
         await batch.commit();
       }
-      const cleanedCount = toClean.length;
       await setDoc(doc(db, "settings", "storage_cleanup"), { lastCleanupMs: Date.now(), lastCleanupAt: serverTimestamp() }, { merge: true });
-      msgEl.innerHTML = `<div style="color:var(--green); font-weight:700; font-size:13px;">\u2714 \u0915\u094D\u0932\u0940\u0928\u0905\u092A \u092A\u0942\u0930\u093E \u0939\u0941\u0906! ${cleanedCount} \u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0938\u093E\u092B\u093C \u0915\u093F\u090F \u0917\u090F\u0964</div>`;
+      msgEl.innerHTML = `<div style="color:var(--green); font-weight:700; font-size:13px;">\u2714 \u0915\u094D\u0932\u0940\u0928\u0905\u092A \u092A\u0942\u0930\u093E \u0939\u0941\u0906! ${toClean.length} \u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0938\u093E\u092B\u093C \u0915\u093F\u090F \u0917\u090F\u0964</div>`;
       checkCleanupReminder();
-    } catch (e) { msgEl.innerHTML = `<div class="alert-box">\u0924\u094D\u0930\u0941\u091F\u093F: ${esc(e.message)}</div>`; }
+    } catch (e) {
+      msgEl.innerHTML = `<div class="alert-box">\u0924\u094D\u0930\u0941\u091F\u093F: ${esc(e.message)}</div>`;
+    }
   }
   document.getElementById("btn-cleanup-media").onclick = runMediaCleanup;
   document.getElementById("btn-banner-cleanup").onclick = runMediaCleanup;
 
-
-  // ---- Storage meter: estimates how much space order media (voice notes + screenshots) uses ----
-  const FREE_LIMIT_BYTES = 1024 * 1024 * 1024;   // 1 GiB Firestore free quota
-  const WARN_BYTES = 500 * 1024 * 1024;          // yellow from 500 MB
-  const DANGER_BYTES = 800 * 1024 * 1024;        // red from 800 MB
-  function approxBytes(v) { return typeof v === "string" ? v.length : 0; }  // Base64 text: 1 char ~ 1 byte
+  // Storage Meter
+  const FREE_LIMIT_BYTES = 1024 * 1024 * 1024;
+  const WARN_BYTES = 500 * 1024 * 1024;
+  const DANGER_BYTES = 800 * 1024 * 1024;
+  function approxBytes(v) { return typeof v === "string" ? v.length : 0; }
   function updateStorageMeter(orders) {
     let mediaBytes = 0, otherBytes = 0, withMedia = 0;
     orders.forEach(o => {
@@ -554,7 +1195,7 @@
       const s = approxBytes(o.payment && o.payment.screenshotBase64);
       mediaBytes += v + s;
       if (v + s > 0) withMedia++;
-      otherBytes += 3000;   // rough size of the text part of one order
+      otherBytes += 3000;
     });
     const total = mediaBytes + otherBytes;
     const mb = n => (n / (1024 * 1024)).toFixed(1);
@@ -567,10 +1208,9 @@
     bar.style.background = total >= DANGER_BYTES ? "#dc2626" : (total >= WARN_BYTES ? "#f59e0b" : "#16a34a");
     txt.textContent = `\u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0915\u0930\u0940\u092C ${mb(total)} MB / 1024 MB (${pct.toFixed(1)}%)`;
     let msg = `${withMedia} \u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u092E\u0947\u0902 \u0935\u0949\u0907\u0938 \u0928\u094B\u091F/\u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F \u092A\u0921\u093C\u093E \u0939\u0948 (\u0915\u0930\u0940\u092C ${mb(mediaBytes)} MB)\u0964`;
-    if (total >= DANGER_BYTES) msg = "\uD83D\uDEA8 \u0916\u0924\u0930\u093E! \u0938\u094D\u091F\u094B\u0930\u0947\u091C \u0932\u0917\u092D\u0917 \u092D\u0930 \u0917\u092F\u093E \u0939\u0948\u0964 \u0905\u092D\u0940 Clean Voice Notes & Screenshots \u0926\u092C\u093E\u090F\u0902\u0964 " + msg;
+    if (total >= DANGER_BYTES) msg = "\uD83D\uDEA8 \u0916\u0924\u0930\u093E! \u0938\u094D\u091F\u094B\u0930\u0947\u091C \u0932\u0917\u092D\u0917 \u092D\u0930 \u0917\u092F\u093E \u0939\u0948\u0964 \u0905\u092D\u0940 Clean Voice Notes & Screenshots \u0926\u092C\u093E\u090F\u0901\u0964 " + msg;
     else if (total >= WARN_BYTES) msg = "\u26A0\uFE0F \u0906\u0927\u0947 \u0938\u0947 \u091C\u093C\u094D\u092F\u093E\u0926\u093E \u092D\u0930 \u091A\u0941\u0915\u093E \u0939\u0948, \u091C\u0932\u094D\u0926\u0940 \u0915\u094D\u0932\u0940\u0928\u0905\u092A \u0915\u0930\u0947\u0902\u0964 " + msg;
-    note.textContent = msg + " (\u092F\u0939 \u0938\u093F\u0930\u094D\u092B \u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0915\u093E \u0905\u0902\u0926\u093E\u091C\u093C\u093E \u0939\u0948; \u092A\u0942\u0930\u093E \u0906\u0901\u0915\u0921\u093C\u093E Firebase Console \u0915\u0947 Usage \u091F\u0948\u092C \u092E\u0947\u0902 \u0926\u0947\u0916\u0947\u0902\u0964)";
-    // also push a red banner at the top if dangerous
+    note.textContent = msg + " (\u092F\u0939 \u0938\u093F\u0930\u094D\u092B\u093C \u0911\u0930\u094D\u0921\u0930\u094D\u0938 \u0915\u093E \u0905\u0902\u0926\u093E\u091C\u093C\u093E \u0939\u0948; \u092A\u0942\u0930\u093E \u0906\u0901\u0915\u0921\u093C\u093E Firebase Console \u0915\u0947 Usage \u091F\u0948\u092C \u092E\u0947\u0902 \u0926\u0947\u0916\u0947\u0902\u0964)";
     const banner = document.getElementById("cleanup-reminder-banner");
     if (total >= WARN_BYTES && banner) {
       document.getElementById("cleanup-reminder-text").textContent = total >= DANGER_BYTES
@@ -579,8 +1219,7 @@
       banner.classList.remove("hidden");
     }
   }
-  let ordersUnsubAdmin = null;
-  let allAdminOrders = [];
+
   function loadOrders() {
     if (ordersUnsubAdmin) ordersUnsubAdmin();
     ordersUnsubAdmin = onSnapshot(collection(db, "orders"), (snap) => {
@@ -595,7 +1234,7 @@
       box.innerHTML = (hiddenCount ? `<p style="color:var(--muted); font-size:12px;">\u0938\u093F\u0930\u094D\u092B\u093C \u0924\u093E\u091C\u093C\u0947 100 \u0911\u0930\u094D\u0921\u0930 \u0926\u093F\u0916 \u0930\u0939\u0947 \u0939\u0948\u0902 (${hiddenCount} \u092A\u0941\u0930\u093E\u0928\u0947 \u091B\u093F\u092A\u0947 \u0939\u0948\u0902)\u0964</p>` : "") + orders.slice(0, 100).map(o => {
         const stage = o.stageIndex || 0;
         const mismatchTag = o.ocrVerificationFlag
-          ? `<div class="alert-box" style="margin-top:6px;">\u26A0 \u0935\u0947\u0930\u0940\u092B\u093E\u0908 \u0915\u0930\u0928\u093E \u0939\u094B\u0917\u093E: ${esc(o.ocrVerificationNote || "\u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F \u092E\u093F\u0938\u092E\u0948\u091A")}</div>` : "";
+          ? `<div class="alert-box" style="margin-top:6px;">\u26A0 \u0935\u0947\u0930\u0940\u092B\u093C\u093E\u0908 \u0915\u0930\u0928\u093E \u0939\u094B\u0917\u093E: ${esc(o.ocrVerificationNote || "\u0938\u094D\u0915\u094D\u0930\u0940\u0928\u0936\u0949\u091F \u092E\u093F\u0938\u092E\u0948\u091A")}</div>` : "";
         const pinMismatchTag = o.address?.mapPinMismatchStatus === "minor"
           ? `<span class="badge badge-amber">Minor Pin Mismatch (${esc(o.address.mapDetectedPincode || "")})</span>` : "";
         const dupTag = o.duplicateUtr
@@ -691,12 +1330,10 @@
     const ord = allAdminOrders.find(x => x.id === id);
     await deleteDoc(doc(db, "orders", id));
     if (ord && ord.status !== "cancelled") {
-      // Automatically update product orderCount so counts stay accurate without needing Sync
       const pids = [...new Set((ord.items || []).map(i => i.id).filter(Boolean))];
       await Promise.all(pids.map(pid =>
         updateDoc(doc(db, "products", pid), { orderCount: increment(-1) }).catch(() => {})
       ));
-      // If deleted order also had submitted ratings, subtract them too
       if (ord.feedbackSubmitted && ord.feedback && Array.isArray(ord.feedback.productRatings)) {
         await Promise.all(ord.feedback.productRatings.filter(pr => pr.productId && Number(pr.rating) >= 1 && Number(pr.rating) <= 5).map(pr =>
           updateDoc(doc(db, "products", pr.productId), {
@@ -709,38 +1346,57 @@
     }
   };
 
+  // CUSTOMERS (v27 Point #11)
   async function loadCustomers() {
     const box = document.getElementById("admin-customers-list");
-    const snap = await getDocs(collection(db, "users"));
-    document.getElementById("cust-count-badge").textContent = snap.size;
-    document.getElementById("total-customers-num").textContent = snap.size;
-    if (!snap.size) { box.innerHTML = `<p style="color:var(--muted);">\u0905\u092D\u0940 \u0915\u094B\u0908 \u0915\u0938\u094D\u091F\u092E\u0930 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`; return; }
-    const cards = [];
-    for (const d of snap.docs) {
-      const u = d.data();
-      let addrHtml = `<span style="color:var(--muted); font-size:12px;">\u0915\u094B\u0908 \u0938\u0947\u0935\u094D\u0921 \u090F\u0921\u094D\u0930\u0947\u0938 \u0928\u0939\u0940\u0902</span>`;
-      try {
-        const aSnap = await getDocs(collection(db, "users", d.id, "addresses"));
-        if (!aSnap.empty) {
-          addrHtml = aSnap.docs.map(ad => {
-            const a = ad.data();
-            return `<div style="font-size:12px; margin-top:3px;">\u2022 <strong>${esc(a.tag || "Home")}:</strong> ${[a.road, a.area, a.district].filter(Boolean).map(esc).join(", ")} (${esc(a.pincode || "")})</div>`;
-          }).join("");
-        }
-      } catch (e) {}
-      cards.push(`
-        <div class="item-row">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-            <div><strong>${esc(u.fullName || "(\u0928\u093E\u092E \u0928\u0939\u0940\u0902 \u092D\u0930\u093E)")}</strong> <span class="badge badge-blue">${esc(u.email || d.id)}</span></div>
-            <button class="btn btn-sm" onclick="window.deleteCustomerAccount('${d.id}')">Delete Account</button>
-          </div>
-          <div style="font-size:13px; margin-top:6px;">\uD83D\uDCDE ${esc(u.primaryPhone || "-")} | 2: ${esc(u.phone2 || "-")} | 3: ${esc(u.phone3 || "-")} | DOB: ${esc(u.dob || "-")}</div>
-          <div style="margin-top:6px; background:#fff; padding:8px; border-radius:8px; border:1px solid var(--border);">${addrHtml}</div>
-        </div>`);
+    try {
+      const snap = await getDocs(collection(db, "users"));
+      document.getElementById("cust-count-badge").textContent = snap.size;
+      document.getElementById("total-customers-num").textContent = snap.size;
+      if (!snap.size) {
+        box.innerHTML = `<p style="color:var(--muted);">\u0905\u092D\u0940 \u0915\u094B\u0908 \u0915\u0938\u094D\u091F\u092E\u0930 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`;
+        return;
+      }
+      const sortedDocs = [...snap.docs].sort((a, b) => {
+        const ta = a.data()?.createdAt?.seconds || 0;
+        const tb = b.data()?.createdAt?.seconds || 0;
+        return tb - ta;
+      });
+      const cards = [];
+      for (const d of sortedDocs) {
+        const u = d.data();
+        let addrHtml = `<span style="color:var(--muted); font-size:12px;">\u0915\u094B\u0908 \u0938\u0947\u0935\u094D\u0921 \u090F\u0921\u094D\u0930\u0947\u0938 \u0928\u0939\u0940\u0902</span>`;
+        try {
+          const aSnap = await getDocs(collection(db, "users", d.id, "addresses"));
+          if (!aSnap.empty) {
+            addrHtml = aSnap.docs.map(ad => {
+              const a = ad.data();
+              return `<div style="font-size:12px; margin-top:3px;">\u2022 <strong>${esc(a.tag || "Home")}:</strong> ${[a.road, a.area, a.district].filter(Boolean).map(esc).join(", ")} (${esc(a.pincode || "")})</div>`;
+            }).join("");
+          }
+        } catch (e) {}
+        const verifiedBadge = u.emailVerified
+          ? `<span class="badge badge-green">\u2714 Verified</span>`
+          : `<span class="badge badge-amber">Unverified</span>`;
+        const joinedStr = formatIstDateTime(u.createdAt);
+        cards.push(`
+          <div class="item-row">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <div><strong>${esc(u.fullName || "(\u0928\u093E\u092E \u0928\u0939\u0940\u0902 \u092D\u0930\u093E)")}</strong> <span class="badge badge-blue">${esc(u.email || d.id)}</span> ${verifiedBadge}</div>
+              <button class="btn btn-sm" onclick="window.deleteCustomerAccount('${d.id}')">Delete Account</button>
+            </div>
+            <div style="font-size:12px; color:#4b5563; margin-top:5px;">\uD83D\uDDD3\uFE0F <strong>\u0938\u093E\u0907\u0928-\u0905\u092A:</strong> ${esc(joinedStr)}</div>
+            <div style="font-size:13px; margin-top:4px;">\uD83D\uDCDE ${esc(u.primaryPhone || "-")} | 2: ${esc(u.phone2 || "-")} | 3: ${esc(u.phone3 || "-")} | DOB: ${esc(u.dob || "-")}</div>
+            <div style="margin-top:6px; background:#fff; padding:8px; border-radius:8px; border:1px solid var(--border);">${addrHtml}</div>
+          </div>`);
+      }
+      box.innerHTML = cards.join("");
+    } catch (e) {
+      box.innerHTML = `<div class="alert-box">\u0915\u0938\u094D\u091F\u092E\u0930\u094D\u0938 \u0932\u094B\u0921 \u0915\u0930\u0928\u0947 \u092E\u0947\u0902 \u0924\u094D\u0930\u0941\u091F\u093F: ${esc(e.message)}</div>`;
     }
-    box.innerHTML = cards.join("");
   }
   document.getElementById("btn-refresh-customers").onclick = loadCustomers;
+
   window.deleteCustomerAccount = async (uid) => {
     if (!confirm("\u0915\u094D\u092F\u093E \u0906\u092A \u0907\u0938 \u0915\u0938\u094D\u091F\u092E\u0930 \u0915\u093E \u0921\u0947\u091F\u093E (\u092A\u094D\u0930\u094B\u092B\u093C\u093E\u0907\u0932, \u090F\u0921\u094D\u0930\u0947\u0938 \u0914\u0930 \u0932\u0949\u0917\u093F\u0928 \u0932\u0941\u0915\u0905\u092A) \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902?\n\n\u0928\u094B\u091F: \u092F\u0926\u093F \u0906\u092A \u0907\u0938 \u0908\u092E\u0947\u0932 \u0915\u094B \u092A\u0942\u0930\u0940 \u0924\u0930\u0939 \u092C\u0902\u0926 \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902, \u0924\u094B \u0915\u0943\u092A\u092F\u093E Firebase Console \u2192 Authentication \u2192 Users \u0938\u0947 \u092D\u0940 \u0907\u0938\u0947 \u0921\u093F\u0932\u0940\u091F \u0915\u0930 \u0926\u0947\u0902\u0964")) return;
     let deletedEmail = "";
@@ -749,14 +1405,15 @@
       if (uSnap.exists()) {
         const u = uSnap.data();
         deletedEmail = u.email || "";
-        if (u.primaryPhone && /^[6-9]\d{9}$/.test(String(u.primaryPhone).trim())) {
-          await deleteDoc(doc(db, "phone_lookup", String(u.primaryPhone).trim())).catch(() => {});
+        const normPhone = normalizePhone(u.primaryPhone);
+        if (normPhone) {
+          await deleteDoc(doc(db, "phone_lookup", normPhone)).catch(() => {});
         }
-        if (u.email) {
-          await deleteDoc(doc(db, "email_lookup", String(u.email).trim().toLowerCase())).catch(() => {});
+        const normEmail = isValidEmailBasic(u.email);
+        if (normEmail) {
+          await deleteDoc(doc(db, "email_lookup", normEmail)).catch(() => {});
         }
       }
-      // Also delete saved addresses subcollection
       const aSnap = await getDocs(collection(db, "users", uid, "addresses"));
       if (!aSnap.empty) {
         const aBatch = writeBatch(db);
@@ -772,32 +1429,85 @@
     loadCustomers();
   };
 
+  // v27 Point #11: Robust Sync Phone Login with Normalization, Email Validation, Duplicate Guard & Detailed Report
   document.getElementById("btn-sync-phone-login").onclick = async () => {
+    const btn = document.getElementById("btn-sync-phone-login");
     const msgEl = document.getElementById("cust-sync-msg");
-    msgEl.innerHTML = `<span style="color:var(--muted); font-size:12px;">\u0938\u092D\u0940 \u092A\u0941\u0930\u093E\u0928\u0947 \u0915\u0938\u094D\u091F\u092E\u0930\u094D\u0938 \u0915\u0947 \u092E\u094B\u092C\u093E\u0907\u0932/\u0908\u092E\u0947\u0932 \u0932\u0949\u0917\u093F\u0928 \u0938\u093F\u0902\u0915 \u0939\u094B \u0930\u0939\u0947 \u0939\u0948\u0902...</span>`;
+    btn.disabled = true;
+    msgEl.innerHTML = `<span style="color:var(--muted); font-size:12px;">\u0938\u092D\u0940 \u0915\u0938\u094D\u091F\u092E\u0930\u094D\u0938 \u0915\u0947 \u092B\u093C\u094B\u0928 \u0928\u0902\u092C\u0930 \u0935 \u0908\u092E\u0947\u0932 \u0915\u0940 \u091C\u093E\u0901\u091A \u0914\u0930 \u0938\u093F\u0902\u0915 \u091A\u0932 \u0930\u0939\u093E \u0939\u0948...</span>`;
     try {
       const snap = await getDocs(collection(db, "users"));
-      let synced = 0;
+      if (snap.empty) {
+        msgEl.innerHTML = `<div class="success-box" style="margin:0;"><strong>\u2714 \u0938\u093F\u0902\u0915 \u092A\u0942\u0930\u093E \u0939\u0941\u0906:</strong> \u0905\u092D\u0940 <code>users</code> \u0915\u0932\u0947\u0915\u094D\u0936\u0928 \u0916\u093E\u0932\u0940 \u0939\u0948 (0 \u0915\u0938\u094D\u091F\u092E\u0930\u094D\u0938 \u0938\u093F\u0902\u0915, 0 \u0938\u094D\u0915\u093F\u092A)\u0964</div>`;
+        return;
+      }
+
+      let phoneSynced = 0;
+      let emailSynced = 0;
+      const seenPhones = new Set();
+      const skipped = [];
+
       for (const d of snap.docs) {
-        const u = d.data();
-        const email = String(u.email || "").trim().toLowerCase();
-        const phone = String(u.primaryPhone || "").trim();
-        if (email) {
-          await setDoc(doc(db, "email_lookup", email), { exists: true, createdAt: serverTimestamp() });
+        const u = d.data() || {};
+        const label = u.fullName || u.email || d.id;
+        const cleanEmail = isValidEmailBasic(u.email);
+        const cleanPhone = normalizePhone(u.primaryPhone);
+
+        if (!cleanEmail) {
+          skipped.push({ label, reason: "\u0908\u092E\u0947\u0932 \u0906\u0908\u0921\u0940 \u0916\u093E\u0932\u0940 \u092F\u093E \u0905\u092E\u093E\u0928\u094D\u092F \u0939\u0948" });
+          continue;
         }
-        if (/^[6-9]\d{9}$/.test(phone) && email) {
-          await setDoc(doc(db, "phone_lookup", phone), { email, createdAt: serverTimestamp() });
-          synced++;
+
+        try {
+          await setDoc(doc(db, "email_lookup", cleanEmail), {
+            exists: true,
+            createdAt: serverTimestamp()
+          }, { merge: true });
+          emailSynced++;
+        } catch (err) {
+          skipped.push({ label, reason: `email_lookup \u0924\u094D\u0930\u0941\u091F\u093F: ${err.message}` });
+          continue;
+        }
+
+        if (!cleanPhone) {
+          skipped.push({ label, reason: `\u0905\u092E\u093E\u0928\u094D\u092F \u092F\u093E \u0905\u0927\u0942\u0930\u093E \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 (${String(u.primaryPhone || "\u0916\u093E\u0932\u0940")})` });
+          continue;
+        }
+
+        if (seenPhones.has(cleanPhone)) {
+          skipped.push({ label, reason: `\u0921\u0941\u092A\u094D\u0932\u093F\u0915\u0947\u091F \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 (${cleanPhone})` });
+          continue;
+        }
+        seenPhones.add(cleanPhone);
+
+        try {
+          await setDoc(doc(db, "phone_lookup", cleanPhone), {
+            email: cleanEmail,
+            createdAt: serverTimestamp()
+          }, { merge: true });
+          phoneSynced++;
+        } catch (err) {
+          skipped.push({ label, reason: `phone_lookup \u0924\u094D\u0930\u0941\u091F\u093F: ${err.message}` });
         }
       }
-      msgEl.innerHTML = `<div style="color:var(--green); font-weight:700; font-size:12.5px;">\u2714 \u0938\u093F\u0902\u0915 \u092A\u0942\u0930\u093E \u0939\u0941\u0906! ${synced} \u0915\u0938\u094D\u091F\u092E\u0930\u094D\u0938 \u0915\u0947 \u092E\u094B\u092C\u093E\u0907\u0932 \u0928\u0902\u092C\u0930 \u0932\u0949\u0917\u093F\u0928 \u0938\u0915\u094D\u0930\u093F\u092F \u0939\u094B \u0917\u090F\u0964</div>`;
+
+      const skipDetails = skipped.length
+        ? `<div style="margin-top:6px; font-size:12px; color:#92400e;"><strong>\u0938\u094D\u0915\u093F\u092A \u0915\u093F\u090F \u0917\u090F \u0930\u093F\u0915\u0949\u0930\u094D\u0921\u094D\u0938 (${skipped.length}):</strong><ul style="margin:4px 0 0 18px;">${skipped.map(s => `<li><strong>${esc(s.label)}</strong> \u2014 ${esc(s.reason)}</li>`).join("")}</ul></div>`
+        : "";
+
+      msgEl.innerHTML = `
+        <div class="${skipped.length ? "reminder-box" : "success-box"}" style="display:block; margin:0;">
+          <div><strong>\u2714 \u0938\u093F\u0902\u0915 \u092A\u0942\u0930\u093E \u0939\u0941\u0906!</strong> \u0915\u0941\u0932 \u091C\u093E\u0901\u091A\u0947 \u0917\u090F: <strong>${snap.size}</strong> | \u092B\u093C\u094B\u0928 \u0932\u0949\u0917\u093F\u0928 \u0938\u093F\u0902\u0915: <strong>${phoneSynced}</strong> | \u0908\u092E\u0947\u0932 \u0938\u093F\u0902\u0915: <strong>${emailSynced}</strong> | \u0938\u094D\u0915\u093F\u092A: <strong>${skipped.length}</strong></div>
+          ${skipDetails}
+        </div>`;
     } catch (e) {
       msgEl.innerHTML = `<div class="alert-box">\u0938\u093F\u0902\u0915 \u0924\u094D\u0930\u0941\u091F\u093F: ${esc(e.message)}</div>`;
+    } finally {
+      btn.disabled = false;
     }
   };
 
-  let fraudUnsubAdmin = null;
-  let ticketsUnsubAdmin = null;
+  // FRAUD
   function loadFraud() {
     if (fraudUnsubAdmin) fraudUnsubAdmin();
     fraudUnsubAdmin = onSnapshot(collection(db, "suspicious_attempts"), (snap) => {
@@ -820,10 +1530,9 @@
   }
   window.dismissFraud = async (id) => { await deleteDoc(doc(db, "suspicious_attempts", id)); };
 
-  // SHOPS (with Banner Upload + Theme)
-  let adminShops = [];
-  let currentShopBannerBase64 = "";
-
+  // ============================================
+  // MY SHOPS (v27 Point #8 + Point #10)
+  // ============================================
   document.getElementById("shop-banner-file").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -839,70 +1548,181 @@
     document.getElementById("shop-banner-preview-wrap").classList.add("hidden");
   };
 
-  async function loadShops() {
-    const snap = await getDocs(collection(db, "shops"));
-    adminShops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    const listBox = document.getElementById("admin-shops-list");
-    const dropSel = document.getElementById("prod-shop-select");
-    const prevVal = dropSel.value;
-    if (!adminShops.length) {
-      listBox.innerHTML = `<p style="color:var(--muted);">\u0905\u092D\u0940 \u0915\u094B\u0908 \u0936\u0949\u092A \u0928\u0939\u0940\u0902 \u092C\u0928\u093E\u0908 \u0917\u0908 \u0939\u0948\u0964</p>`;
-      dropSel.innerHTML = `<option value="">-- \u092A\u0939\u0932\u0947 \u0936\u0949\u092A \u092C\u0928\u093E\u090F\u0902 --</option>`;
+  function resetShopForm(hideDrawer = false) {
+    document.getElementById("edit-shop-id").value = "";
+    document.getElementById("new-shop-name").value = "";
+    document.getElementById("new-shop-location").value = "";
+    document.getElementById("new-shop-open-time").value = "16:00";
+    document.getElementById("new-shop-close-time").value = "22:00";
+    document.getElementById("new-shop-mode").value = "auto";
+    document.getElementById("new-shop-desc").value = "";
+    document.getElementById("new-shop-theme").value = "auto";
+    currentShopBannerBase64 = "";
+    document.getElementById("shop-banner-file").value = "";
+    document.getElementById("shop-banner-preview-wrap").classList.add("hidden");
+    document.getElementById("shop-form-title").textContent = "+ \u0928\u0908 \u0936\u0949\u092A \u091C\u094B\u0921\u093C\u0947\u0902 (Add New Shop)";
+    document.getElementById("btn-save-shop").textContent = "+ Save Shop";
+    if (hideDrawer) document.getElementById("shop-form-panel").classList.add("hidden");
+  }
+
+  document.getElementById("btn-open-add-shop").onclick = () => {
+    closeAllActionMenus();
+    resetShopForm(false);
+    document.getElementById("shop-form-panel").classList.remove("hidden");
+    document.getElementById("new-shop-name").focus();
+  };
+  document.getElementById("btn-close-shop-form").onclick = () => resetShopForm(true);
+  document.getElementById("btn-cancel-shop-edit").onclick = () => resetShopForm(true);
+
+  function renderManualShopWarningBanner() {
+    const banner = document.getElementById("manual-shop-warning-banner");
+    if (!banner) return;
+    const overridden = adminShops
+      .map(s => ({ shop: s, st: evaluateShopStatus(s) }))
+      .filter(x => x.st.isManualOverride);
+    if (!overridden.length) {
+      banner.classList.add("hidden");
+      banner.innerHTML = "";
       return;
     }
+    banner.innerHTML = overridden.map(({ shop, st }) => `
+      <div class="manual-warn-row">
+        <div>
+          \u26A0\uFE0F <strong>${esc(shop.name)}</strong> \u0905\u092D\u0940 <strong>${esc(st.badgeText)}</strong> \u092E\u094B\u0921 \u092E\u0947\u0902 \u0939\u0948 (\u0911\u091F\u094B \u091F\u093E\u0907\u092E\u0930 \u0930\u0941\u0915\u093E \u0939\u0941\u0906 \u0939\u0948)
+        </div>
+        <button type="button" class="btn btn-sm btn-green" onclick="window.setShopScheduleMode('${shop.id}', 'auto')">\uD83D\uDD04 \u0935\u093E\u092A\u0938 Auto \u0915\u0930\u0947\u0902</button>
+      </div>`).join("");
+    banner.classList.remove("hidden");
+  }
+
+  function renderAdminShopsList() {
+    const listBox = document.getElementById("admin-shops-list");
+    if (!listBox) return;
+    if (!adminShops.length) {
+      listBox.innerHTML = `<p style="color:var(--muted);">\u0905\u092D\u0940 \u0915\u094B\u0908 \u0936\u0949\u092A \u0928\u0939\u0940\u0902 \u092C\u0928\u093E\u0908 \u0917\u0908 \u0939\u0948\u0964 \u090A\u092A\u0930 <strong>+ Add New Shop</strong> \u0926\u092C\u093E\u0915\u0930 \u092A\u0939\u0932\u0940 \u0936\u0949\u092A \u091C\u094B\u0921\u093C\u0947\u0902\u0964</p>`;
+      return;
+    }
+
     listBox.innerHTML = adminShops.map(s => {
-      const isOpen = s.isOpen !== false;
-      return `
-        <div class="item-row">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
-            <div style="display:flex; gap:10px; align-items:center;">
-              ${s.bannerBase64 ? `<img src="${s.bannerBase64}" style="width:76px; height:44px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" />` : ""}
+      const st = evaluateShopStatus(s);
+      const timingTxt = getShopTimingText(s);
+      const menuId = `shop-menu-${s.id}`;
+      const autoKey = /farm|egg|chicken|desi/i.test(s.name || "") ? "farm" : "momo";
+      const tKey = (s.bannerTheme && THEME_GRADIENTS[s.bannerTheme]) ? s.bannerTheme : autoKey;
+      const theme = THEME_GRADIENTS[tKey];
+
+      const bannerHtml = s.bannerBase64
+        ? `<div class="admin-shop-banner-wrap">
+            <img src="${s.bannerBase64}" class="admin-shop-banner-img" alt="${esc(s.name)}" />
+            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.62), rgba(0,0,0,0.1)); display:flex; align-items:flex-end; padding:10px 14px;">
+              <div style="color:#fff; font-weight:900; font-size:18px; text-shadow:0 2px 6px rgba(0,0,0,0.45);">${esc(s.name)}</div>
+            </div>
+            <span class="shop-badge-overlay" style="background:${st.overlayBg}; color:${st.overlayColor};">${esc(st.badgeText)}</span>
+          </div>`
+        : `<div class="admin-shop-banner-wrap">
+            <div class="admin-shop-banner-fallback" style="background:${theme.bg};">
               <div>
-                <strong>\uD83C\uDFEA ${esc(s.name)}</strong> <span class="badge ${isOpen ? "badge-green" : "badge-red"}">${isOpen ? "OPEN" : "CLOSED"}</span>
-                ${s.description ? `<div style="font-size:12px; color:#374151; margin-top:4px; white-space:pre-line;">${esc(s.description)}</div>` : ""}
-                <div style="font-size:12px; color:var(--muted); margin-top:4px;">${s.location ? `\uD83D\uDCCD ${esc(s.location)}` : ""} ${s.timing ? ` \u2022 \uD83D\uDD52 ${esc(s.timing)}` : ""}</div>
+                <div style="font-size:20px; font-weight:900; text-shadow:0 2px 6px rgba(0,0,0,0.28);">${esc(s.name)}</div>
+                ${timingTxt ? `<div style="font-size:11.5px; opacity:0.92; margin-top:4px;">\uD83D\uDD52 ${esc(timingTxt)}</div>` : ""}
+              </div>
+              <div style="font-size:44px; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.25));">${theme.icon}</div>
+              <span class="shop-badge-overlay" style="background:${st.overlayBg}; color:${st.overlayColor};">${esc(st.badgeText)}</span>
+            </div>
+          </div>`;
+
+      return `
+        <div class="admin-shop-card" style="${st.isOpen ? "" : "opacity:0.86;"}">
+          ${bannerHtml}
+          <div class="admin-shop-card-body">
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+                <strong style="font-size:15px;">\uD83C\uDFEA ${esc(s.name)}</strong>
+                <span class="badge ${st.badgeClass}">${esc(st.badgeText)}</span>
+              </div>
+              ${s.description ? `<div style="font-size:12px; color:#374151; margin-top:4px; white-space:pre-line;">${esc(s.description)}</div>` : ""}
+              <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+                ${s.location ? `\uD83D\uDCCD ${esc(s.location)}` : ""}${s.location && timingTxt ? " \u2022 " : ""}${timingTxt ? `\uD83D\uDD52 ${esc(timingTxt)}` : ""}
               </div>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-sm ${isOpen ? "btn-amber" : "btn-green"}" onclick="window.toggleShopOpen('${s.id}', ${isOpen})">${isOpen ? "Set Closed" : "Set Open"}</button>
-              <button class="btn btn-sm btn-gray" onclick="window.editShop('${s.id}')">Edit</button>
-              <button class="btn btn-sm" onclick="window.delShop('${s.id}')">Delete</button>
+            <div class="admin-more-wrap">
+              <button type="button" class="admin-more-btn" onclick="window.toggleAdminMenu('${menuId}', event)" aria-label="Shop Actions">\u22EE</button>
+              <div id="${menuId}" class="admin-dropdown-menu hidden" style="min-width:210px;">
+                <button type="button" onclick="window.editShop('${s.id}')">\u270F\uFE0F Edit Shop</button>
+                <button type="button" class="menu-toggle-opt" style="color:#1d4ed8;" onclick="window.setShopScheduleMode('${s.id}', 'auto')">\uD83D\uDD04 Auto (\u091F\u093E\u0907\u092E \u0915\u0947 \u0905\u0928\u0941\u0938\u093E\u0930)</button>
+                <button type="button" class="menu-toggle-opt" style="color:#b45309;" onclick="window.setShopScheduleMode('${s.id}', 'today_closed')">\uD83C\uDF19 \u0906\u091C \u0915\u0947 \u0932\u093F\u090F \u092C\u0902\u0926</button>
+                <button type="button" class="menu-toggle-opt" style="color:#15803d;" onclick="window.setShopScheduleMode('${s.id}', 'manual_open')">\uD83D\uDFE2 Manual Open (\u092B\u094B\u0930\u094D\u0938 \u0913\u092A\u0928)</button>
+                <button type="button" class="menu-toggle-opt" style="color:#b91c1c;" onclick="window.setShopScheduleMode('${s.id}', 'manual_closed')">\uD83D\uDD34 Manual Closed (\u091B\u0941\u091F\u094D\u091F\u0940)</button>
+                <button type="button" class="menu-del-opt" onclick="window.delShop('${s.id}')">\uD83D\uDDD1\uFE0F Delete Shop</button>
+              </div>
             </div>
           </div>
         </div>`;
     }).join("");
-    dropSel.innerHTML = `<option value="">-- \u0936\u0949\u092A \u091A\u0941\u0928\u0947\u0902 (Select Shop) --</option>` + adminShops.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
-    if (prevVal && adminShops.some(s => s.id === prevVal)) dropSel.value = prevVal;
+  }
+
+  async function loadShops() {
+    const snap = await getDocs(collection(db, "shops"));
+    adminShops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const countBadge = document.getElementById("shops-count-badge");
+    if (countBadge) countBadge.textContent = adminShops.length;
+
+    const prodFormShopSel = document.getElementById("prod-shop-select");
+    const prodFilterSel = document.getElementById("prod-shop-filter");
     const offerShopSel = document.getElementById("offer-shop-filter");
-    if (offerShopSel) {
-      const prevOff = offerShopSel.value || "all";
-      offerShopSel.innerHTML = `<option value="all">-- \u0938\u092D\u0940 \u0936\u0949\u092A\u094D\u0938 (All Shops) --</option>` + adminShops.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
-      if (prevOff === "all" || adminShops.some(s => s.id === prevOff)) offerShopSel.value = prevOff;
+
+    const prevFormVal = prodFormShopSel.value;
+    const prevProdFilter = prodFilterSel.value || "all";
+    const prevOffFilter = offerShopSel.value || "all";
+
+    renderAdminShopsList();
+    renderManualShopWarningBanner();
+
+    if (!adminShops.length) {
+      prodFormShopSel.innerHTML = `<option value="">-- \u092A\u0939\u0932\u0947 \u0936\u0949\u092A \u092C\u0928\u093E\u090F\u0901 --</option>`;
+      prodFilterSel.innerHTML = `<option value="all">-- \u0938\u092D\u0940 \u0936\u0949\u092A\u094D\u0938 (All Shops) --</option>`;
+      offerShopSel.innerHTML = `<option value="all">-- \u0938\u092D\u0940 \u0936\u0949\u092A\u094D\u0938 (All Shops) --</option>`;
+      return;
     }
+
+    const optsHtml = adminShops.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+    prodFormShopSel.innerHTML = `<option value="">-- \u0936\u0949\u092A \u091A\u0941\u0928\u0947\u0902 (Select Shop) --</option>` + optsHtml;
+    if (prevFormVal && adminShops.some(s => s.id === prevFormVal)) prodFormShopSel.value = prevFormVal;
+
+    prodFilterSel.innerHTML = `<option value="all">-- \u0938\u092D\u0940 \u0936\u0949\u092A\u094D\u0938 (All Shops) --</option>` + optsHtml;
+    if (prevProdFilter === "all" || adminShops.some(s => s.id === prevProdFilter)) prodFilterSel.value = prevProdFilter;
+
+    offerShopSel.innerHTML = `<option value="all">-- \u0938\u092D\u0940 \u0936\u0949\u092A\u094D\u0938 (All Shops) --</option>` + optsHtml;
+    if (prevOffFilter === "all" || adminShops.some(s => s.id === prevOffFilter)) offerShopSel.value = prevOffFilter;
   }
 
   document.getElementById("btn-save-shop").onclick = async () => {
     const editId = document.getElementById("edit-shop-id").value;
     const name = document.getElementById("new-shop-name").value.trim();
     const location = document.getElementById("new-shop-location").value.trim();
-    const timing = document.getElementById("new-shop-timing").value.trim();
+    const openTime = document.getElementById("new-shop-open-time").value || "";
+    const closeTime = document.getElementById("new-shop-close-time").value || "";
+    const scheduleMode = document.getElementById("new-shop-mode").value || "auto";
     const description = document.getElementById("new-shop-desc").value.trim();
-    const isOpen = document.getElementById("new-shop-status").value === "open";
     const bannerTheme = document.getElementById("new-shop-theme").value || "auto";
     if (!name) {
-      document.getElementById("shop-msg").innerHTML = `<span style="color:var(--primary); font-weight:700; font-size:12px;">\u0915\u0943\u092A\u092F\u093E \u0936\u0949\u092A \u0915\u093E \u0928\u093E\u092E \u091C\u093C\u0930\u0942\u0930 \u0932\u093F\u0916\u0947\u0902\u0964</span>`;
+      document.getElementById("shop-msg").innerHTML = `<div class="alert-box">\u0915\u0943\u092A\u092F\u093E \u0936\u0949\u092A \u0915\u093E \u0928\u093E\u092E \u091C\u093C\u0930\u0942\u0930 \u0932\u093F\u0916\u0947\u0902\u0964</div>`;
       return;
     }
+    const timing = (openTime && closeTime) ? `${formatTime12h(openTime)} \u2013 ${formatTime12h(closeTime)}` : "";
+    const closedUntilMs = scheduleMode === "today_closed" ? getNextOpeningAfterTodayMs(openTime) : null;
+    const previewSt = evaluateShopStatus({ openTime, closeTime, scheduleMode, closedUntilMs, isOpen: true });
+
     const payload = {
-      name, location, timing, description, isOpen,
-      bannerTheme,
+      name, location, timing, openTime, closeTime,
+      scheduleMode, closedUntilMs,
+      isOpen: previewSt.isOpen,
+      description, bannerTheme,
       bannerBase64: currentShopBannerBase64 || null,
       updatedAt: serverTimestamp()
     };
     if (editId) {
       const oldShop = adminShops.find(x => x.id === editId);
       await updateDoc(doc(db, "shops", editId), payload);
-      // If shop name changed, update shopName on all its products too
       if (oldShop && oldShop.name !== name) {
         const pSnap = await getDocs(collection(db, "products"));
         const toRename = pSnap.docs.filter(d => d.data().shopId === editId);
@@ -915,33 +1735,24 @@
     } else {
       await addDoc(collection(db, "shops"), { ...payload, createdAt: serverTimestamp() });
     }
-    document.getElementById("shop-msg").innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">\u2714 "${esc(name)}" \u0938\u0947\u0935 \u0939\u094B \u0917\u0908!</span>`;
-    resetShopForm(); await loadShops(); await loadProducts(); loadOffers();
+    document.getElementById("shop-msg").innerHTML = `<div class="success-box" style="margin:0;">\u2714 "${esc(name)}" \u0938\u0947\u0935 \u0939\u094B \u0917\u0908!</div>`;
+    resetShopForm(true);
+    await loadShops();
+    await loadProducts();
   };
-  function resetShopForm() {
-    document.getElementById("edit-shop-id").value = "";
-    document.getElementById("new-shop-name").value = "";
-    document.getElementById("new-shop-location").value = "";
-    document.getElementById("new-shop-timing").value = "";
-    document.getElementById("new-shop-desc").value = "";
-    document.getElementById("new-shop-status").value = "open";
-    document.getElementById("new-shop-theme").value = "auto";
-    currentShopBannerBase64 = "";
-    document.getElementById("shop-banner-file").value = "";
-    document.getElementById("shop-banner-preview-wrap").classList.add("hidden");
-    document.getElementById("btn-save-shop").textContent = "+ Create Shop";
-    document.getElementById("btn-cancel-shop-edit").classList.add("hidden");
-  }
-  document.getElementById("btn-cancel-shop-edit").onclick = resetShopForm;
+
   window.editShop = (id) => {
+    closeAllActionMenus();
     const s = adminShops.find(x => x.id === id);
     if (!s) return;
     document.getElementById("edit-shop-id").value = s.id;
     document.getElementById("new-shop-name").value = s.name || "";
     document.getElementById("new-shop-location").value = s.location || "";
-    document.getElementById("new-shop-timing").value = s.timing || "";
+    document.getElementById("new-shop-open-time").value = s.openTime || "16:00";
+    document.getElementById("new-shop-close-time").value = s.closeTime || "22:00";
+    const curMode = s.scheduleMode || (s.isOpen === false ? "manual_closed" : "auto");
+    document.getElementById("new-shop-mode").value = curMode;
     document.getElementById("new-shop-desc").value = s.description || "";
-    document.getElementById("new-shop-status").value = s.isOpen === false ? "closed" : "open";
     document.getElementById("new-shop-theme").value = s.bannerTheme || "auto";
     currentShopBannerBase64 = s.bannerBase64 || "";
     if (currentShopBannerBase64) {
@@ -951,44 +1762,111 @@
     } else {
       document.getElementById("shop-banner-preview-wrap").classList.add("hidden");
     }
+    document.getElementById("shop-form-title").textContent = `\u270F\uFE0F \u0936\u0949\u092A \u090F\u0921\u093F\u091F \u0915\u0930\u0947\u0902: ${s.name || ""}`;
     document.getElementById("btn-save-shop").textContent = "Update Shop";
-    document.getElementById("btn-cancel-shop-edit").classList.remove("hidden");
+    document.getElementById("shop-form-panel").classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  window.toggleShopOpen = async (id, cur) => { await updateDoc(doc(db, "shops", id), { isOpen: !cur }); await loadShops(); };
+
+  window.setShopScheduleMode = async (id, mode) => {
+    closeAllActionMenus();
+    const s = adminShops.find(x => x.id === id);
+    if (!s) return;
+    const closedUntilMs = mode === "today_closed" ? getNextOpeningAfterTodayMs(s.openTime) : null;
+    const nextSt = evaluateShopStatus({ ...s, scheduleMode: mode, closedUntilMs, isOpen: true });
+    await updateDoc(doc(db, "shops", id), {
+      scheduleMode: mode,
+      closedUntilMs,
+      isOpen: nextSt.isOpen,
+      updatedAt: serverTimestamp()
+    });
+    s.scheduleMode = mode;
+    s.closedUntilMs = closedUntilMs;
+    s.isOpen = nextSt.isOpen;
+    renderAdminShopsList();
+    renderManualShopWarningBanner();
+    const shopMsg = document.getElementById("shop-msg");
+    if (shopMsg) {
+      shopMsg.innerHTML = `<div class="success-box" style="margin:0;">\u2714 <strong>${esc(s.name)}</strong> \u0915\u093E \u092E\u094B\u0921 \u092C\u0926\u0932\u0915\u0930 <strong>${esc(nextSt.badgeText)}</strong> \u0915\u0930 \u0926\u093F\u092F\u093E \u0917\u092F\u093E\u0964</div>`;
+    }
+  };
+
   window.delShop = async (id) => {
+    closeAllActionMenus();
     const pSnap = await getDocs(collection(db, "products"));
     const shopProds = pSnap.docs.filter(d => d.data().shopId === id);
     const count = shopProds.length;
-    if (!confirm(count > 0 ? `\u0907\u0938 \u0936\u0949\u092A \u092E\u0947\u0902 ${count} \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F\u094D\u0938 \u092E\u094C\u091C\u0942\u0926 \u0939\u0948\u0902! \u0936\u0949\u092A \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u0947 \u092A\u0930 \u0907\u0938\u0915\u0947 \u0938\u092D\u0940 ${count} \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F\u094D\u0938 \u092D\u0940 \u0921\u093F\u0932\u0940\u091F \u0939\u094B \u091C\u093E\u090F\u0901\u0917\u0947\u0964 \u0915\u094D\u092F\u093E \u0906\u092A \u0935\u093E\u0915\u0908 \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902?` : "\u0936\u0949\u092A \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0947\u0902?")) return;
-    // Cascade delete all products of this shop in safe 400-doc batches
+    if (!confirm(count > 0 ? `\u0907\u0938 \u0936\u0949\u092A \u092E\u0947\u0902 ${count} \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F\u094D\u0938 \u092E\u094C\u091C\u0942\u0926 \u0939\u0948\u0902! \u0936\u0949\u092A \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u0947 \u092A\u0930 \u0907\u0938\u0915\u0947 \u0938\u092D\u0940 ${count} \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F\u094D\u0938 \u092D\u0940 \u0921\u093F\u0932\u0940\u091F \u0939\u094B \u091C\u093E\u090F\u0901\u0917\u0947\u0964 \u0915\u094D\u092F\u093E \u0906\u092A \u0935\u093E\u0915\u0908 \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902?` : "\u0915\u094D\u092F\u093E \u0906\u092A \u092F\u0939 \u0936\u0949\u092A \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902?")) return;
     for (let i = 0; i < shopProds.length; i += 400) {
       const batch = writeBatch(db);
       shopProds.slice(i, i + 400).forEach(pd => batch.delete(pd.ref));
       await batch.commit();
     }
     await deleteDoc(doc(db, "shops", id));
-    await loadShops(); await loadProducts(); await loadOffers();
+    await loadShops();
+    await loadProducts();
   };
 
-  // PRODUCTS
-  let currentShopProducts = [];
-  document.getElementById("prod-shop-select").addEventListener("change", () => { resetProdForm(); loadProducts(); });
+  // ============================================
+  // PRODUCTS & MENU (v27 Point #9 + Point #10)
+  // ============================================
+  function resetProdForm(hideDrawer = false) {
+    document.getElementById("edit-prod-id").value = "";
+    document.getElementById("prod-name").value = "";
+    document.getElementById("prod-price").value = "";
+    document.getElementById("prod-cat").value = "veg";
+    document.getElementById("prod-desc").value = "";
+    currentProdImgBase64 = "";
+    document.getElementById("prod-image-file").value = "";
+    document.getElementById("prod-image-preview-wrap").classList.add("hidden");
+    document.getElementById("prod-form-title").textContent = "+ \u0928\u092F\u093E \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u091C\u094B\u0921\u093C\u0947\u0902 (Add New Product)";
+    document.getElementById("btn-add-prod").textContent = "+ Save Product";
+    if (hideDrawer) document.getElementById("prod-form-panel").classList.add("hidden");
+  }
+
+  document.getElementById("btn-open-add-prod").onclick = () => {
+    closeAllActionMenus();
+    resetProdForm(false);
+    const filterVal = document.getElementById("prod-shop-filter").value;
+    if (filterVal && filterVal !== "all") {
+      document.getElementById("prod-shop-select").value = filterVal;
+    } else if (adminShops.length === 1) {
+      document.getElementById("prod-shop-select").value = adminShops[0].id;
+    }
+    document.getElementById("prod-form-panel").classList.remove("hidden");
+    document.getElementById("prod-name").focus();
+  };
+  document.getElementById("btn-close-prod-form").onclick = () => resetProdForm(true);
+  document.getElementById("btn-cancel-prod-edit").onclick = () => resetProdForm(true);
+  document.getElementById("prod-shop-filter").addEventListener("change", renderProductsList);
+
   async function loadProducts() {
-    const selectedShopId = document.getElementById("prod-shop-select").value;
+    const snap = await getDocs(collection(db, "products"));
+    allAdminProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderProductsList();
+    renderOffersList();
+  }
+
+  function renderProductsList() {
+    const selectedShopId = document.getElementById("prod-shop-filter").value || "all";
     const box = document.getElementById("admin-products-list");
     const titleEl = document.getElementById("selected-shop-products-title");
     const selectedShop = adminShops.find(s => s.id === selectedShopId);
-    if (!selectedShopId) {
-      titleEl.textContent = "Products in Selected Shop";
-      box.innerHTML = `<p style="color:var(--muted);">\u090A\u092A\u0930 \u0921\u094D\u0930\u0949\u092A\u0921\u093E\u0909\u0928 \u0938\u0947 \u0936\u0949\u092A \u091A\u0941\u0928\u0947\u0902\u0964</p>`;
+
+    const list = selectedShopId === "all"
+      ? allAdminProducts
+      : allAdminProducts.filter(p => p.shopId === selectedShopId);
+
+    titleEl.textContent = selectedShopId === "all"
+      ? `\u0938\u092D\u0940 \u0936\u0949\u092A\u094D\u0938 \u0915\u0947 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F\u094D\u0938 (${list.length})`
+      : `${selectedShop ? selectedShop.name : ""} \u0915\u0947 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F\u094D\u0938 (${list.length})`;
+
+    if (!list.length) {
+      box.innerHTML = `<p style="color:var(--muted);">\u0915\u094B\u0908 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0928\u0939\u0940\u0902 \u092E\u093F\u0932\u093E\u0964 \u0928\u092F\u093E \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u091C\u094B\u0921\u093C\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u090A\u092A\u0930 <strong>+ Add New Product</strong> \u0926\u092C\u093E\u090F\u0901\u0964</p>`;
       return;
     }
-    titleEl.textContent = `Products in: ${selectedShop ? selectedShop.name : ""}`;
-    const snap = await getDocs(collection(db, "products"));
-    currentShopProducts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.shopId === selectedShopId);
-    if (!currentShopProducts.length) { box.innerHTML = `<p style="color:var(--muted);">\u0907\u0938 \u0936\u0949\u092A \u092E\u0947\u0902 \u0905\u092D\u0940 \u0915\u094B\u0908 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`; return; }
-    box.innerHTML = currentShopProducts.map(p => {
+
+    box.innerHTML = list.map(p => {
       const inStock = p.available !== false;
       const ordCount = Number(p.orderCount || 0);
       const realCnt = Number(p.ratingCount || 0);
@@ -999,27 +1877,39 @@
       const custDisp = hasOverride
         ? `\u2B50 ${ovVal} (${ovCnt !== "" ? ovCnt : realCnt}) <span class="badge badge-amber">Custom</span>`
         : (realAvg ? `\u2B50 ${realAvg} (${realCnt}) <span class="badge badge-green">Auto</span>` : `<span style="color:var(--muted);">\u0915\u094B\u0908 \u0930\u0947\u091F\u093F\u0902\u0917 \u0928\u0939\u0940\u0902</span>`);
+      const menuId = `prod-menu-${p.id}`;
+      const shopLabel = p.shopName || (adminShops.find(s => s.id === p.shopId)?.name) || "";
+
       return `
         <div class="item-row">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div style="display:flex; gap:10px; align-items:center;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+            <div style="display:flex; gap:10px; align-items:flex-start; flex:1; min-width:0;">
               ${p.imageBase64 ? `<img src="${p.imageBase64}" class="prod-thumb-sm" />` : ""}
-              <div>
-                <strong>${esc(p.name)}</strong> \u2014 ${Number(p.offerPercent) > 0 ? `<span style="text-decoration:line-through; color:#6b7280; font-size:12px;">\u20B9${p.mrp}</span> <strong>\u20B9${p.price}</strong> <span class="badge badge-red">${p.offerPercent}% OFF</span>` : `\u20B9${p.price}`}
-                <span class="badge badge-blue">${esc(p.category)}</span>
-                <span class="badge ${inStock ? "badge-green" : "badge-red"}">${inStock ? "In Stock" : "Out of Stock"}</span>
-                ${p.description ? `<div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${esc(p.description)}</div>` : ""}
+              <div style="min-width:0;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
+                  <strong>${esc(p.name)}</strong>
+                  <span>\u2014 ${Number(p.offerPercent) > 0 ? `<span style="text-decoration:line-through; color:#6b7280; font-size:12px;">\u20B9${p.mrp}</span> <strong>\u20B9${p.price}</strong> <span class="badge badge-red">${p.offerPercent}% OFF</span>` : `<strong>\u20B9${p.price}</strong>`}</span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:4px;">
+                  ${shopLabel ? `<span class="badge" style="background:#f3f4f6; color:#374151;">\uD83C\uDFEA ${esc(shopLabel)}</span>` : ""}
+                  <span class="badge badge-blue">${esc(p.category)}</span>
+                  <span class="badge ${inStock ? "badge-green" : "badge-red"}">${inStock ? "In Stock" : "Out of Stock"}</span>
+                </div>
+                ${p.description ? `<div style="font-size:11.5px; color:var(--muted); margin-top:3px;">${esc(p.description)}</div>` : ""}
                 <div style="font-size:12px; margin-top:5px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-                  <span>\uD83D\uDCE6 <strong>${ordCount} \u092C\u093E\u0930 \u0911\u0930\u094D\u0921\u0930 \u0939\u0941\u0906</strong></span>
-                  <span>\u2B50 \u0905\u0938\u0932\u0940 \u0930\u0947\u091F\u093F\u0902\u0917 (Original): <strong>${realAvg ? `${realAvg} \u2605 (${realCnt} \u0930\u093F\u0935\u094D\u092F\u0942)` : "\u0905\u092D\u0940 \u0915\u094B\u0908 \u0930\u093F\u0935\u094D\u092F\u0942 \u0928\u0939\u0940\u0902"}</strong></span>
-                  <span>\uD83D\uDC41\uFE0F \u0915\u0938\u094D\u091F\u092E\u0930 \u0915\u094B \u0926\u093F\u0916 \u0930\u0939\u093E: ${custDisp}</span>
+                  <span>\uD83D\uDCE6 <strong>${ordCount} \u092C\u093E\u0930 \u0911\u0930\u094D\u0921\u0930</strong></span>
+                  <span>\u2B50 \u0905\u0938\u0932\u0940: <strong>${realAvg ? `${realAvg} \u2605 (${realCnt})` : "\u0915\u094B\u0908 \u0930\u093F\u0935\u094D\u092F\u0942 \u0928\u0939\u0940\u0902"}</strong></span>
+                  <span>\uD83D\uDC41\uFE0F \u0915\u0938\u094D\u091F\u092E\u0930 \u0935\u094D\u092F\u0942: ${custDisp}</span>
                 </div>
               </div>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-sm ${inStock ? "btn-amber" : "btn-green"}" onclick="window.toggleProdStock('${p.id}', ${inStock})">${inStock ? "Mark Out of Stock" : "Mark In Stock"}</button>
-              <button class="btn btn-sm btn-gray" onclick="window.editProd('${p.id}')">Edit</button>
-              <button class="btn btn-sm" onclick="window.delProd('${p.id}')">Delete</button>
+            <div class="admin-more-wrap">
+              <button type="button" class="admin-more-btn" onclick="window.toggleAdminMenu('${menuId}', event)" aria-label="Product Actions">\u22EE</button>
+              <div id="${menuId}" class="admin-dropdown-menu hidden">
+                <button type="button" onclick="window.editProd('${p.id}')">\u270F\uFE0F Edit Product</button>
+                <button type="button" class="menu-toggle-opt" onclick="window.toggleProdStock('${p.id}', ${inStock})">${inStock ? "\u23F8\uFE0F Mark Out of Stock" : "\u2705 Mark In Stock"}</button>
+                <button type="button" class="menu-del-opt" onclick="window.delProd('${p.id}')">\uD83D\uDDD1\uFE0F Delete Product</button>
+              </div>
             </div>
           </div>
           <div class="rating-override-bar">
@@ -1036,20 +1926,30 @@
   document.getElementById("btn-add-prod").onclick = async () => {
     const selectedShopId = document.getElementById("prod-shop-select").value;
     const msg = document.getElementById("prod-msg");
-    if (!selectedShopId) { msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">\u092A\u0939\u0932\u0947 \u0936\u0949\u092A \u091A\u0941\u0928\u0947\u0902\u0964</span>`; return; }
+    if (!selectedShopId) {
+      msg.innerHTML = `<div class="alert-box">\u0915\u0943\u092A\u092F\u093E \u092A\u0939\u0932\u0947 \u0936\u0949\u092A \u091A\u0941\u0928\u0947\u0902\u0964</div>`;
+      return;
+    }
     const editId = document.getElementById("edit-prod-id").value;
     const name = document.getElementById("prod-name").value.trim();
     const price = Number(document.getElementById("prod-price").value);
     const category = document.getElementById("prod-cat").value;
     const description = document.getElementById("prod-desc").value.trim();
-    if (!name || !price) { msg.innerHTML = `<span style="color:var(--primary); font-size:12px;">\u0928\u093E\u092E \u0914\u0930 \u0915\u0940\u092E\u0924 \u0932\u093F\u0916\u0947\u0902\u0964</span>`; return; }
+    if (!name || !price || price <= 0) {
+      msg.innerHTML = `<div class="alert-box">\u0915\u0943\u092A\u092F\u093E \u0938\u0939\u0940 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0928\u093E\u092E \u0914\u0930 \u0915\u0940\u092E\u0924 \u0932\u093F\u0916\u0947\u0902\u0964</div>`;
+      return;
+    }
     const shopObj = adminShops.find(s => s.id === selectedShopId);
-    const payload = { name, category, description, imageBase64: currentProdImgBase64 || null };
+    const payload = {
+      name, category, description,
+      shopId: selectedShopId,
+      shopName: shopObj ? shopObj.name : "",
+      imageBase64: currentProdImgBase64 || null
+    };
     if (editId) {
-      const existing = currentShopProducts.find(x => x.id === editId);
+      const existing = allAdminProducts.find(x => x.id === editId);
       const curOff = Number(existing?.offerPercent || 0);
       if (curOff > 0) {
-        // Keep offer intact; treat entered value as new MRP and recalculate discounted selling price
         payload.mrp = price;
         payload.offerPercent = curOff;
         payload.price = Math.round(price * (1 - curOff / 100));
@@ -1060,46 +1960,57 @@
       }
       await updateDoc(doc(db, "products", editId), payload);
     } else {
-      await addDoc(collection(db, "products"), { ...payload, mrp: price, offerPercent: 0, price, available: true, orderCount: 0, ratingSum: 0, ratingCount: 0, overrideRating: null, overrideRatingCount: null, shopId: selectedShopId, shopName: shopObj ? shopObj.name : "" });
+      await addDoc(collection(db, "products"), {
+        ...payload, mrp: price, offerPercent: 0, price,
+        available: true, orderCount: 0, ratingSum: 0, ratingCount: 0,
+        overrideRating: null, overrideRatingCount: null
+      });
     }
-    msg.innerHTML = `<span style="color:var(--green); font-weight:700; font-size:12px;">\u2714 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F "${esc(name)}" \u0938\u0947\u0935 \u0939\u094B \u0917\u092F\u093E!</span>`;
-    resetProdForm(); await loadProducts(); loadOffers();
+    msg.innerHTML = `<div class="success-box" style="margin:0;">\u2714 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F "${esc(name)}" \u0938\u0947\u0935 \u0939\u094B \u0917\u092F\u093E!</div>`;
+    resetProdForm(true);
+    await loadProducts();
   };
-  function resetProdForm() {
-    document.getElementById("edit-prod-id").value = "";
-    document.getElementById("prod-name").value = "";
-    document.getElementById("prod-price").value = "";
-    document.getElementById("prod-desc").value = "";
-    currentProdImgBase64 = "";
-    document.getElementById("prod-image-file").value = "";
-    document.getElementById("prod-image-preview-wrap").classList.add("hidden");
-    document.getElementById("btn-add-prod").textContent = "+ Add Product to Selected Shop";
-    document.getElementById("btn-cancel-prod-edit").classList.add("hidden");
-  }
-  document.getElementById("btn-cancel-prod-edit").onclick = resetProdForm;
+
   window.editProd = (id) => {
-    const p = currentShopProducts.find(x => x.id === id);
+    closeAllActionMenus();
+    const p = allAdminProducts.find(x => x.id === id);
     if (!p) return;
     document.getElementById("edit-prod-id").value = p.id;
-    document.getElementById("prod-name").value = p.name;
-    document.getElementById("prod-price").value = Number(p.mrp || p.price);
-    document.getElementById("prod-cat").value = p.category;
+    document.getElementById("prod-shop-select").value = p.shopId || "";
+    document.getElementById("prod-name").value = p.name || "";
+    document.getElementById("prod-price").value = Number(p.mrp || p.price || 0);
+    document.getElementById("prod-cat").value = p.category || "veg";
     document.getElementById("prod-desc").value = p.description || "";
     currentProdImgBase64 = p.imageBase64 || "";
     if (currentProdImgBase64) {
       document.getElementById("prod-image-preview").src = currentProdImgBase64;
       document.getElementById("prod-image-size").textContent = "Saved Image";
       document.getElementById("prod-image-preview-wrap").classList.remove("hidden");
-    } else document.getElementById("prod-image-preview-wrap").classList.add("hidden");
+    } else {
+      document.getElementById("prod-image-preview-wrap").classList.add("hidden");
+    }
+    document.getElementById("prod-form-title").textContent = `\u270F\uFE0F \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u090F\u0921\u093F\u091F \u0915\u0930\u0947\u0902: ${p.name || ""}`;
     document.getElementById("btn-add-prod").textContent = "Update Product";
-    document.getElementById("btn-cancel-prod-edit").classList.remove("hidden");
+    document.getElementById("prod-form-panel").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  window.toggleProdStock = async (id, cur) => { await updateDoc(doc(db, "products", id), { available: !cur }); loadProducts(); };
+
+  window.toggleProdStock = async (id, cur) => {
+    closeAllActionMenus();
+    await updateDoc(doc(db, "products", id), { available: !cur });
+    const target = allAdminProducts.find(x => x.id === id);
+    if (target) target.available = !cur;
+    renderProductsList();
+  };
+
   window.delProd = async (id) => {
+    closeAllActionMenus();
+    const target = allAdminProducts.find(x => x.id === id);
+    if (!confirm(`\u0915\u094D\u092F\u093E \u0906\u092A \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F "${target ? target.name : ""}" \u0915\u094B \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902?`)) return;
     await deleteDoc(doc(db, "products", id));
-    allOfferProducts = allOfferProducts.filter(x => x.id !== id);
+    allAdminProducts = allAdminProducts.filter(x => x.id !== id);
+    renderProductsList();
     renderOffersList();
-    loadProducts();
   };
 
   // ROADS & PINS
@@ -1113,17 +2024,22 @@
   }
   document.getElementById("btn-add-road").onclick = async () => {
     const name = document.getElementById("new-road-name").value.trim();
-    if (!name) return; await addDoc(collection(db, "roads"), { name }); document.getElementById("new-road-name").value = ""; loadRoadsAndPins();
+    if (!name) return;
+    await addDoc(collection(db, "roads"), { name });
+    document.getElementById("new-road-name").value = "";
+    loadRoadsAndPins();
   };
   document.getElementById("btn-add-pin").onclick = async () => {
     const pin = document.getElementById("new-pin").value.trim();
     if (!/^\d{6}$/.test(pin)) return alert("6 \u0905\u0902\u0915\u094B\u0902 \u0915\u093E \u092A\u093F\u0928 \u0915\u094B\u0921 \u0921\u093E\u0932\u0947\u0902\u0964");
-    await setDoc(doc(db, "serviceable_pincodes", pin), { active: true }); document.getElementById("new-pin").value = ""; loadRoadsAndPins();
+    await setDoc(doc(db, "serviceable_pincodes", pin), { active: true });
+    document.getElementById("new-pin").value = "";
+    loadRoadsAndPins();
   };
   window.delRoad = async (id) => { await deleteDoc(doc(db, "roads", id)); loadRoadsAndPins(); };
   window.delPin = async (pin) => { await deleteDoc(doc(db, "serviceable_pincodes", pin)); loadRoadsAndPins(); };
 
-  // SETTINGS
+  // SETTINGS & MAINTENANCE
   async function loadSettings() {
     const sDoc = await getDoc(doc(db, "settings", "store"));
     if (sDoc.exists()) {
@@ -1151,7 +2067,6 @@
     document.getElementById("settings-msg").innerHTML = `<span style="color:var(--green); font-weight:700;">\u2714 \u0938\u0947\u091F\u093F\u0902\u0917\u094D\u0938 \u0938\u0947\u0935 \u0939\u094B \u0917\u0908\u0902!</span>`;
   };
 
-  // MAINTENANCE: switch saves immediately
   async function saveMaintenance() {
     const on = document.getElementById("toggle-maintenance").checked;
     const msg = document.getElementById("maintenance-msg");
@@ -1166,91 +2081,138 @@
   document.getElementById("toggle-maintenance").onchange = saveMaintenance;
   document.getElementById("btn-save-maintenance").onclick = saveMaintenance;
 
-  // CREATE OFFERS (5% to 80%, step 5%, shop-wise filter, instant local state update)
-  const OFFER_PERCENTS = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80];
-  let activeOfferPct = 5;
-  let allOfferProducts = [];
-
-  function buildOfferSubTabs() {
-    const wrap = document.getElementById("offer-sub-tabs");
-    if (!wrap) return;
-    wrap.innerHTML = OFFER_PERCENTS.map(pct =>
-      `<button type="button" class="tab-btn ${pct === activeOfferPct ? 'active' : ''}" data-off="${pct}">${pct}% OFF</button>`
-    ).join("");
-    wrap.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        wrap.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeOfferPct = Number(btn.dataset.off);
-        renderOffersList();
-      });
-    });
-  }
-
+  // ============================================
+  // CREATE OFFERS (v27 Point #12: Compact Card + Per-Product Dropdown)
+  // ============================================
   document.getElementById("offer-shop-filter").addEventListener("change", renderOffersList);
+  document.getElementById("offer-status-filter").addEventListener("change", renderOffersList);
 
-  async function loadOffers() {
-    buildOfferSubTabs();
-    const snap = await getDocs(collection(db, "products"));
-    allOfferProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderOffersList();
+  function calcDiscountedPrice(mrp, pct) {
+    const m = Number(mrp) || 0;
+    const p = Number(pct) || 0;
+    return p > 0 ? Math.round(m * (1 - p / 100)) : m;
   }
 
   function renderOffersList() {
     const box = document.getElementById("admin-offers-list");
     const shopFilter = document.getElementById("offer-shop-filter").value || "all";
-    const list = shopFilter === "all" ? allOfferProducts : allOfferProducts.filter(p => p.shopId === shopFilter);
+    const statusFilter = document.getElementById("offer-status-filter").value || "all";
+
+    let list = shopFilter === "all"
+      ? allAdminProducts
+      : allAdminProducts.filter(p => p.shopId === shopFilter);
+
+    if (statusFilter === "active") {
+      list = list.filter(p => Number(p.offerPercent || 0) > 0);
+    } else if (statusFilter === "mrp") {
+      list = list.filter(p => Number(p.offerPercent || 0) === 0);
+    }
+
     if (!list.length) {
-      box.innerHTML = `<p style="color:var(--muted);">\u0907\u0938 \u0936\u0949\u092A \u092E\u0947\u0902 \u0905\u092D\u0940 \u0915\u094B\u0908 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`;
+      box.innerHTML = `<p style="color:var(--muted); font-size:13px;">\u0907\u0938 \u092B\u093C\u093F\u0932\u094D\u091F\u0930 \u092E\u0947\u0902 \u0915\u094B\u0908 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0928\u0939\u0940\u0902 \u092E\u093F\u0932\u093E\u0964</p>`;
       return;
     }
+
     box.innerHTML = list.map(p => {
       const mrp = Number(p.mrp || p.price || 0);
       const curOff = Number(p.offerPercent || 0);
-      const isInThisTab = curOff === activeOfferPct;
-      const previewPrice = Math.round(mrp * (1 - activeOfferPct / 100));
+      const sellingPrice = curOff > 0 ? calcDiscountedPrice(mrp, curOff) : mrp;
+      const shopLabel = p.shopName || (adminShops.find(s => s.id === p.shopId)?.name) || "Unknown Shop";
+
+      const badgeHtml = curOff > 0
+        ? `<span class="offer-badge-active" id="offer-badge-${p.id}">${curOff}% OFF \u2022 \u20B9${sellingPrice}</span>`
+        : `<span class="offer-badge-mrp" id="offer-badge-${p.id}">MRP \u092A\u0930</span>`;
+
+      const optionsHtml = [
+        `<option value="0" ${curOff === 0 ? "selected" : ""}>MRP \u092A\u0930 \u0932\u093E\u090F\u0901 (0%)</option>`,
+        ...OFFER_PERCENTS.map(pct => {
+          const discounted = calcDiscountedPrice(mrp, pct);
+          return `<option value="${pct}" ${curOff === pct ? "selected" : ""}>${pct}% OFF (\u20B9${discounted})</option>`;
+        })
+      ].join("");
+
+      const thumbHtml = p.imageBase64
+        ? `<img src="${p.imageBase64}" class="offer-prod-thumb" alt="${esc(p.name)}" />`
+        : `<div class="offer-prod-thumb-ph">\uD83E\uDD5F</div>`;
 
       return `
-        <div class="item-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <strong>${esc(p.name)}</strong> <span style="font-size:11px; color:var(--muted);">(${esc(p.shopName || "")})</span>
-            <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-              \u0905\u0938\u0932\u0940 MRP: <strong>\u20B9${mrp}</strong>
-              ${curOff > 0
-                ? ` | \u0905\u092D\u0940 \u0932\u093E\u0917\u0942: <span class="badge badge-red">${curOff}% OFF (\u20B9${p.price})</span>`
-                : ` | \u0905\u092D\u0940: <span class="badge badge-blue">MRP \u092A\u0930</span>`}
+        <div class="offer-compact-card" data-prod-id="${p.id}">
+          <div class="offer-card-left">
+            <div class="offer-left-flex">
+              ${thumbHtml}
+              <div style="min-width:0;">
+                <div class="offer-prod-name">${esc(p.name)}</div>
+                <div class="offer-shop-name">${esc(shopLabel)}</div>
+              </div>
             </div>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            ${isInThisTab
-              ? `<button class="btn btn-sm btn-gray" onclick="window.removeOffer('${p.id}', ${mrp})">\u2716 \u0911\u092B\u0930 \u0939\u091F\u093E\u090F\u0901 (MRP \u092A\u0930 \u0932\u093E\u090F\u0901)</button>`
-              : `<button class="btn btn-sm btn-green" onclick="window.assignOffer('${p.id}', ${mrp}, ${activeOfferPct})">+ ${activeOfferPct}% OFF \u0932\u0917\u093E\u090F\u0901 (\u20B9${previewPrice})</button>`}
+          <div class="offer-card-right">
+            <div class="offer-mrp-line">MRP: \u20B9${mrp}</div>
+            ${badgeHtml}
+            <select
+              class="offer-select-dd"
+              data-mrp="${mrp}"
+              data-prev="${curOff}"
+              onchange="window.changeProductOffer('${p.id}', this)"
+              aria-label="Select Offer"
+            >
+              ${optionsHtml}
+            </select>
           </div>
         </div>`;
     }).join("");
   }
 
-  window.assignOffer = async (prodId, mrp, pct) => {
-    const newPrice = Math.round(mrp * (1 - pct / 100));
-    await updateDoc(doc(db, "products", prodId), { mrp, offerPercent: pct, price: newPrice });
-    // Local update (no extra Firestore read!)
-    const target = allOfferProducts.find(x => x.id === prodId);
-    if (target) { target.mrp = mrp; target.offerPercent = pct; target.price = newPrice; }
-    renderOffersList();
-    loadProducts();
-  };
+  window.changeProductOffer = async (prodId, selectEl) => {
+    const newPct = Number(selectEl.value || 0);
+    const prevPct = Number(selectEl.dataset.prev || 0);
+    const mrp = Number(selectEl.dataset.mrp || 0);
+    const newPrice = calcDiscountedPrice(mrp, newPct);
+    const msgEl = document.getElementById("offers-msg");
 
-  window.removeOffer = async (prodId, mrp) => {
-    await updateDoc(doc(db, "products", prodId), { mrp, offerPercent: 0, price: mrp });
-    // Local update (no extra Firestore read!)
-    const target = allOfferProducts.find(x => x.id === prodId);
-    if (target) { target.mrp = mrp; target.offerPercent = 0; target.price = mrp; }
-    renderOffersList();
-    loadProducts();
+    selectEl.disabled = true;
+    try {
+      await updateDoc(doc(db, "products", prodId), {
+        mrp,
+        offerPercent: newPct,
+        price: newPrice
+      });
+
+      const target = allAdminProducts.find(x => x.id === prodId);
+      if (target) {
+        target.mrp = mrp;
+        target.offerPercent = newPct;
+        target.price = newPrice;
+      }
+
+      const badge = document.getElementById(`offer-badge-${prodId}`);
+      if (badge) {
+        if (newPct > 0) {
+          badge.className = "offer-badge-active";
+          badge.textContent = `${newPct}% OFF \u2022 \u20B9${newPrice}`;
+        } else {
+          badge.className = "offer-badge-mrp";
+          badge.textContent = "MRP \u092A\u0930";
+        }
+      }
+      selectEl.dataset.prev = String(newPct);
+      if (msgEl) {
+        msgEl.innerHTML = `<span style="color:var(--green); font-size:12px; font-weight:700;">\u2714 "${esc(target ? target.name : "Product")}" \u0905\u092A\u0921\u0947\u091F \u0939\u0941\u0906: ${newPct > 0 ? `${newPct}% OFF (\u20B9${newPrice})` : `MRP (\u20B9${mrp})`}</span>`;
+      }
+      renderProductsList();
+      // If status filter is active/mrp and item no longer matches, re-render list cleanly
+      if (document.getElementById("offer-status-filter").value !== "all") {
+        renderOffersList();
+      }
+    } catch (err) {
+      selectEl.value = String(prevPct);
+      if (msgEl) msgEl.innerHTML = `<div class="alert-box">\u0911\u092B\u093C\u0930 \u0905\u092A\u0921\u0947\u091F \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u093E: ${esc(err.message)}</div>`;
+    } finally {
+      selectEl.disabled = false;
+    }
   };
 
   // REVIEWS TAB, RATING OVERRIDE & STATS SYNC (v24)
-  let activeReviewFilter = "all";
   document.querySelectorAll("#review-filter-tabs .tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#review-filter-tabs .tab-btn").forEach(b => b.classList.remove("active"));
@@ -1260,10 +2222,143 @@
     });
   });
 
+  function updateReviewsTotalBadge() {
+    const revCount = allAdminOrders.filter(o => o.feedbackSubmitted && o.feedback).length;
+    const demCount = allAppFeedback.filter(f => f.type === "demand" || f.category === "demand").length;
+    const fbCount = allAppFeedback.filter(f => f.type !== "demand" && f.category !== "demand").length;
+    const totalEl = document.getElementById("reviews-count-badge");
+    const bOrd = document.getElementById("sub-badge-orders");
+    const bDem = document.getElementById("sub-badge-demands");
+    const bFb = document.getElementById("sub-badge-feedback");
+    if (totalEl) totalEl.textContent = revCount + demCount + fbCount;
+    if (bOrd) bOrd.textContent = revCount;
+    if (bDem) bDem.textContent = demCount;
+    if (bFb) bFb.textContent = fbCount;
+  }
+
+  function switchRfSubtab(sub) {
+    activeRfSubtab = sub;
+    document.querySelectorAll("#rf-subtabs .subtab-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.rfsub === sub);
+    });
+    ["orders", "demands", "feedback"].forEach(k => {
+      const p = document.getElementById(`rf-panel-${k}`);
+      if (p) p.classList.toggle("hidden", k !== sub);
+    });
+  }
+  document.querySelectorAll("#rf-subtabs .subtab-btn").forEach(b => {
+    b.addEventListener("click", () => switchRfSubtab(b.dataset.rfsub));
+  });
+  document.getElementById("demand-status-filter").addEventListener("change", renderAdminDemands);
+  document.getElementById("appfb-cat-filter").addEventListener("change", renderAdminAppFeedback);
+  document.getElementById("appfb-status-filter").addEventListener("change", renderAdminAppFeedback);
+
+  const APPFB_CAT_LABELS = {
+    demand: "\uD83D\uDECD\uFE0F \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0921\u093F\u092E\u093E\u0902\u0921",
+    food: "\uD83E\uDD5F \u0916\u093E\u0928\u093E, \u0938\u094D\u0935\u093E\u0926 \u0914\u0930 \u092A\u0948\u0915\u093F\u0902\u0917",
+    delivery: "\uD83D\uDEF5 \u0921\u093F\u0932\u0940\u0935\u0930\u0940 \u0938\u0930\u094D\u0935\u093F\u0938",
+    app: "\uD83D\uDCF1 \u0910\u092A / \u0928\u092F\u093E \u092B\u0940\u091A\u0930",
+    pricing: "\uD83D\uDCB0 \u0926\u093E\u092E \u0914\u0930 \u0911\u092B\u0930\u094D\u0938",
+    general: "\uD83D\uDCAC \u0938\u093E\u092E\u093E\u0928\u094D\u092F \u0938\u0941\u091D\u093E\u0935 / \u0924\u093E\u0930\u0940\u092B\u093C"
+  };
+
+  function loadAppFeedback() {
+    if (appFeedbackUnsubAdmin) appFeedbackUnsubAdmin();
+    appFeedbackUnsubAdmin = onSnapshot(collection(db, "app_feedback"), (snap) => {
+      allAppFeedback = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      updateReviewsTotalBadge();
+      renderAdminDemands();
+      renderAdminAppFeedback();
+    }, () => {});
+  }
+
+  function renderAdminDemands() {
+    const box = document.getElementById("admin-demands-list");
+    if (!box) return;
+    const statusF = document.getElementById("demand-status-filter").value || "all";
+    let list = allAppFeedback.filter(f => f.type === "demand" || f.category === "demand");
+    if (statusF === "new") list = list.filter(f => f.status !== "noted" && f.status !== "read");
+    else if (statusF === "noted") list = list.filter(f => f.status === "noted" || f.status === "read");
+
+    if (!list.length) {
+      box.innerHTML = `<p style="color:var(--muted);">\u0907\u0938 \u092B\u093C\u093F\u0932\u094D\u091F\u0930 \u092E\u0947\u0902 \u0905\u092D\u0940 \u0915\u094B\u0908 \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F \u0921\u093F\u092E\u093E\u0902\u0921 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`;
+      return;
+    }
+    box.innerHTML = list.map(f => {
+      const isNoted = f.status === "noted" || f.status === "read";
+      const tagsHtml = (f.subTags || []).map(t => `<span class="fb-chip-ro">${esc(t)}</span>`).join("");
+      return `
+        <div class="item-row" style="${isNoted ? "opacity:0.82;" : "border-color:#f59e0b; background:#fffdf5;"}">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <div>
+              <strong>${esc(f.customerName || "Customer")}</strong> (${esc(f.customerPhone || "-")})
+              <span class="badge ${isNoted ? "badge-green" : "badge-amber"}">${isNoted ? "\u2714 Noted" : "\uD83C\uDD95 New Demand"}</span>
+            </div>
+            <span style="font-size:11.5px; color:var(--muted);">\uD83D\uDDD3\uFE0F ${esc(formatIstDateTime(f.createdAt))}</span>
+          </div>
+          ${f.requestedItem ? `<div class="demand-highlight-box">\uD83D\uDECD\uFE0F <strong>\u092E\u093E\u0901\u0917\u093E \u0917\u092F\u093E \u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F / \u0936\u0949\u092A:</strong> ${esc(f.requestedItem)}</div>` : ""}
+          ${tagsHtml ? `<div style="margin-top:6px;">${tagsHtml}</div>` : ""}
+          ${f.message ? `<div style="margin-top:6px; background:#fff; padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-size:12.5px;">\uD83D\uDCAC ${esc(f.message)}</div>` : ""}
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            ${!isNoted ? `<button type="button" class="btn btn-sm btn-green" onclick="window.markAppFeedbackStatus('${f.id}', 'noted')">\u2714 Mark Noted</button>` : ""}
+            <button type="button" class="btn btn-sm btn-gray" onclick="window.deleteAppFeedback('${f.id}')">\uD83D\uDDD1\uFE0F Delete</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function renderAdminAppFeedback() {
+    const box = document.getElementById("admin-appfb-list");
+    if (!box) return;
+    const catF = document.getElementById("appfb-cat-filter").value || "all";
+    const statusF = document.getElementById("appfb-status-filter").value || "all";
+    let list = allAppFeedback.filter(f => f.type !== "demand" && f.category !== "demand");
+    if (catF !== "all") list = list.filter(f => f.category === catF);
+    if (statusF === "new") list = list.filter(f => f.status !== "read" && f.status !== "noted");
+    else if (statusF === "read") list = list.filter(f => f.status === "read" || f.status === "noted");
+
+    if (!list.length) {
+      box.innerHTML = `<p style="color:var(--muted);">\u0907\u0938 \u092B\u093C\u093F\u0932\u094D\u091F\u0930 \u092E\u0947\u0902 \u0905\u092D\u0940 \u0915\u094B\u0908 \u092B\u0940\u0921\u092C\u0948\u0915 \u092F\u093E \u0938\u0941\u091D\u093E\u0935 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964</p>`;
+      return;
+    }
+    box.innerHTML = list.map(f => {
+      const isRead = f.status === "read" || f.status === "noted";
+      const tagsHtml = (f.subTags || []).map(t => `<span class="fb-chip-ro">${esc(t)}</span>`).join("");
+      const catLabel = APPFB_CAT_LABELS[f.category] || f.categoryLabel || f.category || "Feedback";
+      const rateBadge = Number(f.rating || 0) > 0 ? `<span class="badge badge-amber">\u2B50 ${esc(f.rating)}\u2605</span>` : "";
+      return `
+        <div class="item-row" style="${isRead ? "opacity:0.82;" : "border-color:#93c5fd; background:#f8fbff;"}">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <div>
+              <strong>${esc(f.customerName || "Customer")}</strong> (${esc(f.customerPhone || "-")})
+              <span class="badge badge-blue">${esc(catLabel)}</span>
+              ${rateBadge}
+              <span class="badge ${isRead ? "badge-green" : "badge-red"}">${isRead ? "\u2714 Read" : "New"}</span>
+            </div>
+            <span style="font-size:11.5px; color:var(--muted);">\uD83D\uDDD3\uFE0F ${esc(formatIstDateTime(f.createdAt))}</span>
+          </div>
+          ${tagsHtml ? `<div style="margin-top:6px;">${tagsHtml}</div>` : ""}
+          ${f.message ? `<div style="margin-top:6px; background:#fff; padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-size:12.5px;">\uD83D\uDCAC ${esc(f.message)}</div>` : ""}
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            ${!isRead ? `<button type="button" class="btn btn-sm btn-green" onclick="window.markAppFeedbackStatus('${f.id}', 'read')">\u2714 Mark Read</button>` : ""}
+            <button type="button" class="btn btn-sm btn-gray" onclick="window.deleteAppFeedback('${f.id}')">\uD83D\uDDD1\uFE0F Delete</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  window.markAppFeedbackStatus = async (id, status) => {
+    await updateDoc(doc(db, "app_feedback", id), { status });
+  };
+  window.deleteAppFeedback = async (id) => {
+    if (!confirm("\u0915\u094D\u092F\u093E \u0906\u092A \u0907\u0938 \u090F\u0902\u091F\u094D\u0930\u0940 \u0915\u094B \u0921\u093F\u0932\u0940\u091F \u0915\u0930\u0928\u093E \u091A\u093E\u0939\u0924\u0947 \u0939\u0948\u0902?")) return;
+    await deleteDoc(doc(db, "app_feedback", id));
+  };
+
   function renderAdminReviews() {
     const reviewed = allAdminOrders.filter(o => o.feedbackSubmitted && o.feedback);
-    const badge = document.getElementById("reviews-count-badge");
-    if (badge) badge.textContent = reviewed.length;
+    updateReviewsTotalBadge();
 
     const totalEl = document.getElementById("rev-stat-total");
     const delEl = document.getElementById("rev-stat-del");
@@ -1411,7 +2506,6 @@
   window.closeTicket = async (id) => { await deleteDoc(doc(db, "support_tickets", id)); };
 </script>
 <script>
-  // v11 Password Show/Hide Toggle helper
   function togglePasswordVisibility(inputId, btn) {
     const inp = document.getElementById(inputId);
     if (!inp) return;

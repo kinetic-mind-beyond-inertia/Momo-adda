@@ -1,3 +1,76 @@
+v28 CHANGES (ALL 7 NEW IMPROVEMENTS IMPLEMENTED)
+================================================
+1. iOS-STYLE 3-COLUMN SCROLL-WHEEL DOB PICKER (index.html -> Edit Profile):
+   - Replaced the v27 3-tab grid with an authentic iOS-style 3-column scroll-wheel picker (Month | Date | Year) in a smooth bottom-sheet with '<' '>' step controls, 'Select Date of Birth' header, and 'Done' button.
+   - Supports touch scroll-snap, tap-to-center, center selection highlight lines, top/bottom fade masks, and automatic valid day clamping (28 / 29 for leap years / 30 / 31).
+2. CUSTOMER SIGN-UP DATE & TIME IN ADMIN PANEL (admin.html -> Customers):
+   - Displays each registered customer's exact sign-up date & time in IST (formatted from createdAt).
+   - Sorts customers newest sign-up first for instant visibility.
+3. AUTOMATIC SHOP OPENING / CLOSING TIMING + 4-MODE CONTROL & 3 SAFETY GUARDS (admin.html & index.html):
+   - Added Opening Time & Closing Time pickers in My Shops (IST clock, supports overnight slots past midnight).
+   - Replaced simple Open/Close toggle with 4 clear modes in every shop's triple-dot menu & edit form:
+     * Auto (टाइम के अनुसार): Automatically opens & closes on schedule.
+     * आज के लिए बंद (Close for Today): Closes immediately and resumes Auto automatically at tomorrow's opening time.
+     * Manual Closed (छुट्टी / बंद): Forcefully pauses the auto timer until Admin switches it back.
+     * Manual Open (फोर्स ओपन): Forcefully pauses the auto timer and keeps shop open until Admin switches it back.
+   - 3 Built-in Safety Guards:
+     1) Persistent top warning banner in Admin Panel whenever any shop is in Manual Open/Closed mode, with 1-click '[वापस Auto करें]' button.
+     2) Clear status badges on Admin shop cards (AUTO • OPEN, AUTO • CLOSED, TODAY CLOSED, MANUAL • OPEN, MANUAL • CLOSED).
+     3) Smart customer badges ('CLOSED • 4:00 PM पर खुलेगी' for Auto/Today Closed, 'फिलहाल बंद है' for Manual Closed) + 30-second live refresh + re-verification on Place Order.
+4. PRODUCT THUMBNAIL PHOTOS RESTORED IN 'Create Offers' (admin.html -> Create Offers):
+   - Restored each product's thumbnail photo (p.imageBase64, 52x52 rounded) on the left side of the compact offer card (with clean placeholder icon if no photo is set).
+5. CUSTOMER-STYLE SHOP BANNERS & THEMES IN 'My Shops' (admin.html -> My Shops):
+   - Every shop card in Admin's My Shops now displays the exact same uploaded banner photo (with dark overlay) or theme gradient + emoji icon as seen on the Customer App.
+6. CUSTOMER FEEDBACK, SUGGESTIONS & PRODUCT DEMANDS + 3-SUBTAB 'Reviews & Feedback' (index.html, admin.html, firestore.rules):
+   - Added '💡 सुझाव और प्रोडक्ट डिमांड (Feedback & Requests)' in Customer My Account right above Logout.
+   - Interactive 2-level Visual Cards + multi-select smart chips, featuring '🛍️ आपकी डिमांड / प्रोडक्ट रिक्वेस्ट' prominently with dedicated requested item box, optional 1-5★ rating for feedback categories, live anti-XSS sanitizer, and 60s anti-spam cooldown.
+   - Renamed Admin 'Reviews' tab to '⭐ Reviews & Feedback' with 3 clean sub-tabs (Order Reviews | Product Demands | Service & App Feedback) so only the selected section is shown at a time.
+   - IMPORTANT: PUBLISH the updated firestore.rules in Firebase Console -> Firestore Database -> Rules to enable the new 'app_feedback' collection!
+7. STRICT LOWERCASE EMAIL INPUTS EVERYWHERE (admin.html & index.html):
+   - Disabled keyboard auto-capitalization (autocapitalize="none") and added live lowercase conversion (cursor-preserving) on Admin Login, Customer Login, and Customer Sign Up email boxes.
+
+v27 CHANGES (ALL 12 ROADMAP POINTS IMPLEMENTED)
+===============================================
+1. COMPLETE LOGOUT & SESSION CLEANUP (index.html & admin.html):
+   - Clears all login/signup/profile/checkout form inputs and resets password eye toggles on logout.
+   - Cleanly unsubscribes all Firestore listeners and clears in-memory caches, carts, and timers.
+2. HARDENED FIRESTORE SECURITY RULES (firestore.rules):
+   - Clean rules_version = '2' structure with reusable helper functions (isSignedIn, isAdmin, isOwner, isValidIndianPhone, isValidUserSelfUpdate).
+   - Fixed Admin Sync Phone Login permission-denied bug by allowing Admin create/update on phone_lookup and email_lookup.
+   - Added server-side enforcement for Email Verification fields (emailVerified: true requires request.auth.token.email_verified == true).
+   - IMPORTANT: PUBLISH the updated firestore.rules in Firebase Console -> Firestore Database -> Rules!
+3. SAVED ADDRESS MAP PIN LOCK / UNLOCK (index.html):
+   - Saved addresses open in Edit mode with the map pin LOCKED by default so scrolling never moves the saved pin accidentally.
+   - Added a Lock / Unlock Pin toggle button and translucent touch-pass-through lock shield; locks back automatically on save.
+4. STREAMLINED CHECKOUT WITHOUT MAP + VOICE NOTE PRESERVED (index.html):
+   - Removed the live map widget from Checkout for a faster, lighter checkout screen.
+   - Automatically sends the selected Saved Address's saved map pin coordinates & Google Maps link with the order.
+   - Voice Note recording, playback, and deletion remain 100% intact at Checkout.
+5. 3-TAB DOB SCROLL SELECTOR IN YEAR -> MONTH -> DATE ORDER (index.html):
+   - Replaced native calendar date-picker in Edit Profile with 3 dedicated scrollable tabs: Year -> Month -> Date.
+   - Automatically calculates exact valid days (28, 29 for leap years, 30, or 31) based on selected Year & Month, preventing invalid dates.
+6. PROFILE EMAIL VERIFICATION WITH 48-HOUR WINDOW & PERMANENT VERIFIED BADGE (index.html & firestore.rules):
+   - Shows a live 48-hour verification countdown, Verify Email button (with 60s anti-spam cooldown), and Check Status button in Edit Profile.
+   - Once verified, permanently hides the button & 48h notice and displays a permanent Verified badge.
+7. CART OFFER & TOTAL SAVINGS HIGHLIGHT (index.html):
+   - Displays discount % badges, strikethrough MRP, discounted prices, and per-item savings in the Cart.
+   - Adds MRP vs. Discount breakdown and a highlighted Total Savings celebration banner.
+8. ADMIN PANEL: 'Create Shop' RENAMED TO 'My Shops' (admin.html):
+   - Opens directly into a clean list of all existing shops with a prominent '+ Add New Shop' button; form opens only when adding or editing.
+9. ADMIN PANEL: ORGANIZED 'Products & Menu' SECTION (admin.html):
+   - Top Shop Filter dropdown ('All Shops' + each shop) with immediate product listing and '+ Add New Product' button (collapsible form drawer).
+10. TRIPLE-DOT (⋮) ACTION MENU ON EVERY SHOP & PRODUCT CARD (admin.html):
+    - Consolidates Edit, Toggle Status (Open/Closed or In Stock/Out of Stock), and Delete (with confirmation) into a compact '⋮' menu.
+11. SYNC PHONE LOGIN SECURITY & REPORTING IMPROVEMENTS (admin.html & index.html):
+    - Normalizes phone numbers (strips spaces, dashes, +91, leading 0) to strict 10-digit Indian numbers.
+    - Validates non-empty email addresses before writing to lookup tables and prevents duplicate-phone overwrites.
+    - Handles empty collections safely and displays a detailed Synced vs. Skipped (with reasons) report.
+12. COMPACT 'Create Offers' CARD LAYOUT WITH PER-PRODUCT DROPDOWN (admin.html):
+    - Replaced horizontal percentage tabs with compact 2-column cards:
+      * Left: Product Name (top) and Shop Name (bottom).
+      * Right: MRP (top), active Offer % badge (middle), and per-product Offer Dropdown (0% MRP / 5% to 80% OFF with live discounted price, bottom).
+    - Includes Shop Filter and Offer Status Filter (All / On Offer / No Offer), with instant Firestore updates.
+
 v26 CHANGES (ALL 17 AUDIT BUGS & SECURITY HARDENING FIXED)
 ==========================================================
 - CRITICAL SECURITY & FIRESTORE RULES FIXES (firestore.rules):
